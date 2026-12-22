@@ -1,0 +1,99 @@
+/* El recorrido «¿Por dónde empiezo?»: /empezar/ y la sección 11 del VCV Rack Lab.
+   Lo pinta template-parts/block-enrutador.php; los dibujos, resources/dibujos/empezar.py. */
+.atk-empezar__cab h1 { max-width: 17ch; margin-top: 0; }
+.atk-empezar { padding-bottom: clamp(3rem, 6vw, 6rem); }
+.atk-empezar .atk-nota { margin-top: clamp(2.5rem, 4vw, 4rem); }
+
+.enrutador { scroll-margin-top: 1.5rem; }
+.enrutador button { font: inherit; cursor: pointer; }
+.empezar-paso { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; margin: 0 0 .5rem; font-size: 1.0625rem; font-weight: 650; color: var(--color-primary); }
+.empezar-paso span { color: var(--atk-tinta); }
+.empezar-paso button, .empezar-memoria button { min-height: 2rem; padding: 0; border: 0; background: none; font-weight: 650; color: var(--color-primary); text-decoration: underline; text-underline-offset: .2em; }
+.enrutador .empezar-pregunta { margin: 0 0 1.5rem; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 820; letter-spacing: -.035em; line-height: 1.1; color: var(--atk-tinta); }
+.empezar-pregunta:focus { outline: none; }
+
+/* Las respuestas */
+.empezar-opciones { display: grid; gap: 1rem; }
+.empezar-opcion { position: relative; display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 1rem; width: 100%; padding: 0; overflow: hidden; border: 1.5px solid var(--atk-linea); border-radius: .75rem; background: var(--atk-tarjeta); text-align: left; color: var(--atk-gris); transition: border-color .18s; }
+.empezar-opcion__dibujo { align-self: stretch; overflow: hidden; background: #dfe8fd; }
+.empezar-opcion__dibujo img { width: 100%; height: 100%; object-fit: contain; transition: transform .35s cubic-bezier(.2, .7, .3, 1); }
+.empezar-opcion__texto { display: block; padding: 1rem 1rem 1rem 0; font-size: 1rem; line-height: 1.45; }
+.empezar-opcion__texto b { display: block; margin-bottom: .25rem; font-size: 1.1875rem; font-weight: 750; letter-spacing: -.02em; line-height: 1.2; color: var(--atk-tinta); }
+.empezar-opcion > svg { display: none; }
+.empezar-opcion:hover, .empezar-opcion:focus-visible { border-color: var(--color-primary); }
+.empezar-opcion:hover b { color: var(--color-primary); }
+
+/* El resultado */
+.empezar-resultado { display: grid; gap: 1.5rem 5%; align-items: center; margin-bottom: 2rem; }
+.empezar-resultado .empezar-pregunta { margin-bottom: 1rem; }
+.empezar-resultado p:last-child { max-width: 60ch; margin: 0; font-size: 1.1875rem; line-height: 1.55; color: var(--atk-gris); }
+.empezar-resultado > img { width: 100%; height: auto; border-radius: .75rem; }
+.enrutador .empezar-sub { margin: clamp(2.5rem, 4vw, 3.75rem) 0 1.25rem; font-size: clamp(1.4rem, 2vw, 1.75rem); font-weight: 780; letter-spacing: -.03em; line-height: 1.2; color: var(--atk-tinta); }
+
+.empezar-fichas { display: grid; gap: 1rem; }
+.empezar-ficha { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: 1.1rem; padding: .75rem; border: 1.5px solid var(--atk-linea); border-radius: .75rem; background: var(--atk-tarjeta); font-size: 1.0625rem; line-height: 1.45; color: var(--atk-gris); }
+.empezar-ficha:not(:has(> img)) { grid-template-columns: 1fr; padding: 1rem 1.25rem; }
+.empezar-ficha img { width: 100%; height: auto; border-radius: .4rem; }
+.empezar-ficha small { display: block; font-size: 1rem; font-weight: 650; color: var(--color-primary); }
+.empezar-ficha b { display: block; margin: .1rem 0 .15rem; font-size: 1.25rem; font-weight: 760; letter-spacing: -.02em; line-height: 1.2; color: var(--atk-tinta); }
+.empezar-ficha--puerta { border-color: var(--color-primary); background: var(--atk-azul-suave); }
+.empezar-ficha:is(:hover, :focus-visible) { border-color: var(--color-primary); }
+.empezar-ficha:hover b { color: var(--color-primary); }
+
+/* Dentro del Lab, el salto a su capítulo */
+.empezar-salto { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; padding: 1rem 1.25rem; border: 1.5px solid var(--color-primary); border-radius: .75rem; background: var(--atk-azul-suave); font-size: 1.1875rem; font-weight: 700; color: var(--atk-tinta); }
+.empezar-salto b { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-primary); color: #fff; }
+.empezar-salto small { display: block; font-size: 1rem; font-weight: 400; color: var(--atk-gris); }
+.empezar-salto svg { flex: none; width: 1.5rem; height: 1.5rem; margin-left: auto; color: var(--color-primary); }
+
+/* Los vídeos: una pantalla fija y, al lado, la lista que la cambia */
+.empezar-videos { display: grid; gap: 1.25rem 2rem; align-items: start; }
+.empezar-pantalla { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: .75rem; background: #000; scroll-margin-block: 1rem; }
+.empezar-pantalla > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.empezar-pantalla button { padding: 0; background: none; color: #fff; }
+.empezar-pantalla button[hidden] { display: none; }
+.empezar-pantalla img { width: 100%; height: 100%; object-fit: cover; }
+.empezar-pantalla svg { position: absolute; inset: 0; width: 4.75rem; height: 4.75rem; margin: auto; padding: 1.1rem; border-radius: 50%; background: var(--color-primary); transition: background-color .18s; }
+.empezar-pantalla button:hover svg { background: #0034be; }
+.enrutador .empezar-videos ol { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.empezar-videos li { margin: 0; }
+.empezar-video { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: .9rem; width: 100%; padding: .5rem; border: 0; border-radius: .6rem; background: none; font-size: 1rem; line-height: 1.35; text-align: left; color: var(--atk-gris); }
+.empezar-video img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .4rem; }
+.empezar-video b { display: block; font-size: 1.0625rem; font-weight: 680; line-height: 1.25; color: var(--atk-tinta); }
+.empezar-video:hover b, .empezar-video[aria-current] b { color: var(--color-primary); }
+.empezar-video[aria-current] { background: var(--atk-azul-suave); }
+
+.empezar-memoria { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; margin: 0 0 1.5rem; font-size: 1.0625rem; color: var(--atk-gris); }
+.empezar-memoria[hidden] { display: none; }
+.empezar-pie { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.empezar-pie button { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: 0 1.1rem; border: 1.5px solid var(--atk-tinta); border-radius: .4rem; background: none; font-size: 1.0625rem; font-weight: 650; color: var(--atk-tinta); }
+.empezar-pie button:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.empezar-pie svg { width: 1.2rem; height: 1.2rem; }
+
+@media (min-width: 600px) {
+    .empezar-opciones { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .empezar-opcion { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; gap: 0; }
+    .empezar-opcion__dibujo { aspect-ratio: 3 / 2; }
+    .empezar-opcion__texto { padding: 1.1rem 3.5rem 1.4rem 1.25rem; }
+    .empezar-opcion__texto b { font-size: 1.3125rem; }
+    .empezar-opcion > svg { display: block; position: absolute; right: 1.1rem; bottom: 1.3rem; width: 1.5rem; height: 1.5rem; color: var(--color-primary); }
+}
+@media (min-width: 782px) {
+    .atk-empezar__cab > div { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem 6%; align-items: end; }
+    .atk-empezar__cab :is(h1, .atk-hero__intro) { margin-bottom: 0; }
+    .empezar-resultado { grid-template-columns: 1.15fr 1fr; }
+    .empezar-fichas:has(> :nth-child(2)) { grid-template-columns: 1fr 1fr; }
+    .empezar-fichas:has(> :only-child) { max-width: calc(50% - .5rem); }
+}
+@media (min-width: 1080px) {
+    .empezar-videos { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+    .empezar-opciones { grid-template-columns: repeat(3, 1fr); }
+    .empezar-opciones[data-n="4"] { grid-template-columns: repeat(4, 1fr); }
+    .empezar-opciones[data-n="5"] { grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+    .empezar-fichas:has(> :nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .empezar-opcion:hover img { transform: scale(1.04); }
+    .empezar-panel:not([hidden]) { animation: empezar-entra .35s cubic-bezier(.2, .7, .3, 1); }
+    @keyframes empezar-entra { from { opacity: 0; transform: translateY(.75rem); } }
+}

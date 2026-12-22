@@ -1,0 +1,419 @@
+/* ============================================================
+   Fase 4 · Cursos de Tutor LMS: ficha, aula, acceso y cuenta.
+   Las piezas las pone inc/animatek-aula.php. Tutor carga su CSS
+   aparte: las clases del <body> (.atk-curso, .atk-aula,
+   .atk-cuenta-pagina) dan la especificidad para ganarle.
+   ============================================================ */
+:is(.atk-curso, .atk-aula, .atk-cuenta-pagina) {
+    --tutor-color-primary: var(--color-primary);
+    --tutor-color-primary-rgb: 6, 76, 240;
+    --tutor-color-primary-hover: #0034be;
+    --tutor-body-color: #262b35;
+    --tutor-color-black: var(--atk-tinta);
+    --tutor-color-secondary: var(--atk-gris);
+    --tutor-color-muted: #5c5c62;
+    --tutor-border-color: var(--atk-linea);
+}
+:is(.atk-aula, .atk-cuenta-pagina) :is(.tutor-learning-area, .tutor-dashboard-layout, .tutor-account-page-wrapper, .tutor-learning-page, .tutor-page-wrap) {
+    --tutor-font-family-heading: inherit;
+    --tutor-font-family-body: inherit;
+    --tutor-text-primary: var(--atk-tinta);
+    --tutor-text-secondary: var(--atk-gris);
+    --tutor-text-subdued: #5c5c62;
+    --tutor-text-brand: var(--color-primary);
+    --tutor-surface-base: var(--atk-papel);
+    --tutor-surface-l1: #fff;
+    --tutor-border-idle: var(--atk-linea);
+    --tutor-tab-l3-active-hover: var(--atk-azul-suave);
+    --tutor-button-primary: var(--color-primary);
+    --tutor-button-primary-hover: #0034be;
+    --tutor-button-primary-soft: var(--atk-azul-suave);
+    --tutor-button-font-weight: 650;
+}
+.tutor-form-control:focus { border-color: var(--color-primary); }
+
+/* === Ficha === */
+.atk-curso .tutor-course-top-info { display: block; width: 100%; max-width: none; padding: 0 0 clamp(3rem, 5vw, 5rem); background: none; }
+.atk-curso .tutor-course-details-page.tutor-container { width: min(92%, 1400px); max-width: none; margin-inline: auto; padding: 0; }
+.atk-curso__miga { padding: 1.5rem 0 clamp(1.25rem, 3vw, 2.5rem); }
+.atk-curso .tutor-course-details-page > .tutor-row { margin: 0; }
+.atk-curso .tutor-course-details-page > .tutor-row > :is(main, aside) { width: 100%; max-width: none; min-width: 0; margin: 0; padding: 0; }
+.atk-curso .tutor-course-details-header { margin: 0 0 2rem !important; min-width: 0; overflow-wrap: anywhere; }
+.atk-curso .tutor-course-details-ratings:not(:has(.tutor-ratings-count)) { display: none; }
+.atk-curso .tutor-course-details-ratings { margin-bottom: 1rem; }
+.atk-curso h1.tutor-course-details-title { margin: 0 !important; font-size: clamp(2.4rem, 5vw, 4.8rem) !important; font-weight: 850 !important; letter-spacing: -.046em; line-height: 1.02 !important; text-wrap: balance; }
+.atk-curso .tutor-course-details-top { margin-top: 1.25rem !important; }
+.atk-curso :is(.tutor-course-details-info, .tutor-course-details-actions .tutor-btn) { font-size: 1.0625rem; }
+.atk-curso .tutor-course-details-info a { color: var(--color-primary); }
+.atk-curso .tutor-course-details-actions { display: flex; flex-wrap: wrap; }
+.atk-curso__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 1.75rem; }
+.atk-curso__intro { margin: 1.75rem 0 0; max-width: 52ch; font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.5; color: var(--atk-gris); }
+.atk-curso .tutor-course-details-page main > :is(.tutor-course-thumbnail, .tutor-video-player) { overflow: hidden; border-radius: .5rem; }
+.atk-curso .tutor-row:has(.atk-curso__portada) main > .tutor-course-thumbnail { display: none; }
+
+.atk-curso .tutor-course-details-tab { margin-top: 2.5rem !important; }
+.atk-curso .tutor-course-details-tab .tutor-is-sticky { background: var(--atk-papel); }
+.atk-curso .tutor-course-details-tab .tutor-nav { border-block: 1px solid var(--atk-linea); background: none; }
+.atk-curso .tutor-course-details-tab .tutor-nav-link { font-size: 1.0625rem; font-weight: 650; color: var(--atk-tinta); }
+.atk-curso .tutor-course-details-tab .tutor-nav-link.is-active { color: var(--color-primary); border-color: currentColor; }
+.atk-curso :is(.tutor-course-details-content h1, .tutor-course-details-content h2, .tutor-course-details-content h3, .tutor-course-content-title, .tutor-course-details-widget-title) {
+    font-size: clamp(1.5rem, 2.3vw, 2.25rem) !important; font-weight: 800 !important; letter-spacing: -.04em; line-height: 1.12; color: var(--atk-tinta); scroll-margin-top: 5rem; outline: 0;
+}
+.atk-curso :is(.tutor-course-details-content > h2, .tutor-course-content-title, .tutor-course-details-widget-col-2 > .tutor-course-details-widget-title) { margin: 0 0 1.25rem !important; font-size: clamp(1.4rem, 1.8vw, 1.75rem) !important; font-weight: 750 !important; letter-spacing: -.03em; }
+.atk-curso .tutor-course-details-content :is(p, li, div) { max-width: 66ch; font-size: 1.125rem; line-height: 1.7; }
+.atk-curso .tutor-course-details-content p { margin: 0 0 1.25rem; }
+.atk-curso .tutor-course-details-content :is(strong, b) { font-weight: inherit; }
+/* Cursos que no están en el catálogo: su texto trae títulos y listas propios. */
+.atk-curso .tutor-course-details-content div :is(h2, h3) { margin: 2.25rem 0 .85rem; font-size: 1.35rem !important; font-weight: 700 !important; letter-spacing: -.02em; }
+.atk-curso .tutor-course-details-content div :is(ul, ol) { margin: 0 0 1.25rem; padding-left: 1.2rem; list-style: disc; }
+.atk-curso .tutor-course-details-content li + li { margin-top: .5rem; }
+.atk-curso .tutor-course-details-widget-col-2 { margin-top: 3rem !important; }
+.atk-curso .tutor-course-details-widget-col-2 .tutor-course-details-widget-list li { margin-bottom: 1rem; }
+.atk-curso .atk-curso__precio { margin: 0 0 1rem !important; font-size: 2.5rem; font-weight: 830; letter-spacing: -.04em; line-height: 1.1; }
+.atk-curso .tutor-course-details-content p a { color: var(--color-primary); text-decoration: underline; }
+.atk-curso .tutor-toggle-more-collapsed::before { background: linear-gradient(transparent, var(--atk-papel)); }
+.atk-curso .tutor-course-details-widget-list li { font-size: 1.0625rem; line-height: 1.55; color: var(--atk-gris); }
+.atk-curso .tutor-course-details-widget-list li > span:last-child { color: inherit; font-size: inherit; }
+
+.atk-curso .tutor-accordion { border-top: 1px solid var(--atk-linea); }
+.atk-curso .tutor-accordion-item { margin: 0; border: 0; border-bottom: 1px solid var(--atk-linea); border-radius: 0; background: none; }
+.atk-curso .tutor-accordion-item-header { margin: 0; padding: 1.25rem 3rem 1.25rem 0; background: none; color: var(--atk-tinta); font-size: clamp(1.15rem, 1.5vw, 1.4rem); font-weight: 740; letter-spacing: -.025em; line-height: 1.3; }
+.atk-curso .tutor-accordion-item-header:hover, .atk-curso .tutor-accordion-item-header.is-active { background: none; color: var(--color-primary); }
+.atk-curso .tutor-accordion-item-header::after { color: var(--color-primary); }
+.atk-curso .tutor-accordion-item-body-content { padding: 0 0 1.25rem; border: 0; background: none; }
+.atk-curso .tutor-course-content-list-item { padding: .7rem 0; border-top: 1px solid color-mix(in srgb, var(--atk-linea) 60%, transparent); border-radius: 0; background: none; }
+.atk-curso .tutor-course-content-list-item:hover { background: none; }
+.atk-curso .tutor-course-content-list-item-title { font-size: 1.0625rem; line-height: 1.45; }
+.atk-curso .tutor-course-content-list-item-title a { color: inherit; }
+.atk-curso .tutor-course-content-list-item-title a:hover { color: var(--color-primary); text-decoration: underline; }
+.atk-curso .tutor-course-content-list-item-duration { font-size: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--atk-gris); }
+.atk-curso .tutor-course-content-list-item-icon { color: var(--color-primary); }
+
+/* Caja de acceso */
+.atk-curso .tutor-single-course-sidebar { margin: 0 !important; }
+.atk-curso__portada img { display: block; width: 100%; height: auto; border-radius: .5rem .5rem 0 0; }
+.atk-curso .tutor-sidebar-card { border: 1px solid var(--atk-linea); border-radius: .5rem; background: #fff; box-shadow: none; }
+.atk-curso__portada + .tutor-sidebar-card { border-top: 0; border-radius: 0 0 .5rem .5rem; }
+.atk-curso .tutor-sidebar-card :is(.tutor-card-body, .tutor-card-footer) { padding: clamp(1.25rem, 2vw, 2rem); background: none; border-color: var(--atk-linea); }
+.atk-curso .tutor-sidebar-card .tutor-card-footer li span { font-size: 1.0625rem; color: var(--atk-gris); }
+.atk-curso .tutor-sidebar-card .tutor-fs-4 { font-size: 2.5rem; font-weight: 830; letter-spacing: -.04em; line-height: 1.1; }
+.atk-curso .tutor-sidebar-card .tutor-btn { min-height: 3.25rem; border-radius: .4rem; font-size: 1.125rem; font-weight: 650; letter-spacing: -.015em; white-space: normal; }
+.atk-curso .tutor-sidebar-card .tutor-btn-primary { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.atk-curso .tutor-sidebar-card .tutor-btn-primary:hover { background: #0034be; }
+.atk-curso .tutor-sidebar-card .tutor-btn-outline-primary { border-color: var(--atk-tinta); color: var(--atk-tinta); background: none; }
+.atk-curso .tutor-sidebar-card .tutor-btn-outline-primary:hover { background: var(--atk-tinta); color: #fff; }
+.atk-curso .tutor-sidebar-card .atk-curso__muestra { margin-top: .75rem; }
+.atk-curso .tutor-course-progress-wrapper { margin-bottom: 1.5rem; }
+.atk-curso .tutor-course-progress-wrapper h3 { margin: 0 0 .75rem; font-size: 1.35rem; font-weight: 780; }
+.atk-curso .tutor-progress-bar { height: .5rem; border-radius: 1rem; background: #dfe7f9; }
+.atk-curso .tutor-progress-value { background: var(--color-primary); border-radius: inherit; }
+/* «Completar curso» lo da por terminado: que no compita con seguir la clase. */
+.atk-curso .tutor-sidebar-card form:has([name=complete_course_btn]) { margin-top: .5rem; }
+.atk-curso .tutor-sidebar-card [name=complete_course_btn] { min-height: 2.75rem; border-color: transparent; font-size: 1.0625rem; text-decoration: underline; text-underline-offset: .25em; }
+.atk-curso .tutor-enrolled-info-text, .atk-curso .tutor-enrolled-info-date { font-size: 1rem; }
+.atk-curso .tutor-enrolled-info-date { color: inherit; }
+
+.atk-curso .tutor-single-course-sidebar-more { border: 0; background: none; }
+.atk-curso .tutor-single-course-sidebar-more:not(:has(> div)) { display: none; }
+.atk-curso .tutor-single-course-sidebar-more > div { padding: 1.5rem 0; border: 0; border-top: 1px solid var(--atk-linea); background: none; }
+.atk-curso .tutor-single-course-sidebar-more > div:first-child { border-top: 0; }
+.atk-curso .tutor-single-course-sidebar-more .tutor-course-details-widget-title { font-size: 1.35rem !important; }
+.atk-curso__ayuda { margin-top: 1rem; padding: 1.5rem; border-radius: .5rem; background: var(--atk-azul-suave); font-size: 1.0625rem; line-height: 1.5; }
+.atk-curso__ayuda h3 { margin: 0 0 .5rem; font-size: 1.35rem; font-weight: 780; }
+.atk-curso__ayuda p { margin: 0 0 .5rem; }
+
+@media (min-width: 981px) {
+    /* La fila exterior se aplana para que la caja de acceso suba junto al título. */
+    .atk-curso .tutor-course-details-page.tutor-container {
+        display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(330px, 1fr); column-gap: clamp(2rem, 5vw, 5rem);
+        grid-template-areas: "cab caja" "cuerpo caja"; grid-template-rows: auto 1fr; align-items: start;
+    }
+    .atk-curso .tutor-course-details-page > .tutor-row { display: contents; }
+    .atk-curso .tutor-course-details-header { grid-area: cab; }
+    .atk-curso .tutor-course-details-page > .tutor-row > main { grid-area: cuerpo; }
+    .atk-curso .tutor-course-details-page > .tutor-row > aside { grid-area: caja; }
+}
+@media (max-width: 980px) {
+    /* En el móvil la caja de acceso sube bajo el título, sin portada que la empuje fuera. */
+    .atk-curso .tutor-course-details-page.tutor-container { display: flex; flex-direction: column; }
+    .atk-curso :is(.tutor-course-details-page > .tutor-row, .tutor-course-details-page > .tutor-row > aside, .tutor-single-course-sidebar) { display: contents; }
+    .atk-curso .tutor-sidebar-card { order: 1; margin-bottom: 2rem; }
+    .atk-curso .tutor-course-details-page > .tutor-row > main { order: 2; }
+    .atk-curso .tutor-single-course-sidebar-more { order: 3; }
+    .atk-curso__ayuda { order: 4; }
+    .atk-curso__portada { display: none; }
+    .atk-curso__portada + .tutor-sidebar-card { border-top: 1px solid var(--atk-linea); border-radius: .5rem; }
+    .atk-curso .tutor-course-details-top .tutor-col { flex-basis: 100%; }
+    /* El resumen del bloque se lee debajo del título: sin ratón, el globo no se puede abrir. */
+    .atk-curso .tutor-accordion-item-header .tooltip-wrap { display: block; margin: .4rem 0 0; }
+    .atk-curso .tutor-accordion-item-header .tooltip-txt { position: static; display: block; width: auto; max-width: none; padding: 0; transform: none; visibility: visible; opacity: 1; background: none; color: var(--atk-gris); font-size: 1rem; font-weight: 450; line-height: 1.45; letter-spacing: 0; text-align: left; }
+    .atk-curso .tutor-accordion-item-header :is(.tooltip-wrap, .tooltip-txt)::after, .atk-curso .tutor-accordion-item-header .tooltip-wrap > i { display: none; }
+}
+
+/* === Aula === */
+.atk-aula .atk-top__fila, .atk-cuenta-pagina .atk-top__fila { min-height: 4.25rem; }
+.atk-aula .tutor-learning-area .tutor-learning-header { background: var(--atk-papel); border: 0; }
+.atk-aula .tutor-learning-header .tutor-learning-header-back { border: 0; }
+.atk-aula .tutor-learning-header :is(.tutor-learning-header-inner, .tutor-learning-header-content) { background: none; }
+.atk-aula .tutor-learning-header-title { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.02em; }
+.atk-aula .tutor-learning-sidebar :is(.tutor-learning-sidebar-curriculum, .tutor-learning-sidebar-pages) { border: 1px solid var(--atk-linea); border-radius: .5rem; }
+.atk-aula .tutor-learning-progress { border-bottom: 1px solid var(--atk-linea); font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.atk-aula .tutor-learning-sidebar .tutor-learning-nav-header-title { font-size: 1.0625rem !important; font-weight: 720; letter-spacing: -.02em; }
+.atk-aula .tutor-learning-sidebar .tutor-learning-nav-item { font-size: 1rem; line-height: 1.35; }
+.atk-aula .tutor-learning-sidebar .tutor-learning-nav-item .tutor-learning-nav-item-title, .atk-aula .tutor-learning-sidebar .tutor-learning-nav-item > * > :first-child { font-size: 1rem; line-height: 1.35; }
+.atk-aula .tutor-learning-sidebar .tutor-learning-nav .tutor-learning-nav-item.active { background: var(--atk-azul-suave); color: #043cb8; font-weight: 650; box-shadow: inset 3px 0 var(--color-primary); }
+.atk-clase__cab { padding: clamp(1.25rem, 2vw, 2rem) 0 clamp(1rem, 1.6vw, 1.5rem); }
+.atk-clase__cab p { margin: 0 0 .5rem; font-size: 1.0625rem; font-weight: 600; color: var(--color-primary); }
+.atk-clase__cab h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.9rem); font-weight: 830; letter-spacing: -.042em; line-height: 1.08; }
+.atk-aula .tutor-lesson-content-tab { overflow: hidden; border: 1px solid var(--atk-linea); border-radius: .5rem; background: #fff; }
+/* Hasta que el vídeo da su tamaño, el hueco ya mide lo que va a medir. */
+.atk-aula .tutor-lesson-video-wrapper { background: var(--atk-noche); }
+.atk-aula .tutor-lesson-video-wrapper .plyr--html5 { aspect-ratio: 16 / 9; }
+.atk-aula .tutor-lesson-wrapper, .atk-aula .tutor-lesson-wrapper p { font-size: 1.125rem; line-height: 1.65; }
+.atk-aula .tutor-lesson-wrapper :is(img, iframe, video) { max-width: 100%; }
+.atk-aula .tutor-tabs-nav [role=tab] { font-size: 1.0625rem; }
+.atk-aula .tutor-learning-area-footer[data-lesson] :is(.tutor-btn, .tutor-mark-as-complete-button) { min-height: 2.75rem; font-size: 1.0625rem; }
+.atk-aula .tutor-learning-area-footer[data-lesson] .tutor-mark-as-complete-button:not(.completed) { border-radius: .4rem; background: var(--color-primary); color: #fff; }
+.atk-aula .tutor-learning-area-footer[data-lesson] .tutor-mark-as-complete-button:not(.completed) svg { color: #fff; }
+.atk-aula .tutor-learning-area-footer[data-lesson] .tutor-mark-as-complete-button:not(.completed):hover { background: #0034be; }
+.atk-aula .atk-pie__fila { display: none; }
+.atk-aula .atk-pie { margin-top: 0; }
+/* El aula, en el mismo ancho que la cabecera y sin las líneas de Tutor. */
+@media (min-width: 992px) {
+    .atk-aula .tutor-learning-area .tutor-learning-header { padding-inline: 0; }
+    .atk-aula .tutor-learning-area :is(.tutor-learning-header-inner, .tutor-learning-area-body) { width: min(92%, 1400px); margin-inline: auto; }
+    .atk-aula .tutor-learning-header-back { width: 2.75rem; justify-content: flex-start; }
+    .atk-aula .tutor-learning-header-content { gap: 0; }
+    .atk-aula .tutor-learning-header-content > :last-child { padding-inline-end: 0; }
+    .atk-aula .tutor-learning-area:not(.is-fullscreen) .tutor-learning-area-body { column-gap: clamp(1.5rem, 3vw, 3rem); }
+    .atk-aula .tutor-learning-area:not(.is-fullscreen) .tutor-learning-sidebar { padding-inline: 0; }
+    .atk-aula .tutor-learning-area:not(.is-fullscreen) .tutor-learning-area-content { padding-inline: 0; }
+    .atk-aula .tutor-learning-area:not(.is-fullscreen) .tutor-learning-area-container { margin-inline: 0 auto; }
+}
+@media (min-width: 1200px) { .atk-aula .tutor-learning-area .tutor-learning-area-container { max-width: min(94%, 1120px, max(46rem, (100vh - 21rem) * 16 / 9)); } }
+
+/* === Acceso === */
+.tutor-learning-page, .tutor-page-wrap, body.tutor-screen-frontend { background: none; }
+:is(.tutor-login-wrap, .tutor-login-modal .tutor-modal-content) { border: 1px solid var(--atk-linea); border-radius: .5rem; background: #fff; box-shadow: none; }
+.tutor-login-wrap .tutor-login-form-wrapper > :first-child { font-size: 2rem; font-weight: 830; letter-spacing: -.04em; line-height: 1.1; }
+#tutor-login-form .tutor-form-control, #tutor-registration-from .tutor-form-control { min-height: 3.25rem; border: 1px solid #8b8b90; border-radius: .4rem; background: #fff; font-size: 1.0625rem; }
+#tutor-login-form :is(label, a, .tutor-small), .atk-acceso__curso { font-size: 1.0625rem; }
+#tutor-login-form a, .atk-acceso__curso a { color: var(--color-primary); text-decoration: underline; text-underline-offset: .2em; }
+#tutor-login-form [type=submit], #tutor-registration-from [type=submit] { min-height: 3.25rem; border-radius: .4rem; background: var(--color-primary); color: #fff; font-size: 1.125rem; font-weight: 650; }
+#tutor-login-form [type=submit]:hover { background: #0034be; }
+/* Las etiquetas del formulario solo existían para lectores de pantalla. */
+#tutor-login-form label.screen-reader-text { position: static; display: block; width: auto; height: auto; margin: 0 0 .4rem; clip: auto; clip-path: none; font-weight: 600; white-space: normal; }
+#tutor-login-form .tutor-form-control::placeholder { color: transparent; }
+.atk-acceso__curso { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--atk-linea); }
+
+/* === Cuenta === */
+/* La cuenta va en el ancho de la web, alineada con el logo. Tutor la estiraba a toda la pantalla,
+   con una línea vertical y otra horizontal que no casaban con la de la cabecera. */
+@media (min-width: 769px) {
+    .atk-cuenta-pagina .tutor-dashboard-layout { width: min(92%, 1400px); margin-inline: auto; grid-template-columns: 14.5rem minmax(0, 1fr); column-gap: clamp(1.5rem, 4vw, 4rem); }
+    .atk-cuenta-pagina .tutor-dashboard-layout .tutor-dashboard-sidebar { border: 0; }
+    .atk-cuenta-pagina .tutor-dashboard-sidebar .tutor-dashboard-sidebar-nav { padding: 2rem 0 1rem; }
+    .atk-cuenta-pagina .tutor-dashboard-sidebar .tutor-dashboard-sidebar-nav ul li a { min-height: 2.75rem; padding-inline: .85rem; }
+    .atk-cuenta-pagina .tutor-dashboard-sidebar .tutor-see-all-courses { position: static; width: auto; min-height: 2.75rem; padding-inline: .85rem; }
+    .atk-cuenta-pagina .tutor-dashboard-layout .tutor-dashboard-header { position: relative; top: 0 !important; height: auto; padding: 2rem 0 1.25rem; border: 0; }
+    .atk-cuenta-pagina .tutor-dashboard-layout :is(.tutor-dashboard-header-inner, .tutor-dashboard-page) { max-width: none; padding-inline: 0; }
+}
+/* Perfil, ajustes, reseñas y facturación van en otra plantilla de Tutor. */
+.atk-cuenta-pagina .tutor-account-page-wrapper :is(.tutor-profile-header, .tutor-account-header) { border: 0; }
+.atk-cuenta-pagina .tutor-account-page-wrapper :is(.tutor-small, .tutor-tiny, .tutor-tiny-2, .tutor-p3, .tutor-btn, .tutor-edit-profile-btn, .tutor-tabs-tab, .tutor-tabs-tab *, .tutor-input, .tutor-badge, .tutor-profile-member-since, .tutor-profile-member-since *, label) { font-size: 1rem !important; line-height: 1.4; }
+@media (min-width: 769px) {
+    .atk-cuenta-pagina .tutor-account-page-wrapper .tutor-account-container { width: min(92%, 1400px); max-width: none; padding-inline: 0; }
+    .atk-cuenta-pagina .tutor-account-page-wrapper :is(.tutor-profile-header, .tutor-account-header) { padding-block: 1.5rem .25rem; }
+    .atk-cuenta-pagina .tutor-profile-settings-section .tutor-profile-settings-tab-content { max-width: 58rem; }
+}
+@media (max-width: 768px) { .atk-cuenta-pagina .tutor-dashboard-layout .tutor-dashboard-header { border: 0; } }
+.atk-cuenta-pagina .tutor-account-page-wrapper :is(.tutor-badge span, .tutor-select-value-text, .tutor-nav-item) { font-size: 1rem !important; }
+.atk-cuenta-pagina .tutor-account-page-wrapper .tutor-user-profile-details .tutor-badge { flex-wrap: wrap; width: fit-content; max-width: 100%; height: auto; }
+.atk-cuenta-pagina .tutor-account-page-wrapper .tutor-user-profile-details :is(.tutor-badge, .tutor-badge *) { white-space: normal !important; overflow-wrap: anywhere; }
+.atk-cuenta-pagina .tutor-user-profile .tutor-profile-card-body { column-gap: clamp(1.5rem, 8vw, 8rem); }
+.atk-cuenta-pagina .tutor-profile-card-body > * { min-width: 0; }
+@media (max-width: 576px) { .atk-cuenta-pagina .tutor-dashboard-page { overflow-x: clip; } }
+/* «Empezar» y «Continuar» solo salían al pasar el ratón. */
+@media (min-width: 960px) { .atk-cuenta-pagina .tutor-progress-card > .tutor-progress-card-actions { top: 50%; inset-inline-end: 1.25rem; opacity: 1; visibility: visible; transform: translateY(-50%); } }
+@media (min-width: 577px) and (max-width: 959px) {
+    .atk-cuenta-pagina .tutor-dashboard-layout { grid-template-columns: 11.5rem minmax(0, 1fr); }
+    .atk-cuenta-pagina .tutor-dashboard-page .tutor-grid:has(> .tutor-stat-card) { grid-template-columns: 1fr 1fr; }
+    .atk-cuenta-pagina .tutor-progress-card { flex-wrap: wrap; }
+    .atk-cuenta-pagina .tutor-progress-card > .tutor-progress-card-actions { position: static; flex-basis: 100%; padding: .75rem 0 0; opacity: 1; visibility: visible; }
+    .atk-cuenta-pagina .tutor-progress-card-actions .tutor-btn { width: 100%; justify-content: center; }
+    .atk-aula .tutor-learning-area .tutor-learning-area-container { width: 92%; max-width: none; padding-inline: 0; }
+}
+@media (min-width: 577px) and (max-width: 768px) { .atk-cuenta-pagina .tutor-dashboard-layout { grid-template-columns: minmax(0, 1fr); } }
+.atk-cuenta-pagina :is(.tutor-dashboard-home-chart-legend, .tutor-dashboard-home-chart-legend *) { font-size: 1rem !important; line-height: 1.4; }
+.atk-cuenta-pagina .tutor-dashboard-header .tutor-h5 { line-height: 1.2; }
+.atk-cuenta-pagina .tutor-dashboard-header .tutor-tiny { margin-top: .35rem; font-size: 1rem; }
+.atk-cuenta-pagina .tutor-dashboard-layout :is(.tutor-dashboard-sidebar, .tutor-dashboard-header) { background: var(--atk-papel); }
+.atk-cuenta-pagina .tutor-dashboard-header .tutor-h5 { font-size: clamp(1.5rem, 2.4vw, 2.2rem); font-weight: 830; letter-spacing: -.04em; }
+.atk-cuenta-pagina .tutor-dashboard-sidebar a { font-size: 1.0625rem; }
+.atk-cuenta-pagina .tutor-student-dashboard-courses { margin-bottom: 2.5rem; }
+.atk-cuenta-pagina .tutor-student-dashboard-courses > .tutor-flex:first-child > .tutor-small { font-size: 1.5rem; font-weight: 800; letter-spacing: -.035em; }
+.atk-cuenta-pagina .tutor-student-dashboard-courses .tutor-btn-link { font-size: 1.0625rem; }
+.atk-cuenta-pagina .tutor-dashboard-page :is(.tutor-small, .tutor-tiny, .tutor-p3) { font-size: 1rem; }
+
+/* Letra de Tutor: venía a 10-14 px. */
+:is(.tutor-learning-area, .tutor-dashboard-layout) :is(.tutor-btn, .tutor-small, .tutor-learning-pages-item, .tutor-popover-menu-item, .tutor-truncate, .tutor-stat-card-title, .tutor-lesson-content .tutor-tiny) { font-size: 1rem; }
+.atk-aula .tutor-learning-sidebar .tutor-tiny-2 { font-size: .9375rem; line-height: 1.4; }
+.atk-cuenta-pagina .tutor-dashboard-sidebar :is(a, .active) { font-size: 1.0625rem; }
+.atk-cuenta-pagina .tutor-dashboard-nav-mobile-text { font-size: .875rem; }
+.atk-cuenta-pagina .tutor-progress-card-title { font-size: 1.35rem; font-weight: 760; letter-spacing: -.03em; line-height: 1.2; }
+.atk-cuenta-pagina :is(.tutor-progress-card-category, .tutor-progress-card-details) { font-size: 1rem; }
+.atk-cuenta-pagina .tutor-progress-card .tutor-btn { min-height: 2.75rem; font-size: 1.0625rem; }
+
+body.page:has(#tutor-registration-wrap) { background-color: var(--atk-papel); }
+#tutor-registration-wrap { margin-inline: 0; border: 1px solid var(--atk-linea); border-radius: .5rem; box-shadow: none; }
+#tutor-registration-wrap label { font-size: 1.0625rem; font-weight: 600; }
+#tutor-registration-wrap .tutor-input { min-height: 3.25rem; border: 1px solid #8b8b90; border-radius: .4rem; background: #fff; font-size: 1.0625rem; }
+#tutor-registration-wrap .tutor-btn-primary { min-height: 3.25rem; border-radius: .4rem; background: var(--color-primary); font-size: 1.125rem; font-weight: 650; }
+.atk-pagina .tutor-btn-primary { background: var(--color-primary); color: #fff; text-decoration: none; }
+
+@media (max-width: 599px) {
+    /* Marcar la clase ocupa su propia línea; anterior y siguiente, debajo. */
+    .atk-aula .tutor-learning-area-footer[data-lesson] { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding-inline: 1rem; }
+    .atk-aula .tutor-learning-area-footer[data-lesson] form { grid-column: 1 / -1; grid-row: 1; }
+    .atk-aula .tutor-learning-area-footer[data-lesson] .tutor-mark-as-complete-button { width: 100%; min-height: 3.25rem; justify-content: center; }
+    .atk-aula .tutor-learning-area-footer[data-lesson] .tutor-mark-as-complete-button > span { width: auto; }
+    .atk-aula .tutor-learning-area-footer[data-lesson] > :last-child { justify-self: end; }
+}
+
+/* Contraste: los grises, el verde agua y el ámbar de Tutor no llegaban a 4,5. */
+.atk-curso :is(.tutor-color-muted, .tutor-meta, .tutor-btn-ghost, .tutor-toggle-btn-text, .tutor-enrolled-info-text, .tutor-enrolled-info-date) { color: var(--atk-gris) !important; }
+.atk-cuenta-pagina .tutor-stat-card-value { color: var(--atk-tinta) !important; }
+.atk-cuenta-pagina :is(.tutor-text-tiny, .tutor-text-small, .tutor-text-subdued) { color: var(--atk-gris); }
+.atk-pagina a.tutor-btn-primary { color: #fff !important; text-decoration: none !important; }
+.atk-pagina:has(> .page-content > .tutor-wrap, #tutor-registration-wrap) { background: none; }
+body.page-template-default { background-color: var(--atk-papel); }
+#tutor-login-form .tutor-input { background: #fff; }
+.tutor-login-modal .tutor-modal-body > :first-child:not(form) { font-size: 1.75rem; font-weight: 830; letter-spacing: -.04em; }
+@media (max-width: 380px) { .atk-acciones { gap: .25rem; } .atk-top__fila { gap: .5rem; } }
+/* En pantallas muy estrechas «Mi cuenta» tocaba el logo: queda el icono, y el texto para lectores. */
+@media (max-width: 345px) { .logged-in .atk-cuenta { min-width: 2.75rem; justify-content: center; } .logged-in .atk-cuenta span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+.atk-curso .tutor-course-details-info, .atk-curso .tutor-course-details-info * { color: var(--atk-gris); }
+.atk-curso .tutor-course-details-info a { color: var(--color-primary) !important; }
+.atk-cuenta-pagina .tutor-text-tiny.tutor-md-block { width: auto; max-width: 70vw; white-space: normal; text-align: left; }
+@media (max-width: 599px) {
+    /* El botón de notas flotaba encima de «Marcar como completo». */
+    .atk-aula .tutor-lesson-content-tab > .tutor-tabs-nav .tutor-btn-ghost-brand { bottom: 8.5rem !important; }
+}
+
+/* Entrar con Google o Facebook: a todo el ancho, como los demás botones */
+.nsl-container.nsl-container-block { margin-top: 1.25rem; }
+/* !important: el plugin escribe su estilo dentro de la página, después de este. */
+.nsl-container.nsl-container-block .nsl-container-buttons { display: grid !important; grid-template-columns: 1fr !important; gap: .6rem; padding: 0; }
+.nsl-container.nsl-container-block .nsl-container-buttons a { max-width: none; margin: 0; text-decoration: none !important; }
+.nsl-container .nsl-button { justify-content: center; align-items: center; min-height: 3.25rem; border-radius: .4rem !important; font-size: 1.0625rem; }
+.nsl-container .nsl-button-default .nsl-button-label-container { flex: 0 1 auto; padding: 0 .5rem; font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; }
+.nsl-container .nsl-button-google { border: 1px solid #8b8b90 !important; box-shadow: none !important; }
+.nsl-container .nsl-button-google .nsl-button-label-container { color: #18181b; }
+.atk-curso__sincompra { font-size: 1.0625rem; line-height: 1.5; }
+.atk-curso__sincompra a { color: var(--color-primary); text-decoration: underline; }
+@media (max-width: 560px) { .tutor-page-wrap:has(> .tutor-login-wrap) { padding-inline: 1rem; } .tutor-page-wrap > .tutor-login-wrap { margin-block: 2rem !important; } }
+
+/* ---------- Certificados ---------- */
+.atk-comprobar { max-width: 40rem; padding-block: clamp(2.5rem, 6vw, 5rem); }
+.atk-comprobar h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); font-weight: 850; letter-spacing: -.046em; line-height: 1.02; }
+.atk-comprobar form { margin-top: 2rem; }
+.atk-comprobar label { display: block; margin-bottom: .4rem; font-size: 1.0625rem; font-weight: 600; }
+.atk-comprobar form > div { display: flex; flex-wrap: wrap; gap: .6rem; }
+.atk-comprobar input { flex: 1 1 16rem; min-height: 3.25rem; padding: 0 1rem; border: 1px solid #8b8b90; border-radius: .4rem; background: #fff; font-size: 1.125rem; }
+
+.atk-diploma-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-block: clamp(1.5rem, 3vw, 2.5rem) 1.25rem; font-size: 1.125rem; }
+.atk-diploma-barra > div { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.atk-diploma-nota { margin-block: 1.25rem clamp(2.5rem, 5vw, 4rem); font-size: 1.0625rem; }
+
+/* Medidas en cqw: lo que se ve en pantalla es lo que sale en el papel. */
+.atk-home:has(> .atk-diploma) { container-type: inline-size; }
+.atk-diploma { --u: 1cqw; position: relative; display: grid; grid-template-columns: 1fr 42%; aspect-ratio: 297 / 210; overflow: hidden; border: 1px solid var(--atk-linea); background: #fff; color: var(--atk-tinta); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.atk-diploma__texto { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: calc(5 * var(--u)) calc(3 * var(--u)) calc(9.5 * var(--u)) calc(5 * var(--u)); }
+.atk-diploma__marca { display: flex; align-items: center; gap: calc(.8 * var(--u)); font-size: calc(2.7 * var(--u)); font-weight: 850; letter-spacing: -.045em; line-height: 1; }
+.atk-diploma__marca img { width: calc(3.2 * var(--u)); height: auto; }
+.atk-diploma__rotulo { font-size: calc(1.6 * var(--u)); font-weight: 650; color: var(--color-primary); }
+.atk-diploma h1 { margin: calc(1 * var(--u)) 0 calc(1.8 * var(--u)); font-size: calc(5.2 * var(--u)); font-weight: 850; letter-spacing: -.046em; line-height: 1; overflow-wrap: anywhere; text-wrap: balance; }
+.atk-diploma__curso { font-size: calc(2.1 * var(--u)); line-height: 1.3; letter-spacing: -.015em; }
+.atk-diploma__curso strong { display: block; font-weight: 750; }
+.atk-diploma dl { display: flex; gap: calc(4 * var(--u)); font-size: calc(1.4 * var(--u)); line-height: 1.4; }
+.atk-diploma dt { color: var(--atk-gris); }
+.atk-diploma dd { margin: 0; font-weight: 650; }
+.atk-diploma__dibujo { display: grid; place-items: center; background: #dfe8fd; padding-bottom: calc(5 * var(--u)); }
+.atk-diploma__dibujo img { width: 100%; height: auto; }
+.atk-diploma__pie { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2em 2em; padding: calc(1.5 * var(--u)) calc(5 * var(--u)); background: var(--color-primary); color: #fff; font-size: calc(1.15 * var(--u)); line-height: 1.4; }
+
+@media screen and (max-width: 760px) {
+	.atk-diploma { --u: .55rem; grid-template-columns: 1fr; aspect-ratio: auto; }
+	.atk-diploma__texto { gap: 2.25rem; padding: 1.5rem 1.25rem 2rem; }
+	.atk-diploma__marca { font-size: 1.6rem; }
+	.atk-diploma__marca img { width: 1.9rem; }
+	.atk-diploma__rotulo, .atk-diploma dl { font-size: 1.0625rem; }
+	.atk-diploma h1 { font-size: 2.6rem; }
+	.atk-diploma__curso { font-size: 1.25rem; }
+	.atk-diploma dl { flex-wrap: wrap; gap: 1rem 2.5rem; }
+	.atk-diploma__dibujo { order: -1; padding: 0; }
+	.atk-diploma__pie { position: static; display: block; padding: 1rem 1.25rem; font-size: 1rem; }
+	.atk-diploma__pie span { display: block; }
+	.atk-diploma__pie span + span { margin-top: .5rem; }
+}
+@media print {
+	body:has(.atk-diploma) { background: #fff; }
+	body:has(.atk-diploma) :is(header.atk-top, .atk-aviso, .atk-pie, .atk-barra, .atk-diploma-barra, .atk-diploma-nota, #wpadminbar, #mobile-nav, .tutor-login-modal) { display: none !important; }
+	body:has(.atk-diploma) * { min-height: 0; }
+	body:has(.atk-diploma) :is(#page, #content, main, .atk-home) { width: auto; max-width: none; margin: 0 !important; padding: 0 !important; }
+	.atk-home:has(> .atk-diploma) { container-type: normal; }
+	.atk-diploma { --u: 2.97mm; width: 297mm; height: 209.5mm; aspect-ratio: auto; border: 0; break-inside: avoid; }
+}
+
+.atk-certificados { margin-block: 2rem; }
+.atk-certificados h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.035em; }
+.atk-certificados ul { margin: .75rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--atk-linea); }
+.atk-certificados li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding: .9rem 0; border-bottom: 1px solid var(--atk-linea); }
+.atk-certificados strong { display: block; font-size: 1.125rem; }
+.atk-certificados small { font-size: 1rem; color: var(--atk-gris); }
+.atk-certificado-hecho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; padding: 1.25rem; border-radius: .5rem; background: var(--atk-azul-suave); font-size: 1.0625rem; }
+.atk-certificado-boton { margin-bottom: .75rem; }
+.atk-diploma + .atk-diploma-nota { margin-top: 1.25rem; }
+/* Con el enlace al certificado los botones van al lado del título, no encima. */
+@media (min-width: 960px) {
+	.atk-cuenta-pagina .tutor-progress-card:has(> .tutor-progress-card-actions .atk-enlace) { display: flex; align-items: center; gap: 1.5rem; }
+	.atk-cuenta-pagina .tutor-progress-card:has(> .tutor-progress-card-actions .atk-enlace) > .tutor-progress-card-inner { flex: 1; min-width: 0; }
+	.atk-cuenta-pagina .tutor-progress-card:has(.atk-enlace) .tutor-progress-card-content { flex: 1 1 0; }
+	.atk-cuenta-pagina .tutor-progress-card > .tutor-progress-card-actions:has(.atk-enlace) { position: static; transform: none; flex: none; gap: 1rem; }
+}
+
+/* ---------- Notas de las clases ---------- */
+.atk-notas { padding: 1.5rem; }
+.atk-notas form > label { display: block; margin-bottom: .4rem; font-size: 1.0625rem; font-weight: 650; }
+.atk-notas textarea { display: block; width: 100%; padding: .7rem .9rem; border: 1.5px solid #75757c; border-radius: .4rem; background: #fff; color: var(--atk-tinta); font-size: 1.0625rem; line-height: 1.5; }
+.atk-notas textarea:focus { border-color: var(--color-primary); outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.atk-notas__pie { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: .75rem; }
+.atk-notas__minuto { display: inline-flex; align-items: center; gap: .45rem; font-size: 1.0625rem; }
+.atk-notas__minuto[hidden] { display: none; }
+.atk-notas__minuto input { width: 1.15rem; height: 1.15rem; accent-color: var(--color-primary); }
+.atk-notas__error { margin-top: .6rem; font-weight: 650; color: #b3261e; }
+.atk-notas__error:empty { display: none; }
+.atk-notas__privadas { margin-top: 1.25rem; font-size: 1rem; color: var(--atk-gris); }
+:is(.atk-notas, .atk-notas-cuenta) ul { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+:is(.atk-notas, .atk-notas-cuenta) ul:empty { display: none; }
+.atk-apunte { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: .5rem 1rem; align-items: start; padding: 1rem 0; border-top: 1px solid var(--atk-linea); }
+.atk-apunte__minuto { padding: .3rem .5rem; border-radius: .35rem; background: var(--atk-azul-suave); color: #043cb8; font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; text-decoration: none; cursor: pointer; }
+.atk-apunte__minuto:hover { background: var(--color-primary); color: #fff; }
+.atk-apunte__texto { grid-column: 2; padding-top: .2rem; font-size: 1.0625rem; line-height: 1.55; overflow-wrap: anywhere; }
+.atk-apunte:not(:has(.atk-apunte__minuto)) .atk-apunte__texto { grid-column: 1 / span 2; }
+.atk-apunte__botones { display: flex; gap: 1rem; }
+.atk-apunte__botones button { padding: .3rem 0; font-size: 1rem; font-weight: 600; color: var(--atk-gris); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.atk-apunte__botones button:hover { color: var(--color-primary); }
+.atk-notas-cuenta > h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.035em; }
+.atk-notas-cuenta section { margin-top: 2rem; }
+.atk-notas-cuenta h3 { font-size: 1.25rem; font-weight: 750; letter-spacing: -.025em; }
+.atk-notas-cuenta h3 a:hover { color: var(--color-primary); }
+.atk-notas-cuenta ul { margin-top: .75rem; }
+@media (max-width: 576px) { .atk-notas { padding: 1.25rem 1rem; } .atk-apunte { grid-template-columns: 4.5rem minmax(0, 1fr); } .atk-apunte__botones { grid-column: 2; } }
+
+/* Pestaña «Preguntas»: como «Notas», con cada pregunta enlazada a su conversación. */
+.atk-preguntas li > a { font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.atk-preguntas li > p { margin: .25rem 0 0; color: var(--atk-gris); font-size: 1rem; }
+.atk-preguntas li { padding: 1rem 0; border-top: 1px solid var(--atk-linea); }
+.atk-preguntas .atk-notas__pie span { color: var(--atk-gris); }
+@media (max-width: 599px) { .atk-aula .tutor-lesson-content-tab > .tutor-tabs-nav { flex-wrap: wrap; overflow: visible; } }

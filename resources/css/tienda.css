@@ -1,0 +1,216 @@
+/* ============================================================
+   Fase 4 · Tienda de SureCart (listado, producto) y páginas de
+   texto. Todo acotado a .animatek-tienda para no tocar el
+   formulario de pago.
+   ============================================================ */
+.animatek-tienda { font-size: 1.125rem; }
+.animatek-tienda .wp-block-surecart-product-page { max-width: none; margin: 0; }
+.animatek-tienda .wp-block-columns.alignwide { gap: clamp(2rem, 5vw, 5rem); align-items: flex-start !important; margin-bottom: 0; }
+.animatek-tienda :is(.wp-block-surecart-product-media, .sc-image-slider) img { display: block; width: 100%; height: auto; margin: 0; border-radius: .5rem; background: var(--atk-suave); }
+.animatek-tienda :is(h1, h2, h3), .animatek-tienda .wp-block-surecart-product-title { color: var(--atk-tinta) !important; font-weight: 830; letter-spacing: -.04em; line-height: 1.08; }
+.animatek-tienda h1.wp-block-surecart-product-title { font-size: clamp(2.2rem, 4vw, 3.6rem) !important; }
+.animatek-tienda .wp-block-surecart-product-selected-price-amount { font-size: 2.2rem !important; font-weight: 800; letter-spacing: -.04em; color: var(--atk-tinta); }
+.animatek-tienda .wp-block-surecart-product-description, .animatek-tienda .wp-block-surecart-product-description * { color: var(--atk-gris) !important; line-height: 1.6; }
+.animatek-tienda .wp-block-surecart-product-description :is(h1, h2) { margin: 1.75rem 0 .5rem !important; font-size: 1.5rem !important; line-height: 1.15; color: var(--atk-tinta) !important; }
+.animatek-tienda .wp-block-surecart-product-description h3 { margin: 1.5rem 0 .4rem !important; font-size: 1.25rem !important; color: var(--atk-tinta) !important; }
+.animatek-tienda .wp-block-surecart-product-description :is(p, li) { font-size: 1.125rem !important; }
+.animatek-tienda .wp-block-surecart-product-description p { margin: 0 0 .9rem !important; }
+.animatek-tienda .wp-block-surecart-product-description ul { list-style: disc; margin: 0 0 1rem !important; padding-left: 1.25rem; }
+.animatek-tienda .wp-block-surecart-product-description ol { list-style: decimal; margin: 0 0 1rem !important; padding-left: 1.25rem; }
+.animatek-tienda .wp-block-surecart-product-description strong { color: var(--atk-tinta) !important; }
+.animatek-tienda .wp-block-surecart-product-description blockquote { margin: 1rem 0 !important; padding-left: 1.25rem; border-left: 3px solid var(--color-primary); }
+.animatek-tienda .sc-tag { background: var(--atk-azul-suave) !important; color: #043cb8 !important; border: 0 !important; font-size: 1rem !important; }
+.animatek-tienda label { font-size: 1.0625rem !important; color: var(--atk-tinta) !important; }
+.animatek-tienda :is(.sc-button__link, .wp-block-button__link) { min-height: 3.25rem; border-radius: .4rem !important; font-size: 1.125rem !important; font-weight: 650 !important; }
+.animatek-tienda .wp-block-surecart-product-buy-buttons .wp-block-button:first-child :is(.sc-button__link, .wp-block-button__link) { background: var(--color-primary) !important; border: 1px solid var(--color-primary) !important; color: #fff !important; }
+.animatek-tienda .wp-block-surecart-product-buy-buttons .wp-block-button:first-child .sc-button__link:hover { background: #0034be !important; }
+.animatek-tienda .wp-block-surecart-product-buy-buttons .wp-block-button:not(:first-child) :is(.sc-button__link, .wp-block-button__link) { background: none !important; border: 1.5px solid var(--atk-tinta) !important; color: var(--atk-tinta) !important; }
+/* La plantilla de SureCart trae dos «Comprar ahora» iguales: se oculta el repetido. Si el primero
+   vuelve a ser «Añadir al carrito», se ven los dos. */
+.animatek-tienda .wp-block-surecart-product-buy-buttons .wp-block-button[data-wp-context*='"addToCart":false'] ~ .wp-block-button[data-wp-context*='"addToCart":false'] { display: none !important; }
+/* Sin foto, SureCart pone un marcador gris enorme: la ficha pasa a una columna. */
+.animatek-tienda .wp-block-column:has(> .wp-block-surecart-product-media img[src*="images/placeholder"]) { display: none !important; }
+.animatek-tienda .wp-block-column:has(> .wp-block-surecart-product-media img[src*="images/placeholder"]) ~ .wp-block-column { flex-basis: 100% !important; max-width: 46rem; }
+.animatek-tienda :is(.wp-block-surecart-product-page, .wp-block-surecart-product-list-related) { padding-inline: 0 !important; }
+
+/* Tarjetas */
+.animatek-tienda .wp-block-surecart-product-list-related { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--atk-tinta); }
+.animatek-tienda :is(.sc-product-item, .sc-product-item > form, .sc-product-item-link) { height: 100%; }
+.animatek-tienda .sc-product-item-link { display: flex; flex-direction: column; text-decoration: none !important; }
+.animatek-tienda .sc-product-item-link > .wp-block-group { display: flex; flex: 1; flex-direction: column; overflow: hidden; background: none !important; border: 0 !important; box-shadow: none !important; }
+.animatek-tienda .sc-product-item-link > .wp-block-group > .wp-block-group { background: none !important; }
+.animatek-tienda .sc-product-item .wp-block-cover { aspect-ratio: 4 / 3 !important; min-height: 0 !important; height: auto !important; margin: 0 !important; border-radius: .5rem !important; overflow: hidden; background: var(--atk-suave); }
+/* Sin imagen, el logo sobre papel en vez de un hueco. */
+.animatek-tienda .sc-product-item .wp-block-cover:not(:has(img)) { background: var(--atk-azul-suave) url("/wp-content/themes/animatek-2027/images/portada/Logotek2025azulwebp.webp") center 62% / 4rem no-repeat !important; }
+.animatek-tienda .sc-product-item .wp-block-cover:not(:has(img)) .wp-block-cover__background { display: none; }
+.animatek-tienda .sc-product-item .wp-block-surecart-product-title { margin-top: 1rem !important; font-size: 1.3rem !important; font-weight: 760; letter-spacing: -.03em; line-height: 1.2; }
+.animatek-tienda .sc-product-item-link:hover .wp-block-surecart-product-title { color: var(--color-primary) !important; }
+.animatek-tienda .sc-product-item .wp-block-surecart-product-list-price, .animatek-tienda .sc-product-item .wp-block-surecart-product-list-price * { font-size: 1.125rem !important; font-weight: 650; color: var(--atk-gris) !important; }
+.animatek-tienda :is([class*="product-list-filter"], [class*="product-list-sort"]) { font-size: 1.0625rem; color: var(--atk-tinta) !important; }
+.animatek-tienda :is(input[type=search], input[type=text]) { min-height: 2.75rem; border-color: #8b8b90 !important; background: #fff !important; color: var(--atk-tinta) !important; font-size: 1.0625rem; }
+
+/* === Páginas de texto (registro, legales, carrito…) === */
+.atk-pagina { padding-bottom: clamp(3rem, 6vw, 6rem); overflow-wrap: anywhere; }
+.atk-pagina > h1 { max-width: 16em; }
+.atk-pagina .atk-texto li:empty { display: none; }
+.atk-pagina .atk-texto :is(p, ul, ol) { margin-bottom: 1.1em; }
+.atk-pagina .atk-texto br + p, .atk-pagina .atk-texto p > br:first-child { margin-top: 0; }
+.atk-pagina #tutor-registration-wrap { max-width: 34rem; margin-inline: 0 auto !important; }
+.atk-pagina :has(> #tutor-registration-wrap) { margin-inline: 0; padding-inline: 0; max-width: none; justify-content: flex-start; justify-items: start; }
+.atk-pagina > h1 { margin: clamp(2rem, 4vw, 4rem) 0 .5em; font-size: clamp(2.4rem, 4.6vw, 4.2rem); font-weight: 850; letter-spacing: -.046em; line-height: 1.02; }
+.atk-pagina > .atk-hero__intro { margin-bottom: 2rem; }
+
+/* === La tienda y la ficha de producto (inc/animatek-tienda.php) === */
+.atk-tienda .atk-cab > p { margin: 0; max-width: 34ch; color: var(--atk-gris); }
+.atk-tienda .atk-entrada .atk-hero__intro { max-width: 34em; }
+.atk-articulos { display: grid; gap: 2.75rem 2rem; }
+.atk-articulo { display: flex; flex-direction: column; min-width: 0; }
+.atk-articulo__img img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .5rem; }
+.atk-articulo__texto { display: flex; flex: 1; flex-direction: column; padding-top: 1.1rem; }
+.atk-home .atk-articulo :is(h2, h3) { margin: 0 0 .4rem; font-size: clamp(1.5rem, 2vw, 1.9rem); font-weight: 780; letter-spacing: -.035em; line-height: 1.12; }
+.atk-articulo :is(h2, h3) a { color: inherit; }
+.atk-articulo :is(h2, h3) a:hover { color: var(--color-primary); }
+.atk-articulo__texto > p { max-width: 46ch; color: var(--atk-gris); }
+.atk-articulo__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; margin-top: auto; padding-top: 1.25rem; }
+.atk-home :is(.atk-articulo, .atk-tarifas) .atk-precio { font-size: 1.85rem; }
+.atk-articulo--pack { grid-column: 1 / -1; padding: clamp(1.25rem, 2.5vw, 2.25rem); border-radius: .5rem; background: var(--atk-azul-suave); }
+.atk-articulo--pack .atk-articulo__img { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.atk-home .atk-articulo--pack h3 { font-size: clamp(1.9rem, 3vw, 2.9rem); }
+.atk-tarifas { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--atk-linea); }
+.atk-tarifas li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .75rem 1.5rem; padding: 1.4rem 0; border-top: 1px solid var(--atk-linea); }
+.atk-tarifas li > div { grid-column: 1 / -1; }
+.atk-home .atk-tarifas h3 { margin: 0 0 .25rem; font-size: 1.5rem; font-weight: 760; letter-spacing: -.03em; }
+.atk-tarifas li p:not(.atk-precio) { max-width: 60ch; color: var(--atk-gris); }
+.atk-home .atk-tarifas__pie { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 1.5rem; }
+.atk-producto { display: grid; gap: 2rem 6%; align-items: start; padding-block: 1.5rem clamp(3rem, 6vw, 6rem); }
+.atk-producto__img { display: grid; gap: .75rem; }
+.atk-producto__img img { width: 100%; height: auto; border-radius: .5rem; }
+.atk-producto h1 { margin: 0 0 .35em; font-size: clamp(2.4rem, 4.4vw, 4.1rem); font-weight: 850; letter-spacing: -.045em; line-height: 1.03; }
+.atk-producto .atk-precio { margin: 1.5rem 0 1rem; }
+.atk-producto .atk-boton { width: 100%; max-width: 24rem; min-height: 3.6rem; font-size: 1.1875rem; }
+.atk-home .atk-producto__nota { margin-top: .75rem; color: var(--atk-gris); }
+.atk-home .atk-producto h2 { margin: 2.25rem 0 .75rem; font-size: 1.4rem; font-weight: 760; letter-spacing: -.03em; }
+.atk-producto__lista { list-style: none; margin: 0 0 1.5rem; padding: 0; border-bottom: 1px solid var(--atk-linea); }
+.atk-producto__lista li { padding: .7rem 0; border-top: 1px solid var(--atk-linea); }
+.atk-producto__texto { max-width: 65ch; font-size: 1.1875rem; line-height: 1.6; }
+.atk-producto__texto > * { margin: 0 0 1.1rem; }
+.atk-home .atk-producto__texto :is(h2, h3) { margin: 1.75rem 0 .5rem; font-size: 1.4rem; letter-spacing: -.03em; line-height: 1.2; }
+.atk-home .atk-producto__texto > p { max-width: none; }
+.atk-producto__texto > :first-child { margin-top: 0; }
+@media (min-width: 600px) { .atk-articulos { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 782px) {
+    .atk-tarifas li { grid-template-columns: 1fr 11rem 9rem; }
+    .atk-tarifas li > div { grid-column: auto; }
+    .atk-producto { grid-template-columns: 1.15fr 1fr; }
+    .atk-articulo--pack { flex-direction: row; align-items: center; gap: 2.5rem; }
+    .atk-articulo--pack > .atk-articulo__img { flex: 1.4; }
+    .atk-articulo--pack > .atk-articulo__texto { padding-top: 0; }
+}
+@media (min-width: 1080px) { .atk-articulos:has(> :nth-child(3)) { grid-template-columns: repeat(3, 1fr); } }
+
+/* === /pago/ (template-parts/pago.php). El formulario es de SureCart: se le da la vuelta con sus variables === */
+.atk-pago { background: var(--atk-papel, #faf9f5); --sc-color-primary-500: #064cf0; --sc-color-primary-text: #fff; --sc-focus-ring-color-primary: #064cf0; --sc-input-height-large: 3.25rem; --sc-input-height-medium: 3.25rem; --sc-input-font-size-medium: 1.0625rem; --sc-input-label-font-size-medium: 1.0625rem; --sc-input-label-color: var(--atk-tinta); --sc-input-border-color: #8b8b90; --sc-input-border-radius-medium: .4rem; --sc-input-placeholder-color: #66666b; --sc-button-font-size-large: 1.1875rem; --sc-button-font-size-medium: 1.0625rem; --sc-font-size-small: 1rem; --sc-font-size-x-small: 1rem; --sc-font-size-medium: 1.0625rem; --sc-line-item-title-color: var(--atk-tinta); --sc-price-label-color: var(--atk-gris); --sc-font-sans: Inter, sans-serif; }
+.atk-pago__cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
+.atk-pago__marca { display: inline-flex; align-items: center; gap: .45rem; font-size: 1.6rem; font-weight: 830; letter-spacing: -.05em; color: var(--atk-tinta); text-decoration: none; }
+.atk-pago main { padding-block: clamp(1.5rem, 4vw, 3.5rem) 3rem; border-top: 1px solid var(--atk-tinta); }
+.atk-pago main > h1 { margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); font-size: clamp(2.2rem, 4.2vw, 3.8rem); font-weight: 850; letter-spacing: -.045em; line-height: 1.03; }
+.atk-pago__form :is(sc-columns, .wp-block-surecart-columns) { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 2rem !important; min-height: 0 !important; background: none !important; }
+.atk-pago__form :is(sc-column, .wp-block-surecart-column) { box-sizing: border-box; width: 100%; padding: 0 !important; --sc-column-padding: 0; background: none !important; --sc-column-content-width: 100% !important; max-width: none; align-self: start; }
+.atk-pago__form :is(sc-column, .wp-block-surecart-column):nth-of-type(2) { order: -1; padding: clamp(1.25rem, 2.5vw, 2rem) !important; border-radius: .5rem; background: var(--atk-azul-suave) !important; }
+/* La cabecera ya lleva la marca: fuera el logo o la foto que traiga el formulario. */
+.atk-pago__form :is(.wp-block-image, .wp-block-surecart-store-logo, sc-store-logo) { display: none !important; }
+.atk-pago__vacio { display: grid; justify-items: start; gap: 1.25rem; font-size: 1.25rem; }
+.atk-pago__vacio[hidden], .atk-pago__form[hidden] { display: none; }
+.atk-home .atk-pago__pie { margin-top: 2.5rem; color: var(--atk-gris); }
+/* En el móvil la columna de SureCart impone 30 px por dentro, con más fuerza que cualquier regla de fuera. */
+@media (max-width: 899px) { .atk-pago__form sc-column:first-of-type { min-width: calc(100% + 60px); margin-inline: -30px; } }
+@media (min-width: 900px) {
+    .atk-pago__form :is(sc-columns, .wp-block-surecart-columns) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 6% !important; }
+    .atk-pago__form :is(sc-column, .wp-block-surecart-column):nth-of-type(2) { order: 0; position: sticky; top: 1.5rem; }
+}
+
+/* === Barra lateral de SureCart: retomar una compra a medias === */
+.sc-cart-wrapper, .wp-block-surecart-cart-icon { --sc-color-primary-500: #064cf0; --sc-font-sans: Inter, sans-serif; }
+.sc-cart-drawer { top: var(--wp-admin--admin-bar--height, 0px) !important; background: var(--atk-papel) !important; color: var(--atk-tinta); }
+.sc-cart-drawer .sc-drawer__wrapper { min-height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px) - 2px); }
+.sc-cart-drawer :is(p, a:not(.sc-button__link), span, div) { color: var(--atk-tinta) !important; }
+.sc-cart-drawer .wp-block-surecart-cart-line-item-title { font-size: 1.125rem; font-weight: 700 !important; }
+.sc-cart-drawer [class*="has-text-color"]:not(.wp-block-surecart-cart-line-item-title) { font-size: 1rem !important; }
+.sc-cart-drawer :is([class*="cart-line-item-quantity"], [class*="save-for-later"], [class*="cart-line-item-save"]) { display: none !important; }
+.sc-cart-drawer .wp-block-surecart-slide-out-cart-items-submit { min-height: 3.4rem; background: var(--color-primary) !important; border-radius: .4rem !important; color: #fff !important; font-size: 1.1875rem; font-weight: 650; }
+.sc-cart-drawer .wp-block-surecart-slide-out-cart-items-submit.sc-button__link :is(span, div, svg) { color: #fff !important; }
+.sc-cart-drawer .wp-block-surecart-slide-out-cart-items-subtotal { align-items: flex-start; }
+.sc-cart-drawer .wp-block-surecart-slide-out-cart-items-subtotal > :last-child { white-space: nowrap; flex-shrink: 0; }
+.sc-cart-drawer p.wp-block-paragraph:first-of-type { font-weight: 700 !important; font-size: 1.125rem !important; }
+
+/* === Mis compras (template-parts/compras.php) === */
+.atk-compras { padding-block: clamp(2rem, 4vw, 4rem); --sc-color-primary-500: #064cf0; --sc-color-primary-text: #fff; --sc-font-sans: Inter, sans-serif; --sc-font-size-small: 1rem; --sc-font-size-x-small: 1rem; --sc-font-size-medium: 1.0625rem; --sc-input-height-medium: 3.25rem; --sc-input-height-large: 3.25rem; --sc-input-font-size-medium: 1.0625rem; --sc-input-label-font-size-medium: 1.0625rem; --sc-input-label-color: var(--atk-tinta); --sc-input-border-color: #8b8b90; --sc-input-border-radius-medium: .4rem; --sc-button-font-size-medium: 1.0625rem; }
+.atk-compras__cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
+.atk-compras h1 { margin: 0; font-size: clamp(2.4rem, 4.6vw, 4.2rem); font-weight: 850; letter-spacing: -.046em; line-height: 1.02; }
+.atk-compras__cab p:not(.atk-hero__intro) { display: flex; gap: 1.5rem; margin: 0; }
+.atk-compras__menu { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin: 1.75rem 0 2rem; border-bottom: 1px solid var(--atk-linea); }
+.atk-compras__menu a { padding: .75rem 0; border-bottom: 3px solid transparent; font-size: 1.0625rem; font-weight: 600; color: var(--atk-gris); text-decoration: none; }
+.atk-compras__menu a:hover { color: var(--color-primary); }
+.atk-compras__menu [aria-current] { border-color: var(--color-primary); color: var(--atk-tinta); }
+.atk-compras--fuera { display: grid; gap: 2rem 8%; align-items: start; }
+.atk-compras--fuera .atk-compras__cab { display: block; }
+.atk-compras--fuera .atk-hero__intro { margin-top: 1.25rem; }
+@media (min-width: 900px) { .atk-compras--fuera { grid-template-columns: 1fr 1fr; } }
+
+body.atk-compras-pagina { background: var(--atk-papel) !important; }
+.atk-compras-pagina :is(.atk-top, .atk-pie, .atk-compras__menu) a { text-decoration: none; }
+.atk-compras { --sc-color-gray-500: #4a4a4d; --sc-color-gray-400: #4a4a4d; }
+
+/* === Gear === */
+.atk-equipo__entrada figure { margin: 0; }
+.atk-equipo__entrada img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+.atk-home .atk-equipo__aviso { margin: 1.25rem 0 1.5rem; max-width: 46ch; font-size: 1.0625rem; color: var(--atk-gris); }
+.atk-equipo .atk-articulo__texto > p + p { margin-top: .9rem; }
+.atk-equipo .atk-articulos { margin-top: 2rem; }
+.atk-equipo .atk-articulos:has(> :nth-child(4)) { grid-template-columns: minmax(0, 1fr); }
+.atk-equipo__rack { display: block; width: 100%; height: auto; margin-top: 2rem; border-radius: .5rem; }
+.atk-equipo__modulos { display: grid; gap: 1.5rem 2rem; margin: 2rem 0 0; }
+.atk-equipo__modulos dt { font-size: 1.1875rem; font-weight: 720; letter-spacing: -.02em; }
+.atk-equipo__modulos dd { margin: .3rem 0 0; color: var(--atk-gris); }
+@media (min-width: 700px) { .atk-equipo .atk-articulos:has(> :nth-child(4)) { grid-template-columns: 1fr 1fr; } .atk-equipo__modulos { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .atk-equipo__entrada { grid-template-columns: 1fr 1.15fr; align-items: center; } .atk-equipo__modulos { grid-template-columns: repeat(3, 1fr); } }
+
+/* La columna de SureCart sobresale a propósito para compensar su relleno: se recorta en el borde de la pantalla. */
+@media (max-width: 40rem) { .atk-pago__form { margin-inline: -1rem; padding-inline: 1rem; overflow-x: clip; } }
+
+/* === Legales === */
+.atk-legal__menu { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-bottom: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--atk-linea); }
+.atk-legal__menu a { padding: .75rem 0; font-size: 1.0625rem; font-weight: 600; color: var(--atk-tinta); text-decoration: none; }
+.atk-legal__menu a[aria-current] { color: var(--color-primary); box-shadow: inset 0 -2px; }
+.atk-legal .atk-texto { max-width: 50rem; overflow-wrap: break-word; }
+.atk-legal .atk-texto h2 { margin: 1.9em 0 .5em; font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; scroll-margin-top: 6rem; }
+.atk-legal .atk-texto h3 { margin: 1.5em 0 .4em; font-size: 1.25rem; font-weight: 750; }
+.atk-legal .atk-texto > h2:first-child { margin-top: 0; }
+.atk-legal .atk-texto .atk-boton { color: #fff; text-decoration: none; }
+.atk-legal .atk-texto .atk-legal__indice { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding: 0; list-style: none; }
+.atk-legal #politica-de-privacidad, .atk-legal #politica-de-cookies { margin-top: 2.6em; }
+@media (max-width: 40rem) {
+    .atk-legal thead { display: none; }
+    .atk-legal :is(table, tbody, tr, td) { display: block; }
+    .atk-legal tr { padding: .9rem 0; border-top: 1px solid var(--atk-linea); }
+    .atk-legal .atk-texto td { padding: .15rem 0; border: 0; }
+    .atk-legal td:first-child { font-weight: 700; }
+}
+.atk-pago__acepto { display: block; margin-top: 1.25rem; }
+.atk-pago__acepto::part(label) { font-size: 1.0625rem; line-height: 1.45; white-space: normal; }
+.atk-pago__legal { margin: .75rem 0 1.25rem; font-size: 1rem; line-height: 1.5; color: var(--atk-gris); }
+
+.atk-desistir { max-width: 40rem; margin-bottom: 1.5rem; }
+.atk-desistir .atk-boton { width: auto; font-size: 1.0625rem; }
+.atk-desistir .atk-cita__error { margin: .75rem 0 0; font-weight: 650; color: #b3261e; }
+.atk-desistir .atk-cita__error:empty { display: none; }
+.atk-legal #desistir { scroll-margin-top: 2rem; }
+
+/* Vídeo de la ficha del curso: portada hasta que se pulsa. */
+.atk-yt-marco { position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: .5rem; background: #111; }
+.atk-yt-marco iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.atk-yt { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #111; cursor: pointer; }
+.atk-yt img { width: 100%; height: 100%; object-fit: cover; }
+.atk-yt span { position: absolute; inset: 0; margin: auto; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--color-primary); }
+.atk-yt span::after { content: ""; position: absolute; left: 1.75rem; top: 1.35rem; border: .9rem solid transparent; border-left: 1.45rem solid #fff; border-right: 0; }
+.atk-yt:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }

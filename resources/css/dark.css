@@ -1,0 +1,638 @@
+/* ============================================================
+   ANIMATEK DARK (único modo del sitio)
+   <html data-theme="dark"> es estático: se fija en header.php
+   y no existe toggle. Este archivo remapea las utilidades
+   claras de las plantillas a la paleta oscura slate:
+
+     base    #0f172a   (slate-900)
+     sutil   #172033
+     card    #1e293b   (slate-800)
+     borde   #334155   (slate-700)
+     hondo   #020617   (slate-950: header, footer, heros)
+
+   Se importa sin @layer (unlayered) de forma intencional.
+   Los estilos unlayered tienen mayor prioridad que cualquier
+   @layer de Tailwind, lo que garantiza que estos overrides
+   (marcados con !important) ganen siempre la cascada.
+   ============================================================ */
+
+/* === BASE === */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+[data-theme="dark"] body {
+    background-color: #0f172a !important;
+    color: #e2e8f0 !important;
+}
+
+/* Fondos blancos y claros → superficie oscura */
+[data-theme="dark"] .bg-white { background-color: #1e293b !important; }
+[data-theme="dark"] .bg-slate-50 { background-color: #0f172a !important; }
+[data-theme="dark"] .bg-slate-100 { background-color: #172033 !important; }
+[data-theme="dark"] .bg-slate-200 { background-color: #0f172a !important; }
+[data-theme="dark"] .bg-zinc-100 { background-color: #172033 !important; }
+[data-theme="dark"] .bg-gray-50 { background-color: #0f172a !important; }
+[data-theme="dark"] .bg-slate-50\/80 { background-color: #172033cc !important; }
+[data-theme="dark"] .bg-slate-50\/50 { background-color: #17203380 !important; }
+
+/* Card CTA testimonios "El siguiente eres tú" */
+[data-theme="dark"] .testimonios-cta-card {
+    background: linear-gradient(135deg, #1e1e35 0%, #22183a 100%) !important;
+}
+[data-theme="dark"] .testimonios-cta-card p {
+    color: #e2e8f0 !important;
+}
+[data-theme="dark"] .testimonios-cta-card p[style*="color"] {
+    color: #c4b5fd !important;
+}
+[data-theme="dark"] .testimonios-cta-card .text-slate-500 {
+    color: #94a3b8 !important;
+}
+[data-theme="dark"] .testimonios-cta-card div[style*="background"] {
+    background: linear-gradient(135deg, #2e2060, #3b1f5a) !important;
+    color: #c4b5fd !important;
+}
+
+/* Chips de colores (bg-indigo-50, bg-cyan-50, bg-purple-50, etc.) */
+[data-theme="dark"] .bg-indigo-50 { background-color: #1e1e38 !important; }
+[data-theme="dark"] .bg-cyan-50 { background-color: #0f2130 !important; }
+[data-theme="dark"] .bg-purple-50 { background-color: #221830 !important; }
+[data-theme="dark"] .bg-emerald-50 { background-color: #0f2520 !important; }
+[data-theme="dark"] .bg-amber-50 { background-color: #251e0f !important; }
+[data-theme="dark"] .bg-rose-50 { background-color: #2a1520 !important; }
+[data-theme="dark"] .bg-blue-50 { background-color: #0f1e30 !important; }
+[data-theme="dark"] .bg-green-50 { background-color: #0f2518 !important; }
+[data-theme="dark"] .bg-yellow-50 { background-color: #25200f !important; }
+[data-theme="dark"] .bg-pink-50 { background-color: #2a1525 !important; }
+[data-theme="dark"] .text-indigo-600 { color: #818cf8 !important; }
+[data-theme="dark"] .text-cyan-600 { color: #22d3ee !important; }
+[data-theme="dark"] .text-purple-600 { color: #c084fc !important; }
+[data-theme="dark"] .text-emerald-600 { color: #34d399 !important; }
+[data-theme="dark"] .text-amber-600 { color: #fbbf24 !important; }
+[data-theme="dark"] .text-rose-600 { color: #fb7185 !important; }
+[data-theme="dark"] .text-blue-600 { color: #60a5fa !important; }
+[data-theme="dark"] .text-green-600 { color: #4ade80 !important; }
+[data-theme="dark"] .border-emerald-100 { border-color: #0f3828 !important; }
+
+/* Step cards "Cómo funcionan las clases" (page-clases-privadas)
+   Forzamos fondo neutro en la tarjeta exterior con borde azul sutil. El ícono
+   interior conserva su tinte primary porque no lleva la clase .step-card. */
+[data-theme="dark"] .step-card {
+    background-color: #1e293b !important;
+    border-color: #1e3a5f !important;
+}
+
+/* Gradientes claros → gradientes oscuros (override directo de background-image) */
+[data-theme="dark"] .bg-gradient-to-br.from-slate-50,
+[data-theme="dark"] .bg-gradient-to-br.from-slate-100 {
+    background-image: linear-gradient(to bottom right, #0f172a, #172033) !important;
+}
+[data-theme="dark"] .bg-gradient-to-b.from-slate-50,
+[data-theme="dark"] .bg-gradient-to-b.from-slate-100 {
+    background-image: linear-gradient(to bottom, #0f172a, #172033) !important;
+}
+[data-theme="dark"] .bg-gradient-to-r.from-slate-50,
+[data-theme="dark"] .bg-gradient-to-r.from-slate-100 {
+    background-image: linear-gradient(to right, #0f172a, #172033) !important;
+}
+/* Fallback para cualquier gradiente con from-slate-* */
+[data-theme="dark"] [class*="bg-gradient"].from-slate-50,
+[data-theme="dark"] [class*="bg-gradient"].from-slate-100,
+[data-theme="dark"] [class*="bg-gradient"].from-white {
+    background-image: linear-gradient(to bottom right, #0f172a, #172033) !important;
+}
+
+/* Textos claros → texto oscuro */
+[data-theme="dark"] .text-slate-950,
+[data-theme="dark"] .text-zinc-950 { color: #f8fafc !important; }
+[data-theme="dark"] .text-slate-900,
+[data-theme="dark"] .text-zinc-900,
+[data-theme="dark"] .text-gray-900 { color: #e2e8f0 !important; }
+[data-theme="dark"] .text-slate-800,
+[data-theme="dark"] .text-zinc-800 { color: #cbd5e1 !important; }
+[data-theme="dark"] .text-slate-700,
+[data-theme="dark"] .text-zinc-700 { color: #94a3b8 !important; }
+[data-theme="dark"] .text-slate-600,
+[data-theme="dark"] .text-zinc-600,
+[data-theme="dark"] .text-gray-600 { color: #94a3b8 !important; }
+[data-theme="dark"] .text-slate-500,
+[data-theme="dark"] .text-gray-500 { color: #64748b !important; }
+[data-theme="dark"] .text-black { color: #e2e8f0 !important; }
+
+/* Bordes */
+[data-theme="dark"] .border-slate-300,
+[data-theme="dark"] .border-zinc-300 { border-color: #475569 !important; }
+[data-theme="dark"] .hover\:border-slate-300:hover { border-color: #475569 !important; }
+[data-theme="dark"] .border-slate-200,
+[data-theme="dark"] .border-zinc-200,
+[data-theme="dark"] .border-gray-200 { border-color: #334155 !important; }
+[data-theme="dark"] .border-slate-100 { border-color: #1e293b !important; }
+
+/* Headings */
+[data-theme="dark"] h1,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 { color: #e2e8f0 !important; }
+[data-theme="dark"] h2 { color: #60a5fa !important; }
+
+/* Inputs nativos */
+[data-theme="dark"] input:not([type="submit"]):not([type="button"]):not([type="reset"]),
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+/* btn-secondary (definido inline en header.php) */
+[data-theme="dark"] .btn-secondary {
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+[data-theme="dark"] .btn-secondary:hover {
+    border-color: #2C7FFF !important;
+    color: #2C7FFF !important;
+}
+
+/* === FAQ ACORDEÓN === */
+[data-theme="dark"] details.group {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+[data-theme="dark"] details.group summary {
+    color: #e2e8f0 !important;
+    background-color: #1e293b !important;
+}
+[data-theme="dark"] details.group summary span {
+    color: #94a3b8 !important;
+}
+[data-theme="dark"] details.group > div {
+    background-color: #172033 !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+[data-theme="dark"] details.group > div p,
+[data-theme="dark"] details.group > div li,
+[data-theme="dark"] details.group > div span {
+    color: #cbd5e1 !important;
+}
+
+/* === HEADER / NAV === */
+
+/* Solo el header del sitio (hijo directo de #page): un selector
+   genérico "header" también pintaba el <header> interno de la página
+   de curso de Tutor (.tutor-course-details-header). */
+[data-theme="dark"] #page > header {
+    background-color: rgba(2, 6, 23, 0.92) !important;
+    border-color: #334155 !important;
+}
+
+/* Logo text */
+[data-theme="dark"] #page > header .text-slate-900 {
+    color: #e2e8f0 !important;
+}
+
+/* Nav links (el menú móvil es un overlay aparte, .mobile-nav, que lleva sus
+   propios colores en app.css) */
+[data-theme="dark"] #primary-navigation a {
+    color: #e2e8f0 !important;
+}
+[data-theme="dark"] #primary-navigation a:hover {
+    color: #2C7FFF !important;
+}
+
+/* === TUTOR LMS === */
+
+/* Tutor LMS 4 trae dark mode nativo solo en tutor-core.css
+   ([data-tutor-theme=dark]): functions.php fuerza ese atributo en
+   <html>. Pero las pantallas "clásicas" (detalles del curso, checkout,
+   modales…) cargan tutor.css y tutor-front.css, que NO tienen ni una
+   regla dark: fondos #fff/#eff1f6 hardcodeados y variables --tutor-*
+   inyectadas inline con valores claros. Aquí remapeamos esas variables
+   y los fondos hardcodeados a la paleta slate del sitio. */
+
+/* Variables inline del plugin (:root) → tokens oscuros.
+   OJO: --tutor-color-white NO se toca porque también se usa como
+   color de texto sobre fondos oscuros (topbar, tooltips). */
+[data-theme="dark"] {
+    --tutor-body-color: #e2e8f0 !important;
+    --tutor-body-color-rgb: 226, 232, 240 !important;
+    --tutor-border-color: #334155 !important;
+    --tutor-border-color-rgb: 51, 65, 85 !important;
+    --tutor-color-secondary: #cbd5e1 !important;
+    --tutor-color-subdued: #94a3b8 !important;
+    --tutor-color-muted: #94a3b8 !important;
+    --tutor-color-hints: #94a3b8 !important;
+    --tutor-color-gray: #334155 !important;
+    --tutor-color-gray-rgb: 51, 65, 85 !important;
+    --tutor-color-gray-10: #172033 !important;
+}
+
+/* La cabecera del curso (estrellas + título) iba pegada al header
+   del sitio: Tutor no le pone separación superior. */
+[data-theme="dark"] .tutor-course-top-info .tutor-course-details-page {
+    padding-top: 40px;
+}
+
+/* Título del curso: Tutor lo deja pequeño (fs-4); lo agrandamos y
+   usamos el azul de los headings del sitio (mismo que h2). */
+[data-theme="dark"] .tutor-course-details-title {
+    font-size: clamp(1.875rem, 4vw, 2.75rem) !important;
+    line-height: 1.15 !important;
+    color: #60a5fa !important;
+}
+
+/* Utilidades de texto con color hardcodeado (no usan variables) */
+[data-theme="dark"] .tutor-color-secondary { color: #cbd5e1 !important; }
+[data-theme="dark"] .tutor-color-subdued { color: #94a3b8 !important; }
+[data-theme="dark"] .tutor-color-muted,
+[data-theme="dark"] .tutor-color-hints { color: #94a3b8 !important; }
+
+/* Cards (sidebar del curso, reseñas, anuncios…) */
+[data-theme="dark"] .tutor-card {
+    background-color: #1e293b !important;
+}
+
+/* Listas dentro de una card (reseñas del curso, Q&A…): cada fila lleva
+   su propio fondo blanco (#fff / #fcfcfd alterno) y separador #cdcfd5
+   en tutor.css, así que tapaba el fondo oscuro de .tutor-card. */
+[data-theme="dark"] .tutor-card-list-item {
+    background-color: #1e293b !important;
+    color: #cbd5e1 !important;
+}
+[data-theme="dark"] .tutor-card-list-item:nth-child(2n) {
+    background-color: #172033 !important;
+}
+[data-theme="dark"] .tutor-card-list-item:not(:last-child) {
+    border-bottom-color: #334155 !important;
+}
+[data-theme="dark"] .tutor-card-list-horizontal .tutor-card-list-item:not(:last-child) {
+    border-right-color: #334155 !important;
+}
+
+/* Nombre del alumno en la reseña (.tutor-color-black) y texto negro
+   hardcodeado de Tutor en general. */
+[data-theme="dark"] .tutor-color-black { color: #e2e8f0 !important; }
+
+/* Avatar sin foto: el círculo lleva fondo blanco de base. */
+[data-theme="dark"] .tutor-avatar {
+    background-color: #172033 !important;
+    box-shadow: 0 0 0 1px #334155 !important;
+}
+
+/* Barras del resumen de valoraciones (5★ 4★ 3★…): pista gris clara. */
+[data-theme="dark"] .tutor-progress-bar {
+    background: #334155 !important;
+}
+[data-theme="dark"] .tutor-progress-circle:before {
+    background: #0f172a !important;
+}
+
+/* Tabs con contenedor (algunas pantallas usan .tutor-nav-tabs) */
+[data-theme="dark"] .tutor-nav-tabs-container {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+[data-theme="dark"] .tutor-nav-tabs .tutor-nav-link.is-active {
+    background-color: #1e293b !important;
+    border-bottom-color: #1e293b !important;
+}
+
+/* Tablas de Tutor (P y R, pedidos…) */
+[data-theme="dark"] .tutor-table tr th {
+    background: #172033 !important;
+    color: #cbd5e1 !important;
+}
+[data-theme="dark"] .tutor-table tr td {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+}
+
+/* Sidebar de detalles del curso: la card de precio/inscripción y el
+   bloque "Un curso de / Audiencia" llevan fondos claros hardcodeados
+   en tutor-front.css (#f4f6f9 y #fcfcfd). */
+[data-theme="dark"] .tutor-sidebar-card .tutor-card-body {
+    background-color: #172033 !important;
+}
+[data-theme="dark"] .tutor-single-course-sidebar-more > div {
+    background-color: #1e293b !important;
+}
+
+/* Separador entre TODAS las secciones del bloque lateral (Materiales
+   incluidos, Requisitos, Etiquetas, Audiencia…): Tutor solo pone línea
+   tras "Un curso de" (.tutor-course-details-instructors + div). */
+[data-theme="dark"] .tutor-single-course-sidebar-more > div + div {
+    border-top: 1px solid #334155 !important;
+    padding-top: 24px !important;
+}
+
+/* Tabs "Información del curso / Reseñas / Anuncios" */
+[data-theme="dark"] .tutor-nav {
+    background: #172033 !important;
+}
+[data-theme="dark"] .tutor-nav > li > a.is-active {
+    background-color: #1e293b !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .4) !important;
+}
+
+/* Acordeón "Contenido del curso" */
+[data-theme="dark"] .tutor-accordion-item {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+[data-theme="dark"] .tutor-accordion-item-header {
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+}
+[data-theme="dark"] .tutor-accordion-item-header.is-active {
+    background-color: #172033 !important;
+}
+[data-theme="dark"] .tutor-accordion-item-body-content {
+    border-color: #334155 !important;
+}
+[data-theme="dark"] .tutor-course-content-list-item {
+    background-color: #1e293b !important;
+    color: #cbd5e1 !important;
+}
+[data-theme="dark"] .tutor-course-content-list-item:hover {
+    background-color: #172033 !important;
+}
+
+/* Fundido del "Mostrar más" en la descripción del curso: gradiente a
+   blanco hardcodeado en tutor.css → a color de fondo del sitio. */
+[data-theme="dark"] .tutor-toggle-more-collapsed:before {
+    background: linear-gradient(rgba(15, 23, 42, 0) 1.31%, rgba(15, 23, 42, .72) 15.41%, #0f172a 100%) !important;
+}
+
+/* Mismos fundidos blancos en la vista de tareas (assignments) */
+[data-theme="dark"] #tutor-assignment-wrap .tutor-to-assignment:before,
+[data-theme="dark"] #tutor-assignment-wrap .tutor-ad-body:before {
+    background: linear-gradient(rgba(15, 23, 42, 0) 1.31%, rgba(15, 23, 42, 0) 15.41%, #0f172a 100%) !important;
+}
+
+/* Aviso de TinyMCE sin hoja de estilos (columna roja "glitcheada",
+   p. ej. "Failed to initialize plugin: codesample" del editor de P y R).
+   functions.php quita la causa; esto es la red de seguridad para que
+   ningún aviso del editor se pinte roto en el frontend. */
+[data-theme="dark"] .mce-notification,
+[data-theme="dark"] .tox-notifications-container {
+    display: none !important;
+}
+
+/* Utilidades de fondo claras */
+[data-theme="dark"] .tutor-bg-white { background-color: #1e293b !important; }
+[data-theme="dark"] .tutor-bg-light,
+[data-theme="dark"] .tutor-bg-gray-10 { background-color: #172033 !important; }
+[data-theme="dark"] .tutor-bg-gray-20 { background-color: #0f172a !important; }
+
+/* Botón terciario (fondo blanco hardcodeado) */
+[data-theme="dark"] .tutor-btn-tertiary {
+    background-color: #1e293b !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+[data-theme="dark"] .tutor-btn-tertiary:hover,
+[data-theme="dark"] .tutor-btn-tertiary:focus,
+[data-theme="dark"] .tutor-btn-tertiary:active {
+    background-color: #172033 !important;
+    color: #e2e8f0 !important;
+}
+
+/* Formularios propios de Tutor */
+[data-theme="dark"] .tutor-form-control,
+[data-theme="dark"] .tutor-input-group-addon {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+/* Dropdowns y selects custom */
+[data-theme="dark"] .tutor-dropdown,
+[data-theme="dark"] .tutor-dropdown-select-selected,
+[data-theme="dark"] .tutor-dropdown-select-options-container {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+[data-theme="dark"] .tutor-dropdown-select-option:hover {
+    background-color: #172033 !important;
+}
+
+/* Modales */
+[data-theme="dark"] .tutor-modal-content,
+[data-theme="dark"] .tutor-modal-content-white,
+[data-theme="dark"] .tutor-modal-footer {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+/* Alertas y notificaciones */
+[data-theme="dark"] .tutor-alert,
+[data-theme="dark"] .tutor-notification {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+/* Tooltips de los iconos (i) (badges de info del curso, cabeceras del
+   acordeón…). Tutor los pinta con background: var(--tutor-body-color)
+   y color: var(--tutor-color-white): como arriba remapeamos
+   --tutor-body-color a slate claro, el globo salía casi blanco con
+   texto blanco = ilegible. Aquí lo fijamos a un fondo oscuro propio,
+   incluyendo las flechitas (:after de cada posición). */
+[data-theme="dark"] .tooltip-wrap .tooltip-txt {
+    background: #0b1220 !important;
+    color: #e2e8f0 !important;
+    border: 1px solid #334155 !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .45) !important;
+}
+[data-theme="dark"] .tooltip-wrap .tooltip-top:after { border-top-color: #0b1220 !important; }
+[data-theme="dark"] .tooltip-wrap .tooltip-bottom:after { border-bottom-color: #0b1220 !important; }
+[data-theme="dark"] .tooltip-wrap .tooltip-left:after { border-left-color: #0b1220 !important; }
+[data-theme="dark"] .tooltip-wrap .tooltip-right:after { border-right-color: #0b1220 !important; }
+
+/* Icono (i) en sí: usa --tutor-color-muted, ya remapeado, pero en los
+   badges del curso queda muy apagado sobre fondo oscuro. */
+[data-theme="dark"] .tooltip-wrap.tooltip-icon {
+    color: #94a3b8 !important;
+}
+
+/* Tooltip nuevo de Tutor 4 (tutor-core): en dark usa --tutor-surface-dark
+   (#61646c, gris medio). Lo alineamos con el globo de arriba. */
+[data-theme="dark"] .tutor-tooltip {
+    background-color: #0b1220 !important;
+    color: #e2e8f0 !important;
+    border: 1px solid #334155 !important;
+}
+[data-theme="dark"] .tutor-tooltip-top:before { border-top-color: #0b1220 !important; }
+[data-theme="dark"] .tutor-tooltip-bottom:before { border-bottom-color: #0b1220 !important; }
+
+/* Sidebar del área de aprendizaje clásica (lecciones/quiz) */
+[data-theme="dark"] .tutor-course-single-sidebar-wrapper,
+[data-theme="dark"] .tutor-course-single-sidebar-title,
+[data-theme="dark"] .tutor-course-single-sidebar-wrapper .tutor-accordion-item-header,
+[data-theme="dark"] .tutor-course-single-sidebar-wrapper .tutor-accordion-item-body,
+[data-theme="dark"] .tutor-course-single-sidebar-wrapper .tutor-course-topic-item a {
+    background-color: #1e293b !important;
+    color: #cbd5e1 !important;
+}
+[data-theme="dark"] .tutor-course-single-sidebar-wrapper .tutor-course-topic-item.is-active a {
+    background-color: #172033 !important;
+}
+[data-theme="dark"] .tutor-quiz-item {
+    background-color: #1e293b !important;
+}
+
+/* Comentarios / Q&A del curso (spotlight) */
+[data-theme="dark"] .tutor-course-spotlight-wrapper .tutor-conversation .tutor-comments-list .tutor-single-comment .tutor-actual-comment,
+[data-theme="dark"] .tutor-course-spotlight-wrapper .tutor-conversation .tutor-comment-textarea {
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+}
+
+/* Checkout nativo de Tutor (por si se usa en local; producción es SureCart) */
+[data-theme="dark"] .tutor-checkout-payment-options,
+[data-theme="dark"] .tutor-checkout-page .tutor-apply-coupon-form {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+/* Iconos extra del modal "Compartir" (functions.php añade whatsapp,
+   pinterest y email vía tutor_social_share_icons; la fuente de iconos
+   de Tutor no los trae, así que van como máscara SVG y heredan el
+   blanco del botón). */
+.atk-share-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask: var(--atk-share-svg) center / contain no-repeat;
+    mask: var(--atk-share-svg) center / contain no-repeat;
+}
+.atk-share-whatsapp {
+    --atk-share-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413Z'/%3E%3C/svg%3E");
+}
+.atk-share-pinterest {
+    --atk-share-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345c-.091.378-.293 1.194-.333 1.361-.052.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.966 7.398 6.931 0 4.136-2.608 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12Z'/%3E%3C/svg%3E");
+}
+.atk-share-email {
+    --atk-share-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z'/%3E%3Cpath d='M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z'/%3E%3C/svg%3E");
+}
+
+/* === FLUENT FORM === */
+
+/* Contenedor del formulario */
+[data-theme="dark"] .fluentform,
+[data-theme="dark"] .ff-default {
+    background-color: #0f172a !important;
+    color: #e2e8f0 !important;
+}
+
+/* Inputs, textarea, select */
+[data-theme="dark"] .ff-el-form-control {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+[data-theme="dark"] .ff-el-form-control:focus {
+    border-color: #2C7FFF !important;
+    outline-color: #2C7FFF !important;
+}
+
+/* Labels */
+[data-theme="dark"] .ff-el-input--label label,
+[data-theme="dark"] .ff-el-form-check-label {
+    color: #e2e8f0 !important;
+}
+
+/* Checkboxes / radio helper text */
+[data-theme="dark"] .ff-el-input--content .ff-el-form-check {
+    color: #e2e8f0 !important;
+}
+
+/* Step indicators */
+[data-theme="dark"] .ff-step-container .step-header {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+/* Mensajes de error */
+[data-theme="dark"] .error {
+    color: #f87171 !important;
+}
+
+/* Placeholder */
+[data-theme="dark"] .ff-el-form-control::placeholder {
+    color: #64748b !important;
+}
+
+/* === SIMPLY SCHEDULE APPOINTMENTS === */
+
+/* NOTA: SSA renderiza el widget en un iframe. Solo podemos estilizar
+   el contenedor exterior. Los estilos internos del iframe no son
+   accesibles desde el tema (restricción del navegador). */
+
+/* Contenedor exterior del bloque SSA */
+[data-theme="dark"] .wp-block-ssa-booking,
+[data-theme="dark"] .ssa-block-container,
+[data-theme="dark"] .ssa-booking-app {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+/* Tabs de navegación del booking flow (fuera del iframe) */
+[data-theme="dark"] .ssa-bookingflow-tab-panel button {
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+[data-theme="dark"] .ssa-bookingflow-tab-panel button[aria-selected="true"] {
+    color: #2C7FFF !important;
+}
+
+/* Checkboxes y toggles fuera del iframe */
+[data-theme="dark"] .ssa-toggle-input-container,
+[data-theme="dark"] .ssa-checkboxes-input-container {
+    color: #e2e8f0 !important;
+}
+
+/* Fix para formulario de Sendinblue (Brevo) con estilos en línea */
+[data-theme="dark"] #sib-container,
+[data-theme="dark"] .sib-container {
+    background-color: transparent !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+[data-theme="dark"] #sib-container * {
+    color: #e2e8f0 !important;
+}
+
+/* Editor TinyMCE fixes (A prueba de balas para iframes) */
+[data-theme="dark"] .mce-container, 
+[data-theme="dark"] .mce-panel, 
+[data-theme="dark"] .mce-btn,
+[data-theme="dark"] .wp-editor-container {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+}
+
+/* El truco del almendruco: Invertimos el iframe del editor visual */
+[data-theme="dark"] .wp-editor-wrap iframe {
+    filter: invert(0.88) hue-rotate(180deg) brightness(1.1) contrast(0.9) !important;
+    background-color: #fff !important; /* Esto se convertirá en casi-negro */
+}
+
+[data-theme="dark"] .mce-text,
+[data-theme="dark"] .wp-editor-tabs button {
+    color: #e2e8f0 !important;
+}
+
+[data-theme="dark"] .wp-switch-editor {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}

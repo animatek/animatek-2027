@@ -1,0 +1,227 @@
+/* ============================================================
+   ANIMATEK 2027 · base clara, cabecera, pie y portada
+   <html data-theme="claro"> se fija en header.php. dark.css sigue
+   importado por los iconos de compartir (.atk-share-*); el resto
+   de sus reglas pide data-theme="dark" y ya no se aplica.
+   ============================================================ */
+:root {
+    --atk-papel: #fbf9f6;
+    --atk-suave: #f1eee9;
+    --atk-tarjeta: #ffffff;
+    --atk-linea: #cfcbc5;
+    --atk-tinta: #101011;
+    --atk-gris: #4a4a4d;
+    --atk-azul-suave: #e8efff;
+    --atk-noche: #151516;
+}
+
+/* En capa base: las utilidades de cada plantilla siguen mandando. */
+@layer base {
+    html { color-scheme: light; }
+    body { background-color: var(--atk-papel); color: var(--atk-tinta); }
+    h1, h2, h3 { letter-spacing: -.035em; word-spacing: .04em; text-wrap: balance; }
+    h2 { font-weight: 800; }
+    :focus-visible { outline: 3px solid #e08b00; outline-offset: 4px; }
+    .btn-primary, .btn-secondary { border-radius: .4rem; min-height: 3rem; }
+    .btn-primary { box-shadow: none; }
+}
+
+/* === Páginas aún sin rediseñar: fondos cálidos y texto legible === */
+.bg-slate-50, .bg-slate-200 { background-color: var(--atk-papel); }
+.bg-slate-100 { background-color: var(--atk-suave); }
+.text-slate-400 { color: #68686e; }
+:is(.bg-slate-900, .bg-slate-950, .bg-zinc-900, .bg-black) .text-slate-400 { color: #a9b4c4; }
+:is(.bg-slate-900, .bg-slate-950, .bg-zinc-900) .text-primary { color: #85afff; }
+.bg-white .text-primary { color: var(--color-primary); }
+/* Los globos de ayuda de Tutor ensanchaban la ficha en móvil. */
+.tutor-course-details-page { overflow-x: clip; }
+
+
+.atk-wrap { width: min(92%, 1400px); margin-inline: auto; }
+.atk-skip { position: absolute; left: 1rem; top: -6rem; z-index: 100; padding: .8rem 1.2rem; background: #fff; }
+.atk-skip:focus { top: .5rem; }
+
+/* === Cabecera === */
+.atk-top { position: relative; z-index: 50; background: var(--atk-papel); }
+.atk-top__fila { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 5rem; border-bottom: 1px solid var(--atk-tinta); }
+/* Los Labs, sin línea propia: la negra de la cabecera ya separa. */
+/* El aviso de ofertas: centrado y con la línea del ancho del texto */
+.atk-aviso { padding-top: .9rem; text-align: center; }
+.atk-aviso p { display: inline-block; padding: 0 1.25rem .8rem; border-bottom: 1px solid var(--atk-tinta); font-size: 1.0625rem; line-height: 1.4; }
+.atk-aviso a { margin-left: .35rem; font-weight: 650; color: var(--color-primary); text-decoration: underline; text-underline-offset: .2em; }
+.atk-marca { display: inline-flex; align-items: center; gap: .4rem; font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 850; letter-spacing: -.045em; line-height: 1; color: var(--atk-tinta); }
+.atk-marca:hover { color: var(--atk-tinta); }
+.atk-marca img { width: 1em; height: 1em; }
+.atk-menu { display: none; }
+.atk-menu ul { display: flex; gap: clamp(1rem, 2.1vw, 2.2rem); list-style: none; margin: 0; padding: 0; }
+.atk-menu a { display: block; padding: .6rem 0; font-size: 1.0625rem; font-weight: 600; color: var(--atk-tinta); white-space: nowrap; }
+.atk-menu a:hover { color: var(--color-primary); }
+.atk-menu .current-menu-item > a, .atk-menu .current-menu-ancestor > a { color: var(--color-primary); box-shadow: inset 0 -2px; }
+.atk-acciones { display: flex; align-items: center; gap: .75rem; }
+.atk-cuenta { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-size: 1.0625rem; font-weight: 600; color: var(--atk-tinta); white-space: nowrap; }
+.atk-cuenta svg { width: 1.35rem; height: 1.35rem; }
+.atk-acciones .nav-toggle { width: 2.75rem; height: 2.75rem; border: 0; background: none; }
+.mobile-nav__menu li + li { border-top-color: var(--atk-linea); }
+.mobile-nav__menu a { text-transform: none; font-size: clamp(1.6rem, 7.5vw, 2.2rem); }
+.mobile-nav__btn { text-transform: none; letter-spacing: 0; font-size: 1.0625rem; border-radius: .4rem; }
+@media (min-width: 1080px) {
+    .atk-menu { display: block; }
+    .atk-acciones .nav-toggle, .mobile-nav { display: none; }
+}
+
+/* === Pie === */
+.atk-pie { margin-top: 2rem; background: var(--atk-papel); }
+.atk-pie__fila { border-top: 1px solid var(--atk-tinta); padding: 3rem 0 2.5rem; display: grid; gap: 2.5rem; }
+.atk-pie h2 { margin: 0 0 .6rem; font-size: 1.0625rem; letter-spacing: -.01em; }
+.atk-pie ul { list-style: none; margin: 0; padding: 0; }
+.atk-pie li a { display: inline-block; padding: .35rem 0; font-size: 1.0625rem; color: var(--atk-gris); }
+.atk-pie li a:hover { color: var(--color-primary); }
+.atk-pie__marca p { margin-top: 1rem; max-width: 30ch; font-size: 1.0625rem; line-height: 1.5; color: var(--atk-gris); }
+.atk-pie__fin { padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--atk-linea); font-size: 1rem; color: var(--atk-gris); }
+@media (min-width: 600px) { .atk-pie__fila { grid-template-columns: repeat(3, 1fr); } .atk-pie__marca { grid-column: 1 / -1; } }
+@media (min-width: 1080px) { .atk-pie__fila { grid-template-columns: 1.7fr 1fr 1fr 1fr; } .atk-pie__marca { grid-column: auto; } }
+
+/* === Portada === */
+.atk-home { font-size: 1.125rem; line-height: 1.55; }
+.atk-home h1, .atk-home h2, .atk-home h3 { margin: 0; color: inherit; line-height: 1.05; }
+.atk-home h2 { font-size: clamp(2.1rem, 4.2vw, 3.9rem); font-weight: 830; letter-spacing: -.04em; }
+.atk-home h3 { font-size: clamp(1.35rem, 1.9vw, 1.8rem); font-weight: 780; letter-spacing: -.03em; line-height: 1.15; }
+.atk-home p { margin: 0; text-wrap: pretty; }
+.atk-home [hidden] { display: none !important; }
+.atk-rotulo { display: flex; align-items: center; gap: .65em; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; letter-spacing: -.01em; color: var(--color-primary); }
+.atk-rotulo::before { content: ""; width: .75em; height: .75em; background: currentColor; flex: none; }
+.atk-boton { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 3.25rem; padding: .75rem 1.5rem; border-radius: .4rem; background: var(--color-primary); color: #fff; font-size: 1.125rem; font-weight: 700; letter-spacing: -.015em; }
+.atk-boton:hover { background: #0034be; color: #fff; }
+.atk-enlace { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.125rem; font-weight: 650; letter-spacing: -.015em; color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .28em; }
+.atk-enlace:hover { color: var(--color-primary); }
+.atk-banda { border-top: 1px solid var(--atk-tinta); padding-block: clamp(3rem, 6vw, 6rem); }
+.atk-cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 2rem; margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
+
+.atk-hero { display: grid; align-items: center; gap: 2rem; padding-block: clamp(2rem, 3vw, 3rem) clamp(2.25rem, 4vw, 3.5rem); }
+.atk-hero > * { min-width: 0; }
+.atk-hero h1 { margin: .4em 0; font-size: clamp(3rem, 6vw, 5.7rem); font-weight: 860; letter-spacing: -.048em; line-height: 1; }
+.atk-hero h1 em { font-style: normal; color: var(--color-primary); white-space: nowrap; }
+.atk-hero__intro { max-width: 26ch; max-width: 23em; font-size: clamp(1.2rem, 1.75vw, 1.65rem); line-height: 1.45; letter-spacing: -.015em; }
+.atk-hero__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(1.5rem, 2.8vw, 2.5rem); }
+.atk-rack { position: relative; mix-blend-mode: darken; -webkit-mask-image: linear-gradient(to right, transparent, #000 2%, #000 93%, transparent); mask-image: linear-gradient(to right, transparent, #000 2%, #000 93%, transparent); }
+.atk-player { display: flex; align-items: center; gap: .85rem; margin-top: .5rem; font-size: 1.0625rem; white-space: nowrap; }
+.atk-player button { display: grid; place-items: center; width: 3rem; height: 3rem; flex: none; border-radius: 50%; cursor: pointer; }
+.atk-player button svg { width: 1.5rem; height: 1.5rem; }
+#play { background: var(--color-primary); color: #fff; }
+#play:hover { background: #0034be; }
+#play[aria-pressed=true] svg { display: none; }
+#play[aria-pressed=true]::after { content: ""; width: .9rem; height: .9rem; background: #fff; }
+#settings:hover, #settings[aria-expanded=true] { background: var(--atk-azul-suave); color: var(--color-primary); }
+#wave { flex: 1; min-width: 0; width: 100%; height: 3rem; }
+.atk-player #otra { width: auto; padding: 0 1.1rem; border: 1.5px solid var(--atk-tinta); border-radius: 2rem; font-weight: 650; }
+.atk-player #otra:hover { background: var(--atk-tinta); color: #fff; }
+.atk-rack img { display: block; width: 100%; height: auto; }
+.atk-rack svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.atk-mando { cursor: grab; outline: none; touch-action: none; }
+.atk-mando:active { cursor: grabbing; }
+.atk-mando__foco { fill: transparent; stroke: transparent; stroke-width: 2.5; }
+.atk-mando:hover .atk-mando__foco { stroke: #ffffff59; }
+.atk-mando:focus-visible .atk-mando__foco { stroke: #fff; }
+.atk-luz { opacity: 0; pointer-events: none; filter: drop-shadow(0 0 5px currentColor); color: #fff; }
+.atk-home .atk-rack__nota { margin-top: .75rem; font-size: 1.0625rem; color: var(--atk-gris); }
+/* En el móvil los mandos del dibujo son pequeños para el dedo: giran, pero se usan los deslizadores. */
+@media (max-width: 781px), (pointer: coarse) { .atk-mando { pointer-events: none; } .atk-rack__nota span { display: none; } }
+#controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1rem; font-size: 1rem; font-weight: 600; }
+#controls input { display: block; width: 100%; height: 2rem; accent-color: var(--color-primary); }
+
+.atk-labs { display: grid; gap: 1.25rem; }
+.atk-labs a { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 1.25rem; color: var(--atk-tinta); line-height: 1.4; }
+.atk-labs a:hover { color: var(--color-primary); }
+.atk-labs img { width: 100%; height: auto; border-radius: .5rem; }
+.atk-labs h3 { margin-bottom: .3rem; font-size: 1.35rem; }
+
+.atk-ultimo { display: grid; gap: 2.5rem; }
+.atk-video { display: block; color: var(--atk-tinta); }
+.atk-video__img { position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; border-radius: .5rem; background: var(--atk-noche); }
+.atk-video__img img { width: 100%; height: 100%; object-fit: cover; }
+.atk-video__img::after { content: ""; position: absolute; inset: auto auto 1rem 1rem; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--color-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") 55% 50% / 1.7rem no-repeat; }
+.atk-video h3 { margin: 1rem 0 .3rem; }
+.atk-fecha { font-size: 1.0625rem; color: var(--atk-gris); }
+.atk-posts a { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 1.25rem; padding: 1.25rem 0; border-top: 1px solid var(--atk-linea); color: var(--atk-tinta); }
+.atk-posts a.sin-foto { grid-template-columns: 1fr; }
+.atk-posts img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: .35rem; }
+.atk-posts h3 { margin-bottom: .3rem; font-size: 1.3rem; }
+.atk-video:hover h3, .atk-posts a:hover h3 { color: var(--color-primary); }
+
+.atk-dos { display: grid; gap: 2rem; }
+.atk-dos > div > h2 { margin: .35em 0; }
+.atk-dos > div > p:not(.atk-rotulo) { max-width: 34ch; font-size: clamp(1.125rem, 1.4vw, 1.3rem); color: var(--atk-gris); }
+.atk-cursos details { border-top: 1px solid var(--atk-linea); }
+.atk-cursos details:last-child { border-bottom: 1px solid var(--atk-linea); }
+.atk-cursos summary { display: flex; align-items: center; gap: .9rem; padding: 1.15rem 0; cursor: pointer; list-style: none; font-size: clamp(1.25rem, 1.8vw, 1.7rem); font-weight: 740; letter-spacing: -.03em; line-height: 1.2; }
+.atk-cursos summary::-webkit-details-marker { display: none; }
+.atk-cursos summary:hover { color: var(--color-primary); }
+.atk-cursos summary b { margin-left: auto; font-size: 1.25rem; font-weight: 700; white-space: nowrap; }
+.atk-cursos summary::after { content: "+"; width: 1ch; font-weight: 450; color: var(--color-primary); }
+.atk-cursos [open] summary::after { content: "−"; }
+.atk-cursos details p { max-width: 58ch; color: var(--atk-gris); }
+.atk-cursos__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding: .75rem 0 1.75rem; color: var(--atk-gris); }
+.atk-cursos__pie .atk-enlace { color: var(--atk-tinta); }
+
+.atk-soft { background: var(--atk-noche); color: #fff; padding-block: clamp(3.5rem, 7vw, 7rem); }
+.atk-soft .atk-rotulo { color: #85afff; }
+.atk-soft .atk-dos { align-items: center; }
+.atk-soft .atk-dos > div > div > p { max-width: 36ch; margin: 1.25rem 0 .25rem; font-size: clamp(1.125rem, 1.4vw, 1.3rem); color: #e2e2e4; }
+.atk-soft .atk-enlace:hover { color: #85afff; }
+.atk-tabs { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1.5rem; }
+.atk-tabs button { min-height: 2.75rem; border-bottom: 2px solid transparent; font-size: 1.125rem; font-weight: 650; color: #bcbcc4; cursor: pointer; }
+.atk-tabs button[aria-pressed=true] { color: #fff; border-color: #85afff; }
+.atk-soft .atk-boton { margin-top: 1.25rem; }
+.atk-vitrina { min-height: 0; }
+.atk-vitrina img { width: 100%; max-height: 30rem; object-fit: contain; }
+.atk-vitrina__rack { display: flex; border: 4px solid #3a3b3e; }
+.atk-vitrina__rack img { height: auto; min-width: 0; max-height: none; object-fit: fill; }
+
+.atk-duo { display: grid; gap: 3rem; }
+.atk-duo h2 { margin: .4em 0; font-size: clamp(2rem, 3.4vw, 3.2rem); }
+.atk-duo p:not(.atk-rotulo) { max-width: 40ch; margin-bottom: 1.25rem; font-size: clamp(1.125rem, 1.4vw, 1.3rem); color: var(--atk-gris); }
+.atk-citas { display: grid; gap: 2rem; }
+.atk-citas figure { margin: 0; padding-top: 1.5rem; border-top: 1px solid var(--atk-linea); }
+.atk-citas blockquote { margin: 0; font-size: 1.25rem; line-height: 1.5; letter-spacing: -.012em; }
+.atk-citas figcaption { margin-top: 1rem; font-size: 1.0625rem; color: var(--atk-gris); }
+.atk-citas figcaption b { display: block; color: var(--atk-tinta); }
+/* Portada: retrato grande y una frase. En el móvil, el retrato va al lado para no alargar la página */
+.atk-citas--retrato figure { display: grid; grid-template-columns: 7rem 1fr; gap: 1.25rem; align-content: start; align-items: start; padding: 0; border: 0; }
+.atk-citas--retrato img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: .5rem; filter: grayscale(1); }
+.atk-citas--retrato blockquote { font-size: 1.1875rem; font-weight: 650; line-height: 1.35; letter-spacing: -.02em; }
+.atk-citas--retrato figcaption { margin-top: .6rem; }
+@media (min-width: 782px) {
+    .atk-citas--retrato figure { grid-template-columns: 1fr; }
+    .atk-citas--retrato blockquote { font-size: clamp(1.3rem, 1.75vw, 1.65rem); }
+}
+.atk-faq { background: none; }
+.atk-faq > section { max-width: none; margin: 0; padding: 0; }
+.atk-faq > section > div:first-child { text-align: left; margin-bottom: 2rem; }
+.atk-faq details.group { border: 0; border-top: 1px solid var(--atk-linea); border-radius: 0; background: none; box-shadow: none; }
+.atk-faq details.group + details.group { margin-top: 0; }
+.atk-faq .space-y-4 > * { margin-block: 0; }
+.atk-faq summary { padding: 1.25rem 0; font-size: 1.25rem; }
+.atk-faq details.group > div { padding: 0 0 1.5rem; border: 0; background: none; max-width: 70ch; font-size: 1.125rem; color: var(--atk-gris); }
+.atk-faq details.group > div p { font-size: 1.125rem; }
+
+@media (min-width: 782px) {
+    .atk-hero { grid-template-columns: 45fr 55fr; gap: 1.5rem; }
+    .atk-ultimo { grid-template-columns: 55fr 45fr; gap: clamp(2rem, 4vw, 4rem); }
+    .atk-dos { grid-template-columns: 38fr 56fr; gap: 6%; }
+    .atk-duo { grid-template-columns: 1fr 1fr; }
+    .atk-citas { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 700px) {
+    .atk-labs { grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 2.5vw, 2.5rem); }
+    .atk-labs a { grid-template-columns: 1fr; align-content: start; gap: 1.1rem; }
+}
+@media (max-width: 599px) {
+    .atk-player { gap: .55rem; font-size: 1rem; }
+    .atk-posts a { grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+}
+
+/* Al escribir en un campo: aro gris muy claro y borde oscuro. El naranja queda para quien navega con el teclado. */
+:is(input:not([type=checkbox], [type=radio], [type=range], [type=submit], [type=button]), textarea, select):is(:focus, :focus-visible) { outline: 3px solid #e3e0db !important; outline-offset: 0 !important; border-color: var(--atk-tinta) !important; box-shadow: none !important; }
+/* En los formularios de Brevo el borde es de la caja, no del campo. */
+.sib-form .entry__field:focus-within { outline: 3px solid #e3e0db !important; outline-offset: 0; border-color: var(--atk-tinta) !important; box-shadow: none !important; }
+.sib-form .entry__field input:is(:focus, :focus-visible) { outline: 0 !important; }

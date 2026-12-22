@@ -1,0 +1,37 @@
+/node_modules
+/dist
+/vendor
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+
+# Logs y artefactos locales
+error_log
+*.log
+skills-lock.json
+_backup-tutor-v3/
+
+# Superpowers
+.superpowers/
+docs/superpowers/
+.claude/
+
+# Compilado de vite dentro de resources (el zip del release ya excluye /resources)
+/resources/dist
+
+# Copia duplicada de inc/, resto de una reorganizacion
+/resources/inc
+/back/
+
+__pycache__/
+
+# Notas internas: viven en el repo privado (herramientas/notas.sh)
+/CLAUDE.md
+/AGENTS.md
+/docs/
+/.agents/
+/.codex
+/.directory
+/herramientas/notas.sh

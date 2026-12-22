@@ -1,0 +1,487 @@
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+/* Los Labs siguen siendo un bloque oscuro hasta que se rediseñen. */
+@variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@import './theme.css';
+@import './utilities.css';
+@import './custom.css' layer(utilities);
+@import './dark.css';
+@import './claro.css';
+@import './paginas.css';
+@import './empezar.css';
+@import './software.css';
+@import './lectura.css';
+@import './aula.css';
+@import './tienda.css';
+
+@source '../../*.php';
+@source '../../inc/**/*.php';
+@source '../../template-parts/**/*.php';
+@source '../../src/**/*.php';
+@source '../**/*.{js,jsx,ts,tsx,vue,php}';
+@source '../../vendor/tailpress/framework/**/*.php';
+@source '../../vendor/tailpress/framework/**/**/*.php';
+
+@utility container {
+    margin-inline: auto;
+    padding-inline: 2rem;
+}
+
+/* Rejilla de fondo de los heros. Patrón único del sitio (dark-only):
+   se usa con un div overlay: <div class="absolute inset-0 pointer-events-none opacity-40 hero-grid"></div> */
+@utility hero-grid {
+    background-image:
+        linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+*/
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply font-sans antialiased font-normal;
+    }
+
+    a {
+        @apply text-primary no-underline transition-colors duration-150;
+    }
+
+    a:hover {
+        @apply text-primary/80;
+    }
+
+    /* Los títulos heredan el color de su bloque: así valen sobre claro y sobre oscuro. */
+    h1 {
+        @apply font-extrabold;
+    }
+
+    h2 {
+        font-size: 1.875rem;
+        font-weight: 700;
+        line-height: 1.2em;
+        letter-spacing: -0.03em;
+        color: inherit;
+    }
+
+    h3 {
+        @apply font-bold;
+    }
+
+    h4,
+    h5,
+    h6 {
+        @apply font-semibold;
+    }
+
+    strong,
+    b {
+        @apply font-semibold;
+    }
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-zinc-200, currentColor);
+    }
+
+    /* Sistema de botones unificado: pill (rounded-full) con hover-lift,
+       el mismo lenguaje que los CTAs de las páginas nuevas (packs, labs). */
+    .btn-primary,
+    .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1.75rem;
+        font-weight: 700;
+        border-radius: 9999px;
+        border: 1px solid transparent;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+    .btn-primary {
+        background-color: var(--color-primary);
+        color: #ffffff;
+        border-color: var(--color-primary);
+        box-shadow: 0 12px 30px -18px rgba(6, 76, 240, 0.6);
+    }
+    .btn-primary:hover {
+        background-color: #0034be;
+        border-color: #0034be;
+        transform: translateY(-2px);
+        box-shadow: 0 16px 34px -16px rgba(6, 76, 240, 0.7);
+    }
+    .btn-secondary {
+        background-color: #ffffff;
+        color: #334155;
+        border-color: #e2e8f0;
+    }
+    .btn-secondary:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+        transform: translateY(-2px);
+    }
+    .btn-primary svg,
+    .btn-secondary svg {
+        width: 1.1rem;
+        height: 1.1rem;
+        transition: transform 0.3s ease;
+    }
+    .btn-primary:hover svg,
+    .btn-secondary:hover svg {
+        transform: translateX(4px);
+    }
+}
+/* Reproductor de vídeo de la ficha de curso (Tutor + Plyr).
+   LiteSpeed Cache aplica lazy load a los iframes: en la copia cacheada el
+   iframe sale como src="about:blank" + data-src, así que Plyr no llega a
+   montar su caja responsive y el embed de YouTube se pinta al tamaño por
+   defecto del iframe (300x150). Mientras Plyr no haya montado (no existe
+   .plyr__video-wrapper y el iframe sigue siendo hijo directo) forzamos el
+   16:9 nosotros; cuando Plyr monta, esta regla deja de aplicar sola. */
+.tutor-video-player .plyr__video-embed:not(.plyr__video-wrapper) {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    overflow: hidden;
+}
+
+.tutor-video-player .plyr__video-embed:not(.plyr__video-wrapper) > iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Va en @layer components a propósito: sin capa, estas reglas le ganarían a
+   las utilidades de Tailwind y `lg:hidden` no escondería la hamburguesa en
+   escritorio (los estilos sin capa tienen más prioridad que cualquier @layer). */
+@layer components {
+    /* === Header: acciones e iconos ===
+       El sitio es dark-only (ver dark.css), así que estas clases propias llevan ya
+       su color y no necesitan remapeo: la paleta es la misma de siempre
+       (var(--atk-papel) hondo, var(--atk-tarjeta) card, var(--atk-linea) borde, var(--atk-tinta) texto, var(--color-primary) marca). */
+
+    .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        flex: none;
+        border-radius: 999px;
+        border: 1px solid var(--atk-linea);
+        background-color: var(--atk-tarjeta);
+        color: var(--atk-tinta);
+        text-decoration: none !important;
+        transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .icon-btn:hover,
+    .icon-btn:focus-visible {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+
+    .icon-btn svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    /* Con sesión iniciada el icono genérico se cambia por la inicial: es lo que
+       hace que se lea como "mi cuenta" y no como un botón más. */
+    .icon-btn--avatar {
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.9375rem;
+        line-height: 1;
+    }
+
+    .icon-btn--avatar:hover,
+    .icon-btn--avatar:focus-visible {
+        background-color: var(--atk-tarjeta);
+        color: var(--color-primary);
+    }
+
+    /* El aspa solo aparece con el menú abierto. */
+    .nav-toggle .i-close,
+    .menu-open .nav-toggle .i-open {
+        display: none;
+    }
+
+    .menu-open .nav-toggle .i-close {
+        display: block;
+    }
+
+    /* === Menú móvil: overlay a pantalla completa ===
+       El JS (resources/js/app.js) alterna .is-open. Se queda por debajo del header
+       (z-50) para que la hamburguesa siga siendo el aspa de cerrar. */
+
+    .mobile-nav {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 2rem;
+        padding: 6rem 1.5rem 2.5rem;
+        background-color: var(--atk-papel);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-0.75rem);
+        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+    }
+
+    .mobile-nav.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+
+    @media (prefers-reduced-motion: reduce) {
+        .mobile-nav {
+            transition: none;
+        }
+    }
+
+    .mobile-nav__menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .mobile-nav__menu li + li {
+        border-top: 1px solid var(--atk-tarjeta);
+    }
+
+    .mobile-nav__menu a {
+        display: block;
+        padding: 0.75rem 0;
+        font-size: clamp(1.75rem, 8vw, 2.5rem);
+        font-weight: 800;
+        line-height: 1.1;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        color: var(--atk-tinta) !important;
+        text-decoration: none !important;
+    }
+
+    .mobile-nav__menu a:hover,
+    .mobile-nav__menu a:focus-visible,
+    .mobile-nav__menu .current-menu-item > a,
+    .mobile-nav__menu .current-menu-ancestor > a {
+        color: var(--color-primary) !important;
+    }
+
+    .mobile-nav__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .mobile-nav__btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        border-radius: 999px;
+        border: 1px solid var(--atk-linea);
+        background-color: var(--atk-tarjeta);
+        color: var(--atk-tinta) !important;
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        text-decoration: none !important;
+    }
+
+    .mobile-nav__btn:hover,
+    .mobile-nav__btn:focus-visible {
+        border-color: var(--color-primary);
+        color: var(--color-primary) !important;
+    }
+
+    .mobile-nav__btn svg {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+
+    /* === Barra de últimos artículos (home) ===
+       Etiqueta fija a la izquierda y la tira deslizándose a la derecha. */
+
+    .ticker {
+        display: flex;
+        align-items: stretch;
+        border-top: 1px solid var(--atk-tarjeta);
+        border-bottom: 1px solid var(--atk-tarjeta);
+        background-color: var(--atk-papel);
+    }
+
+    .ticker__label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        flex: none;
+        width: 5.5rem;
+        padding: 0 0.75rem;
+        background-color: var(--color-primary);
+        color: #fff !important;
+        text-decoration: none !important;
+    }
+
+    .ticker__label:hover,
+    .ticker__label:focus-visible {
+        background-color: #0034be;
+    }
+
+    .ticker__label-texto {
+        font-size: 0.6875rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+    }
+
+    .ticker__chevrones {
+        width: 2rem;
+        height: 0.7rem;
+        opacity: 0.85;
+    }
+
+    .ticker__pista {
+        display: flex;
+        gap: 0;
+        flex: 1;
+        min-width: 0;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--atk-linea) transparent;
+    }
+
+    .ticker__pista:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: -2px;
+    }
+
+    .ticker__item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex: none;
+        width: 20rem;
+        max-width: 82vw;
+        padding: 0.75rem 1rem;
+        border-right: 1px solid var(--atk-tarjeta);
+        scroll-snap-align: start;
+        text-decoration: none !important;
+    }
+
+    .ticker__item:hover,
+    .ticker__item:focus-visible {
+        background-color: var(--atk-suave);
+    }
+
+    .ticker__img {
+        display: block;
+        flex: none;
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 0.5rem;
+        overflow: hidden;
+        background-color: var(--atk-tarjeta);
+    }
+
+    .ticker__img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* Un artículo sin imagen destacada no puede dejar un hueco blanco. */
+    .ticker__img-vacia {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--color-primary);
+        background-color: var(--atk-tarjeta);
+    }
+
+    .ticker__texto {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        min-width: 0;
+    }
+
+    .ticker__titulo {
+        font-size: 0.875rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--atk-tinta);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .ticker__fecha {
+        font-size: 0.75rem;
+        color: var(--atk-gris);
+    }
+
+    .ticker__item--todos {
+        width: auto;
+        min-width: 13rem;
+        justify-content: space-between;
+        color: var(--color-primary) !important;
+    }
+
+    .ticker__item--todos .ticker__titulo {
+        color: var(--color-primary);
+    }
+
+    .ticker__item--todos svg {
+        width: 1.1rem;
+        height: 1.1rem;
+        flex: none;
+    }
+
+    @media (max-width: 639px) {
+        .ticker__label {
+            width: 3.75rem;
+            padding: 0 0.5rem;
+        }
+
+        .ticker__chevrones {
+            display: none;
+        }
+    }
+}

@@ -1,0 +1,152 @@
+/* ============================================================
+   Fase 3 · Blog (listados, búsqueda y artículo) y glosario.
+   ============================================================ */
+.atk-buscar { display: flex; gap: .5rem; max-width: 34rem; }
+.atk-buscar input { flex: 1; min-width: 0; min-height: 3.25rem; padding: 0 1rem; border: 1.5px solid #75757c; border-radius: .4rem; background: #fff; font-size: 1.125rem; color: var(--atk-tinta); }
+.atk-buscar input::placeholder { color: #68686e; opacity: 1; }
+.atk-filtros { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; }
+.atk-filtros :is(a, button) { display: inline-flex; align-items: center; min-height: 2.75rem; border-bottom: 2px solid transparent; font-size: 1.125rem; font-weight: 650; color: var(--atk-gris); cursor: pointer; }
+.atk-filtros :is(a:hover, button:hover, [aria-pressed=true]) { color: var(--color-primary); border-color: currentColor; }
+
+.atk-listado { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.atk-home .atk-listado__titulo { margin: 0; font-size: clamp(1.9rem, 3vw, 2.9rem); }
+.atk-listado__titulo + div { margin-top: 1.75rem; }
+.atk-tarjetas { display: grid; gap: 2.5rem 2rem; }
+.atk-tarjeta > a { display: block; color: var(--atk-tinta); }
+.atk-tarjeta img { width: 100%; height: auto; aspect-ratio: 16/9; margin-bottom: 1rem; object-fit: cover; border-radius: .5rem; background: var(--atk-suave); }
+.atk-home .atk-tarjeta h2 { margin: .25em 0 .4em; font-size: clamp(1.35rem, 1.9vw, 1.7rem); font-weight: 780; letter-spacing: -.03em; line-height: 1.15; }
+.atk-tarjeta p:not(.atk-fecha) { color: var(--atk-gris); }
+.atk-tarjeta a:hover h2 { color: var(--color-primary); }
+.atk-home .atk-tarjeta--grande h2 { font-size: clamp(1.9rem, 3.4vw, 3.2rem); font-weight: 820; letter-spacing: -.04em; line-height: 1.06; }
+.atk-tarjeta--grande { padding-bottom: clamp(2.5rem, 4vw, 4rem); }
+.atk-tarjeta--grande + .atk-tarjetas { padding-top: clamp(2.5rem, 4vw, 4rem); border-top: 1px solid var(--atk-tinta); }
+.atk-paginas { display: flex; flex-wrap: wrap; gap: .25rem .5rem; margin-top: clamp(2.5rem, 4vw, 4rem); }
+.atk-paginas > * { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .75rem; border-radius: .4rem; font-weight: 650; color: var(--atk-tinta); }
+.atk-paginas a:hover { background: var(--atk-suave); color: var(--color-primary); }
+.atk-paginas .current { background: var(--color-primary); color: #fff; }
+
+.atk-autor { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; }
+.atk-autor img { width: 8rem; height: 8rem; border-radius: 50%; object-fit: cover; }
+.atk-autor h1 { margin: 0; }
+.atk-home .atk-autor__bio { max-width: 34em; }
+
+/* Artículo */
+.atk-articulo__cab { padding-block: clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 2.5vw, 2.25rem); }
+.atk-articulo__cab h1 { max-width: 22em; margin: .35em 0 .5em; font-size: clamp(2.1rem, 4.4vw, 4.1rem); font-weight: 850; letter-spacing: -.042em; line-height: 1.04; }
+.atk-firma { display: flex; align-items: center; gap: .9rem; font-size: 1.0625rem; line-height: 1.45; color: var(--atk-gris); }
+.atk-firma img { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; }
+.atk-firma b { color: var(--atk-tinta); }
+.atk-articulo__foto img { width: 100%; height: auto; max-height: 44rem; object-fit: cover; border-radius: .5rem; }
+.atk-texto { max-width: 46rem; font-size: 1.1875rem; line-height: 1.65; }
+.atk-articulo__cab ~ .atk-wrap .atk-texto { margin: clamp(2rem, 4vw, 3.5rem) auto 0; }
+.atk-texto > * { margin: 0 0 1.25em; }
+.atk-texto > :last-child { margin-bottom: 0; }
+.atk-home .atk-texto h2 { margin: 1.9em 0 .6em; font-size: clamp(1.6rem, 2.4vw, 2.1rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.15; }
+.atk-home .atk-texto h3 { margin: 1.7em 0 .5em; font-size: 1.4rem; }
+.atk-home .atk-texto > p { margin-bottom: 1.25em; }
+.atk-home .atk-texto > :first-child { margin-top: 0; }
+.atk-texto a:not(.wp-block-button__link, .btn-primary) { color: var(--color-primary); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
+.atk-texto a:hover { color: #0034be; }
+.atk-texto :is(ul, ol) { padding-left: 1.3em; }
+.atk-texto ul { list-style: disc; }
+.atk-texto ol { list-style: decimal; }
+.atk-texto li { padding-block: .22em; }
+.atk-texto li::marker { color: var(--color-primary); font-weight: 700; }
+.atk-texto figure { margin-block: 2em; }
+.atk-texto :is(img, video) { max-width: 100%; height: auto; border-radius: .5rem; }
+.atk-texto figcaption { margin-top: .75rem; font-size: 1.0625rem; line-height: 1.45; text-align: left; color: var(--atk-gris); }
+.atk-texto iframe[src*="youtu"] { width: 100%; height: auto; aspect-ratio: 16/9; border-radius: .5rem; }
+.atk-texto .wp-embed-aspect-16-9 .wp-block-embed__wrapper::before { display: none; }
+.atk-texto .wp-embed-aspect-16-9 iframe { position: static; }
+.atk-texto blockquote { margin-inline: 0; padding: 0; border: 0; font-size: 1.4rem; font-weight: 600; line-height: 1.4; letter-spacing: -.02em; }
+.atk-texto blockquote cite { display: block; margin-top: .75rem; font-size: 1.0625rem; font-style: normal; font-weight: 400; letter-spacing: 0; color: var(--atk-gris); }
+.atk-texto hr { height: 0; border: 0; border-top: 1px solid var(--atk-linea); margin-block: 2.75em; }
+.atk-texto .wp-block-table { overflow-x: auto; }
+.atk-texto table { width: 100%; border-collapse: collapse; table-layout: auto; font-size: 1.0625rem; line-height: 1.45; text-align: left; }
+.atk-texto :is(th, td) { padding: .75rem 1.25rem .75rem 0; border: 0; border-top: 1px solid var(--atk-linea); vertical-align: top; }
+.atk-texto thead { border: 0; }
+.atk-texto thead th { border-top-color: var(--atk-tinta); font-weight: 750; }
+.atk-texto :is(code, pre) { font-family: ui-monospace, 'Liberation Mono', monospace; font-size: .92em; }
+.atk-texto :not(pre) > code { padding: .12em .4em; border-radius: .3rem; background: var(--atk-suave); overflow-wrap: anywhere; }
+.atk-texto pre { padding: 1.1rem 1.25rem; border-radius: .5rem; background: var(--atk-suave); overflow-x: auto; }
+.atk-etiquetas { max-width: 46rem; margin: 2.5rem auto 0 !important; }
+.atk-etiquetas a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-right: 1rem; color: var(--atk-gris); }
+.atk-etiquetas a:hover { color: var(--color-primary); }
+.atk-vecinos { display: grid; gap: 1.5rem 3rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); padding-block: 1.75rem; border-top: 1px solid var(--atk-tinta); }
+.atk-vecinos a { display: block; color: var(--atk-tinta); }
+.atk-vecinos b { display: block; margin-top: .25rem; font-size: 1.3rem; font-weight: 740; letter-spacing: -.025em; line-height: 1.25; }
+.atk-vecinos a:hover b { color: var(--color-primary); }
+.atk-vecinos + #template-part-explora { margin-top: 0; }
+
+/* Glosario */
+.atk-letras { position: sticky; top: 0; z-index: 5; background: var(--atk-papel); }
+.atk-letras > div { display: flex; justify-content: space-between; border-block: 1px solid var(--atk-tinta); overflow-x: auto; scrollbar-width: none; }
+.atk-letras a { display: grid; place-items: center; min-width: 2.5rem; min-height: 3rem; flex: 1 0 auto; font-size: 1.125rem; font-weight: 700; color: var(--atk-tinta); }
+.atk-letras a:hover { color: var(--color-primary); }
+.atk-glosario { display: grid; gap: 2.5rem 5%; align-items: start; padding-block: clamp(1.75rem, 3vw, 3rem) clamp(3rem, 6vw, 5rem); }
+.atk-glosario:not(:has(aside)) { grid-template-columns: minmax(0, 1fr); }
+.atk-letra + .atk-letra { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+.atk-letra h2 { margin-bottom: .35em; color: var(--color-primary); scroll-margin-top: 4rem; }
+.atk-terminos { display: grid; gap: 0 3rem; }
+.atk-termino { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-content: start; gap: .15rem 1.1rem; padding: 1.15rem 0; border-top: 1px solid var(--atk-linea); color: var(--atk-tinta); }
+.atk-termino svg { width: 2.25rem; height: 2.25rem; grid-row: span 2; color: var(--color-primary); }
+.atk-termino b { font-size: 1.25rem; font-weight: 740; letter-spacing: -.025em; line-height: 1.25; }
+.atk-termino span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 1.0625rem; line-height: 1.45; color: var(--atk-gris); }
+a.atk-termino:hover b { color: var(--color-primary); }
+.atk-ficha-termino { display: grid; gap: 2.5rem 6%; align-items: start; padding-block: clamp(1.5rem, 3vw, 3rem) clamp(3rem, 5vw, 4.5rem); }
+.atk-ficha-termino h1 { margin: .35em 0 .4em; font-size: clamp(2.1rem, 4.4vw, 4.1rem); font-weight: 850; letter-spacing: -.042em; line-height: 1.04; overflow-wrap: anywhere; }
+.atk-ficha-termino .atk-texto { margin-top: 1.5rem; }
+.atk-ficha-termino > img { max-height: 32rem; width: auto; max-width: 100%; justify-self: center; border-radius: .35rem; }
+.atk-ficha-termino__enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 2rem; margin-top: 2rem !important; color: var(--atk-gris); }
+
+/* Formulario del Lab junto al glosario. La hoja de Brevo carga después: de ahí los !important. */
+.glosario-lab-form { padding: 1.5rem; border-radius: .5rem; background: var(--atk-azul-suave); }
+.glosario-lab-form h2 { margin: .5rem 0 .5rem; font-size: 1.45rem; line-height: 1.15; }
+.glosario-lab-form > p:not(.atk-rotulo) { font-size: 1.0625rem; line-height: 1.45; color: var(--atk-gris); }
+.glosario-lab-form :is(.sib-form, .sib-form-container, #sib-container) { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; text-align: left !important; }
+.glosario-lab-form .sib-form * { font-family: inherit !important; }
+.glosario-lab-form .sib-form :is(.sib-form-block, .form__entry, .form__label-row) { margin: 0; padding: 0 !important; }
+.glosario-lab-form .entry__label { font-size: 1rem !important; font-weight: 600 !important; color: var(--atk-tinta) !important; }
+.glosario-lab-form .sib-form .entry__field { width: 100%; margin: .35rem 0 .75rem; border: 1.5px solid #75757c; border-radius: .4rem; background: #fff; }
+.glosario-lab-form .sib-form input.input { width: 100%; min-height: 3rem; margin: 0; padding: 0 .9rem; font-size: 1.0625rem; color: var(--atk-tinta); }
+.glosario-lab-form .sib-form input.input::placeholder { color: #68686e; }
+.glosario-lab-form .sib-form button.sib-form-block__button { width: 100%; min-height: 3rem; justify-content: center; border-radius: .4rem !important; background: var(--color-primary) !important; color: #fff !important; font-size: 1.0625rem !important; font-weight: 700 !important; cursor: pointer; }
+.glosario-lab-form .sib-form-block__button:hover { background: #0034be !important; }
+.glosario-lab-form :is(.sib-form-message-panel, .entry__error) { max-width: none !important; font-size: 1rem !important; }
+.glosario-lab-form > p.atk-puerta__nota { margin-top: .75rem; font-size: 1rem; }
+
+@media (min-width: 600px) { .atk-tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 782px) {
+    .atk-tarjeta--grande > a { display: grid; grid-template-columns: 57fr 38fr; gap: 5%; align-items: center; }
+    .atk-tarjeta--grande > a:not(:has(img)) { display: block; max-width: 50rem; }
+    .atk-tarjeta--grande img { margin: 0; }
+    .atk-vecinos { grid-template-columns: 1fr 1fr; }
+    .atk-terminos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .con-captura { grid-template-columns: minmax(0, 60fr) minmax(0, 34fr); }
+}
+@media (min-width: 1000px) {
+    .atk-tarjetas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .atk-glosario { grid-template-columns: 19rem minmax(0, 1fr); }
+    #glosario-lab-aside { position: sticky; top: 4.5rem; }
+}
+@media (max-width: 999px) { .glosario-lab-form__texto { display: none; } }
+@media (min-width: 900px) {
+    .atk-entrada--sola:has(> .atk-buscar) { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); align-items: end; }
+    .atk-entrada--sola > .atk-buscar { width: 100%; justify-self: end; }
+    .atk-entrada--sola > .atk-filtros { grid-column: 1 / -1; }
+}
+
+/* Buscador */
+.atk-hallado { padding-block: clamp(1.75rem, 3vw, 2.75rem) clamp(2.5rem, 4vw, 4rem); }
+.atk-hallado + .atk-hallado::before { content: ""; display: block; margin-bottom: clamp(1.75rem, 3vw, 2.75rem); border-top: 1px solid var(--atk-tinta); }
+.atk-home .atk-hallado > h2 { margin: 0 0 1.5rem; font-size: clamp(1.7rem, 2.6vw, 2.4rem); }
+.atk-hallado .atk-tarjetas:not(.atk-tarjetas--blog) img { aspect-ratio: 3/2; }
+.atk-hallado .atk-tarjeta--modulo img { padding: 1rem; object-fit: contain; background: var(--atk-azul-suave); }
+.atk-home .atk-hallado .atk-tarjeta :is(h2, h3) { margin: .2em 0 .35em; font-size: clamp(1.3rem, 1.7vw, 1.55rem); font-weight: 780; letter-spacing: -.03em; line-height: 1.15; }
+.atk-tarjeta a:hover h3 { color: var(--color-primary); }
+.atk-terminos { display: grid; gap: 0 2rem; list-style: none; margin: 0; padding: 0; }
+.atk-terminos a { display: block; height: 100%; padding: 1.1rem 0; border-top: 1px solid var(--atk-linea); color: var(--atk-gris); line-height: 1.5; }
+.atk-terminos b { display: block; font-size: 1.25rem; font-weight: 740; letter-spacing: -.025em; color: var(--atk-tinta); }
+.atk-terminos a:hover b { color: var(--color-primary); }
+@media (min-width: 600px) { .atk-terminos { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .atk-terminos { grid-template-columns: repeat(3, 1fr); } }
