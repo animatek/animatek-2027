@@ -9,7 +9,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-const ANIMATEK_CITA_REMITE = 'Animatek <javiermelgar@animatek.net>';
+const ANIMATEK_CITA_REMITE = 'Javi de Animatek <javiermelgar@animatek.net>';
 
 /** Quién ve las peticiones: administración y edición. */
 const ANIMATEK_CITA_PERMISO = 'edit_others_posts';
