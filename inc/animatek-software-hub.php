@@ -42,8 +42,8 @@ function animatek_software_hub_render( string $locale = 'es' ): void {
             'url'   => $fm1_url,
             'image' => get_theme_file_uri( 'images/software/fm-1.svg' ),
             'meta'  => $t( 'Firmware · gratis', 'Firmware · free' ),
-            'title' => 'M-VAVE FM-1',
-            'text'  => $t( 'ATEK303: voz acid y patrones dentro del FM-1.', 'ATEK303: an acid voice and patterns inside the FM-1.' ),
+            'title' => $t( 'M-VAVE FM-1 y SMK-37 Pro', 'M-VAVE FM-1 and SMK-37 Pro' ),
+            'text'  => $t( 'ATEK303: voz acid y patrones dentro del aparato.', 'ATEK303: an acid voice and patterns inside the device.' ),
         ],
         [
             'url'   => $uzz_url,
@@ -56,9 +56,9 @@ function animatek_software_hub_render( string $locale = 'es' ): void {
 
     // Lo último publicado: se cambia a mano al sacar algo nuevo.
     $latest = [
-        [ $nme_url, get_theme_file_uri( 'images/software/nord-modular.svg' ), 'Animatek NME 0.29', $t( 'Aspecto limpio y atajos a tu gusto · 6 dic', 'A cleaner look and your own shortcuts · 6 Dec' ) ],
+        [ $nme_url, get_theme_file_uri( 'images/software/nord-modular.svg' ), 'Animatek NME 0.30', $t( '40 módulos nuevos de G1-Mods · 29 dic', '40 new G1-Mods modules · 29 Dec' ) ],
         [ animatek_vcv_module_url( $modules['eclipse'], $is_en ), get_theme_file_uri( 'images/software/vcv-rack.svg' ), 'ECLIPSE ' . $t( 'y', 'and' ) . ' ECLIPSE PITCH', $t( 'Nuevos en VCV Rack', 'New in VCV Rack' ) . ' · ' . animatek_vcv_plugin_version() ],
-        [ $fm1_url, get_theme_file_uri( 'images/software/fm-1.svg' ), $t( 'ATEK303 para FM-1', 'ATEK303 for FM-1' ) . ' 1.6.1', $t( 'Editor web y CUTOFF MIN · 1 dic', 'Web editor and CUTOFF MIN · 1 Dec' ) ],
+        [ $fm1_url, get_theme_file_uri( 'images/software/fm-1.svg' ), 'ATEK303' . ' 1.7.3', $t( 'También en el SMK-37 Pro, step locks y LFO · 29 dic', 'Now on the SMK-37 Pro, step locks and LFOs · 29 Dec' ) ],
     ];
 
     ?>
@@ -71,7 +71,7 @@ function animatek_software_hub_render( string $locale = 'es' ): void {
 
             <section class="sw-head">
                 <h1>Software</h1>
-                <p><?php echo esc_html( $t( 'Secuenciadores, módulos, editores y emuladores creados por Animatek, para VCV Rack, Ableton Live, el Clavia Nord Modular G1 y el M-VAVE FM-1.', 'Sequencers, modules, editors and emulators made by Animatek, for VCV Rack, Ableton Live, the Clavia Nord Modular G1 and the M-VAVE FM-1.' ) ); ?></p>
+                <p><?php echo esc_html( $t( 'Secuenciadores, módulos, editores y emuladores creados por Animatek, para VCV Rack, Ableton Live, el Clavia Nord Modular G1, el M-VAVE FM-1 y el SMK-37 Pro.', 'Sequencers, modules, editors and emulators made by Animatek, for VCV Rack, Ableton Live, the Clavia Nord Modular G1 and the M-VAVE FM-1.' ) ); ?></p>
             </section>
 
             <section class="sw-puertas">

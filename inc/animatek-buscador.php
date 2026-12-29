@@ -29,7 +29,7 @@ function animatek_buscador_paginas(): array {
     $listas[] = [ 'Clases', 'Consulta gratis de 15 minutos', 'Vemos en qué punto estás y por dónde seguir.', home_url( '/consulta-gratuita/' ), $img( 'empezar/atascado.svg' ), 'cita reservar llamada' ];
     $listas[] = [ 'Software', 'Animatek NME', 'El editor moderno para el Clavia Nord Modular G1.', home_url( '/animatek-nme/' ), $img( 'software/nord-modular.svg' ), 'nomad patches midi' ];
     $listas[] = [ 'Software', 'G1-Emu', 'El Nord Modular G1 emulado en tu ordenador.', home_url( '/g1-emu/' ), $img( 'equipo/nord-g1.svg' ), 'emulador clavia plugin vst clap' ];
-    $listas[] = [ 'Software', 'ATEK303 para FM-1', 'Firmware con voz acid y patrones para el M-VAVE FM-1.', home_url( '/atek303-fm1/' ), $img( 'software/fm-1.svg' ), 'tb-303 fm1' ];
+    $listas[] = [ 'Software', 'ATEK303 para FM-1 y SMK-37 Pro', 'Firmware con voz acid y patrones para el M-VAVE FM-1 y el SMK-37 Pro.', home_url( '/atek303-fm1/' ), $img( 'software/fm-1.svg' ), 'tb-303 fm1 smk37 smk-37' ];
     $listas[] = [ 'Software', 'UZZ para Ableton Live', 'El secuenciador de 16 pasos, en Max for Live.', home_url( '/ultimate-ztep-zequencer/' ), $img( 'software/ableton-live.svg' ), 'ultimate ztep zequencer m4l' ];
     $listas[] = [ 'Software', 'Módulos para VCV Rack', 'Secuenciadores, sonido, MIDI a CV y paneles, gratis.', animatek_vcv_category_url( false ), $img( 'software/vcv-rack.svg' ), 'plugin módulo' ];
     $listas[] = [ 'Descargas', 'Samples y patches gratis', 'Packs de sonidos y patches para descargar.', home_url( '/sample-packs/' ), $img( 'cursos/patch-lab.svg' ), 'sample packs vcv rack ableton sound pack descarga' ];

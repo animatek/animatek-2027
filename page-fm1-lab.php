@@ -411,12 +411,12 @@ $videos = [
                 <div class="grid gap-10 lg:grid-cols-2 items-center">
                     <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700/50 shadow-xl shadow-slate-300/40">
                         <picture>
-                            <source srcset="<?php echo esc_url( get_theme_file_uri( 'images/atek303-fm1-web.webp' ) ); ?>" type="image/webp">
-                            <img src="<?php echo esc_url( get_theme_file_uri( 'images/atek303-fm1-web.png' ) ); ?>" alt="El FM-1 en el navegador con el ATEK303 sonando" width="1280" height="816" class="w-full h-auto" loading="lazy">
+                            <source srcset="<?php echo esc_url( get_theme_file_uri( 'images/atek303-17-editor-web.webp' ) ); ?>" type="image/webp">
+                            <img src="<?php echo esc_url( get_theme_file_uri( 'images/atek303-17-editor-web.png' ) ); ?>" alt="El editor web del ATEK303 sonando en el navegador" width="1180" height="866" class="w-full h-auto" loading="lazy">
                         </picture>
                     </div>
                     <div class="space-y-4 text-lg <?php echo esc_attr( $texto ); ?>">
-                        <p>La 303 que tienes en VCV Rack, ahora dentro del FM-1. Una línea acid con su <strong>secuenciador generativo</strong>: le das densidad, rango, acentos y slides, y el patrón se rehace solo. Tiene editor de pasos, presets, efectos y se sincroniza con un reloj MIDI externo.</p>
+                        <p>La 303 que tienes en VCV Rack, ahora dentro del FM-1. Una línea acid con su <strong>secuenciador generativo</strong>: le das densidad, rango, acentos y slides, y el patrón se rehace solo. Tiene step locks, dos LFO, 46 escalas, efectos y dos bancos de 64 patrones, y se sincroniza con un reloj MIDI externo. También funciona en el SMK-37 Pro.</p>
                         <p>Gratis y de código abierto (GPL-3.0). Y no hace falta tener el aparato para probarlo.</p>
                         <div class="flex flex-wrap gap-3 pt-2">
                             <a href="https://animatek.github.io/FM1-Animatek/atek303/play/" target="_blank" rel="noopener" class="<?php echo esc_attr( $boton ); ?>">▶ Tocarlo en el navegador</a>

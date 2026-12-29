@@ -98,9 +98,9 @@ function animatek_nme_render_page( string $locale = 'es' ): void {
             'Floaters you can resize - the Knob Floater, the Patch Mutator and the Keyboard Floater scale from their corner, from 60 % to 150 %.',
         ],
         'beta_title' => 'Beta log',
-        'beta_date' => '0.29.0 · December 6, 2026',
+        'beta_date' => '0.30.0 · December 29, 2026',
         'teaser_title' => 'What is coming next',
-        'teaser' => 'Floaters that remember their size and position, the VST3/CLAP plugin tried in more DAWs, and more G1-Mods modules, plus whatever the testing on real racks turns up. Animatek NME is not just about opening old patches again; it is about making the Nord Modular G1 comfortable in a modern setup.',
+        'teaser' => 'Floaters that remember their size and position, the VST3/CLAP plugin tried in more DAWs, plus whatever the testing on real racks turns up. Animatek NME is not just about opening old patches again; it is about making the Nord Modular G1 comfortable in a modern setup.',
         'cta_title' => 'Do you own a Nord Modular G1 and want to try the new editor?',
         'cta_body' => 'Animatek NME is in active beta development. Buy the ready-to-run builds once (€19, updates included), get them as a Patreon supporter, or build it yourself from the code on GitHub.',
         'cta_patreon' => 'Become a supporter',
@@ -187,9 +187,9 @@ function animatek_nme_render_page( string $locale = 'es' ): void {
             'Flotantes que se redimensionan - el Knob Floater, el Patch Mutator y el Keyboard Floater escalan desde la esquina, del 60 % al 150 %.',
         ],
         'beta_title' => 'Beta log',
-        'beta_date' => '0.29.0 · 6 diciembre 2026',
+        'beta_date' => '0.30.0 · 29 diciembre 2026',
         'teaser_title' => 'Lo próximo',
-        'teaser' => 'Que los flotantes recuerden su tamaño y su posición, probar el plugin VST3/CLAP en más DAWs y más módulos de G1-Mods, además de lo que vaya saliendo de las pruebas en racks reales. Animatek NME no busca solo volver a abrir patches antiguos; quiere convertir el Nord Modular G1 en un instrumento cómodo dentro de un setup moderno.',
+        'teaser' => 'Que los flotantes recuerden su tamaño y su posición, probar el plugin VST3/CLAP en más DAWs, además de lo que vaya saliendo de las pruebas en racks reales. Animatek NME no busca solo volver a abrir patches antiguos; quiere convertir el Nord Modular G1 en un instrumento cómodo dentro de un setup moderno.',
         'cta_title' => '¿Tienes un Nord Modular G1 y quieres probar el nuevo editor?',
         'cta_body' => 'La beta de Animatek NME está en desarrollo activo. Compra los instaladores una vez (' . animatek_euros( $precio ) . ', actualizaciones incluidas), consíguelos apoyando en Patreon, o compílalo tú desde el código en GitHub.',
         'cta_patreon' => 'Convertirse en supporter',
@@ -213,27 +213,21 @@ function animatek_nme_render_page( string $locale = 'es' ): void {
     ];
 
     $beta_items = $is_en ? [
-        'A cleaner look - buttons, menus and fields drawn as thin outlines over the window instead of grey or black boxes, with the theme\'s accent for what is on.',
-        'A proper right-click menu on a parameter - its name as a title, its module beside it, and ticks on the right in every menu.',
-        'Apply in Editor Options - try a theme or a size without closing the window; Cancel goes back to what you last applied.',
-        'Interface size up to 200 %, and never larger than your screen.',
-        'Two new themes - Mono (black, white, greys and one blue) and a Nord Classic much closer to Clavia\'s editor. Animatek Rack is now simply Animatek.',
-        'Floaters you can resize - the Knob Floater, the Patch Mutator and the Keyboard Floater scale from 60 % to 150 %.',
-        'Change any shortcut - Help → Keyboard Shortcuts: click a key and press the new one. If it is taken, NME offers to swap them; Restore Defaults puts them all back.',
-        'The computer keyboard plays with the Mutator open, and Duplicate puts the copy right below the original.',
-        'Overlay labels in full - MIDI CC, assignment, value and DSP cost labels are no longer clipped.',
-        'Safer sessions, banks and files - plugin state saved reliably from any DAW thread, store-to-bank refuses G1-Mods patches on a synth without that OS, and an old .var no longer comes back with an overwritten .pch.',
+        '40 new G1-Mods modules, 54 in all - Oscillators, drums, effects, sequencing and more. They need a synth, or G1-Emu, running the G1-Mods OS.',
+        'F1 explains each one - What it is, how to start and what every control does.',
+        'Patches open whole - If your synth lacks a module, it is drawn in grey and named at the top.',
+        'Patches and Stores that do not get lost - Stores after an upload are kept, and one-click Store and Ctrl+S ask before writing over another patch.',
+        'MIDI controllers by typing - Write the number or the name and press Enter.',
+        'Drag and drop - Drop .pch files on the window to open them.',
+        'Caps Lock - It leaves only the notes on the computer keyboard.',
     ] : [
-        'Un aspecto más limpio - botones, menús y campos dibujados con un contorno fino sobre la ventana en vez de cajas grises o negras, con el acento del tema para lo que está activo.',
-        'Menú de clic derecho en un parámetro - con su nombre como título, su módulo al lado, y los ticks a la derecha en todos los menús.',
-        'Apply en Editor Options - prueba un tema o un tamaño sin cerrar la ventana; Cancel vuelve a lo último que aplicaste.',
-        'Tamaño de interfaz hasta el 200 %, y nunca más grande que tu pantalla.',
-        'Dos temas nuevos - Mono (negro, blanco, grises y un solo azul) y un Nord Classic mucho más cerca del editor de Clavia. Animatek Rack pasa a llamarse Animatek.',
-        'Flotantes que se redimensionan - el Knob Floater, el Patch Mutator y el Keyboard Floater escalan del 60 % al 150 %.',
-        'Cambia cualquier atajo - Help → Keyboard Shortcuts: haz clic en una tecla y pulsa la nueva. Si ya está cogida, NME te ofrece intercambiarlas; Restore Defaults las devuelve todas.',
-        'El teclado del ordenador toca con el Mutator abierto, y Duplicate pone la copia justo debajo del original.',
-        'Etiquetas completas sobre el patch - las de MIDI CC, asignaciones, valores y coste de DSP ya no se cortan.',
-        'Sesiones, bancos y archivos más seguros - el estado del plugin se guarda bien desde cualquier hilo del DAW, guardar en banco rechaza un patch con módulos G1-Mods en un sinte sin ese OS, y un .var viejo ya no vuelve con un .pch sobrescrito.',
+        '40 módulos nuevos de G1-Mods, 54 en total - Osciladores, baterías, efectos, secuenciación y más. Necesitan un sinte, o G1-Emu, con el OS de G1-Mods.',
+        'F1 explica cada uno - Qué es, cómo empezar y qué hace cada control.',
+        'Los patches se abren enteros - Si tu sinte no tiene un módulo, sale en gris y con su nombre arriba.',
+        'Patches y Stores que no se pierden - Los Store después de una subida se conservan, y el Store de un clic y Ctrl+S preguntan antes de pisar otro patch.',
+        'Controladores MIDI escribiendo - Pon el número o el nombre y pulsa Enter.',
+        'Arrastrar y soltar - Suelta archivos .pch en la ventana para abrirlos.',
+        'Bloq Mayús - Deja solo las notas en el teclado del ordenador.',
     ];
 
     $t        = static fn( string $es, string $en ): string => $is_en ? $en : $es;
@@ -253,7 +247,7 @@ function animatek_nme_render_page( string $locale = 'es' ): void {
                     <p class="lead">Nord Modular Editor G1</p>
                     <p class="intro"><?php echo esc_html( $copy['hero_text'] ); ?></p>
                     <div class="sw-chips">
-                        <span>Windows · macOS · Linux</span><span>VST3 / CLAP</span><span>GPLv3</span><span>v0.29</span>
+                        <span>Windows · macOS · Linux</span><span>VST3 / CLAP</span><span>GPLv3</span><span>v0.30</span>
                     </div>
                     <div class="sw-ctas">
                         <a class="sw-btn azul" href="<?php echo esc_url( $buy_url ); ?>"><?php echo esc_html( $copy['buy'] ); ?></a>

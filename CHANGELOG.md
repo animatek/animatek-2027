@@ -2,6 +2,11 @@
 
 Novedades del tema de [animatek.net](https://animatek.net).
 
+## 1.0.3 · 2026-12-29
+
+- ATEK303 1.7.3: página y manual nuevos, también para el SMK-37 Pro.
+- Animatek NME 0.30: novedades al día.
+
 ## 1.0.2 · 2026-12-22
 
 - Los correos de la web van firmados por «Javi de Animatek».

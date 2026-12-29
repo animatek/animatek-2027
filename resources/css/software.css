@@ -170,6 +170,8 @@ ol.sw-pasos { list-style: none; counter-reset: paso; display: grid; gap: 1.75rem
 .sw-pantallas { display: grid; gap: 2.25rem 1.75rem; }
 .sw-pantallas figure { margin: 0; }
 .sw-pantallas figcaption { margin-top: .75rem; font-size: 1.0625rem; line-height: 1.45; color: #d3d3d8; }
+.sw-pantallas--claro { margin: 2.5rem 0 1.75rem; }
+.sw-pantallas--claro figcaption { color: inherit; }
 .sw-tabla { width: 100%; margin-bottom: clamp(2.5rem, 4vw, 3.5rem); border-collapse: collapse; text-align: left; }
 .sw-tabla :is(th, td) { padding: .85rem 1.25rem .85rem 0; border-top: 1px solid var(--atk-linea); vertical-align: top; }
 .sw-tabla th { width: 11rem; font-weight: 750; }
