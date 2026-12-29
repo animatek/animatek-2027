@@ -2,6 +2,10 @@
 
 Novedades del tema de [animatek.net](https://animatek.net).
 
+## 1.0.4 · 2026-12-29
+
+- ATEK303: tocarlo en el SMK-37 Pro desde el navegador.
+
 ## 1.0.3 · 2026-12-29
 
 - ATEK303 1.7.3: página y manual nuevos, también para el SMK-37 Pro.

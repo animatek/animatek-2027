@@ -24,6 +24,8 @@ function animatek_atek303_fm1_links(): array {
         'fwsc'    => 'https://github.com/animatek/FM1-Animatek/releases/download/atek303-v' . ATEK303_FM1_VERSION . '/atek303-' . ATEK303_FM1_VERSION . '.fwsc',
         'fwsc_smk' => 'https://github.com/animatek/FM1-Animatek/releases/download/atek303-v' . ATEK303_FM1_VERSION . '/atek303-' . ATEK303_FM1_VERSION . '-smk37-pro.fwsc',
         'play'    => 'https://animatek.github.io/FM1-Animatek/atek303/play/',
+        // El SMK-37 Pro en el navegador: fm1-emu, de Joakim Eriksson, con nuestro paquete. A 240 MHz; a 120 se corta.
+        'play_smk' => 'https://joakimeriksson.github.io/fm1-emu/smk37/?package=' . rawurlencode( 'https://animatek.github.io/FM1-Animatek/atek303/firmware/atek303-' . ATEK303_FM1_VERSION . '-smk37-pro.fwsc' ) . '&name=ATEK303+' . ATEK303_FM1_VERSION . '&mhz=240',
         'editor'  => 'https://animatek.github.io/FM1-Animatek/atek303/editor/',
         'install' => 'https://animatek.github.io/FM1-Animatek/atek303/install/',
         'install_smk' => 'https://animatek.github.io/FM1-Animatek/atek303/install-smk37/',
@@ -180,7 +182,7 @@ function animatek_atek303_fm1_copy( string $lang ): array {
             'kicker'   => 'Firmware for the M-VAVE FM-1 and SMK-37 Pro · Version ' . $v . ' · GPLv3',
             'subtitle' => 'The VCV Rack 303, inside your FM-1 or your SMK-37 Pro.',
             'lead'     => 'The ATEK303 voice and its acid pattern generator, with step locks, two LFOs, 46 scales and stereo effects. Press PLAY and a line plays; turn the knobs and it moves. No device yet? It plays in your browser.',
-            'links'    => [ 'Play in browser', 'Web editor', 'Download for FM-1', 'Download for SMK-37 Pro', 'FM-1 cheat sheet', 'SMK-37 Pro cheat sheet', 'What\'s new', 'Code' ],
+            'links'    => [ 'Play on the FM-1', 'Play on the SMK-37 Pro', 'Web editor', 'Download for FM-1', 'Download for SMK-37 Pro', 'FM-1 cheat sheet', 'SMK-37 Pro cheat sheet', 'What\'s new', 'Code' ],
             'more'     => [ 'Read the manual', 'ATEK303 in VCV Rack' ],
             'features' => [
                 'The ATEK303 voice'          => 'The engine of the VCV Rack module: Open303 with the ATEK oscillator and diode filter, and 14 oscillators on WAVE. Two sound models to choose from: A CLASSIC, the module\'s, and B CIRCUIT, with values taken from the 303\'s circuit.',
@@ -216,7 +218,8 @@ function animatek_atek303_fm1_copy( string $lang ): array {
                 'sequencer' => 'SEQUENCER: the 16 steps on the pads.',
                 'scales'    => 'The scales, on the SCALE button.',
             ],
-            'smk_cta'    => [ 'Install on the SMK-37 Pro', 'SMK-37 Pro cheat sheet' ],
+            'smk_cta'    => [ 'Play on the SMK-37 Pro', 'Install on the SMK-37 Pro', 'SMK-37 Pro cheat sheet' ],
+            'smk_emu'    => 'It plays in the browser on fm1-emu, the emulator by Joakim Eriksson.',
             'smk_note'   => 'For the Pro only: it has not been tested on the Elite or the MKE-P37. First copy the whole memory with M-Flasher, because it holds your keyboard\'s calibration.',
             'manual_kicker' => 'FM-1 manual',
             'manual_title'  => 'How to use it on the FM-1',
@@ -328,7 +331,7 @@ function animatek_atek303_fm1_copy( string $lang ): array {
         'kicker'   => 'Firmware para M-VAVE FM-1 y SMK-37 Pro · Versión ' . $v . ' · GPLv3',
         'subtitle' => 'El 303 de VCV Rack, dentro de tu FM-1 o de tu SMK-37 Pro.',
         'lead'     => 'La voz del ATEK303 y su generador de patrones acid, con step locks, dos LFO, 46 escalas y efectos en estéreo. Pulsas PLAY y suena una línea; giras los knobs y se mueve. ¿Aún no tienes el aparato? Suena en tu navegador.',
-        'links'    => [ 'Tocar en el navegador', 'Editor web', 'Descargar para FM-1', 'Descargar para SMK-37 Pro', 'Chuleta FM-1', 'Chuleta SMK-37 Pro', 'Novedades', 'Código' ],
+        'links'    => [ 'Tocar en el FM‑1', 'Tocar en el SMK‑37', 'Editor web', 'Descargar para FM-1', 'Descargar para SMK-37 Pro', 'Chuleta FM-1', 'Chuleta SMK-37 Pro', 'Novedades', 'Código' ],
         'more'     => [ 'Leer el manual', 'ATEK303 en VCV Rack' ],
         'features' => [
             'La voz del ATEK303'            => 'El motor del módulo de VCV Rack: Open303 con el oscilador y el filtro de diodos de ATEK, y 14 osciladores en WAVE. Con dos modelos de sonido: A CLASSIC, el del módulo, y B CIRCUIT, con valores sacados del circuito del 303.',
@@ -364,7 +367,8 @@ function animatek_atek303_fm1_copy( string $lang ): array {
             'sequencer' => 'SEQUENCER: los 16 pasos en los pads.',
             'scales'    => 'Las escalas, en el botón SCALE.',
         ],
-        'smk_cta'    => [ 'Instalar en el SMK-37 Pro', 'Chuleta del SMK-37 Pro' ],
+        'smk_cta'    => [ 'Tocar en el SMK-37', 'Instalar en el SMK-37 Pro', 'Chuleta del SMK-37 Pro' ],
+        'smk_emu'    => 'Se toca en el navegador con fm1-emu, el emulador de Joakim Eriksson.',
         'smk_note'   => 'Solo para el Pro: no está probado en el Elite ni en el MKE-P37. Antes, copia la memoria entera con M-Flasher, porque guarda la calibración de tu teclado.',
         'manual_kicker' => 'Manual del FM-1',
         'manual_title'  => 'Cómo se usa en el FM-1',
@@ -487,13 +491,14 @@ function animatek_atek303_fm1_render( string $lang = 'es' ): void {
     };
     $icon_links = [
         [ 'icon' => 'play', 'url' => $links['play'], 'label' => $c['links'][0], 'external' => true ],
-        [ 'icon' => 'sliders', 'url' => $links['editor'], 'label' => $c['links'][1], 'external' => true ],
-        [ 'icon' => 'download', 'url' => $links['fwsc'], 'label' => $c['links'][2] ],
-        [ 'icon' => 'download', 'url' => $links['fwsc_smk'], 'label' => $c['links'][3] ],
-        [ 'icon' => 'doc', 'url' => $links['cheat'], 'label' => $c['links'][4], 'external' => true ],
-        [ 'icon' => 'doc', 'url' => $links['cheat_smk'], 'label' => $c['links'][5], 'external' => true ],
-        [ 'icon' => 'notes', 'url' => $links['release'], 'label' => $c['links'][6], 'external' => true ],
-        [ 'icon' => 'code', 'url' => $links['code'], 'label' => $c['links'][7], 'external' => true ],
+        [ 'icon' => 'play', 'url' => $links['play_smk'], 'label' => $c['links'][1], 'external' => true ],
+        [ 'icon' => 'sliders', 'url' => $links['editor'], 'label' => $c['links'][2], 'external' => true ],
+        [ 'icon' => 'download', 'url' => $links['fwsc'], 'label' => $c['links'][3] ],
+        [ 'icon' => 'download', 'url' => $links['fwsc_smk'], 'label' => $c['links'][4] ],
+        [ 'icon' => 'doc', 'url' => $links['cheat'], 'label' => $c['links'][5], 'external' => true ],
+        [ 'icon' => 'doc', 'url' => $links['cheat_smk'], 'label' => $c['links'][6], 'external' => true ],
+        [ 'icon' => 'notes', 'url' => $links['release'], 'label' => $c['links'][7], 'external' => true ],
+        [ 'icon' => 'code', 'url' => $links['code'], 'label' => $c['links'][8], 'external' => true ],
     ];
     ?>
     <div id="primary" class="atk-home atk-sw">
@@ -562,9 +567,11 @@ function animatek_atek303_fm1_render( string $lang = 'es' ): void {
                 </div>
                 <p class="sw-texto"><?php echo esc_html( $c['smk_note'] ); ?></p>
                 <div class="sw-ctas">
-                    <a class="sw-btn azul" href="<?php echo esc_url( $links['install_smk'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $c['smk_cta'][0] ); ?></a>
-                    <a class="sw-btn sec" href="<?php echo esc_url( $links['cheat_smk'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $c['smk_cta'][1] ); ?></a>
+                    <a class="sw-btn azul" href="<?php echo esc_url( $links['play_smk'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $c['smk_cta'][0] ); ?></a>
+                    <a class="sw-btn sec" href="<?php echo esc_url( $links['install_smk'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $c['smk_cta'][1] ); ?></a>
+                    <a class="sw-btn sec" href="<?php echo esc_url( $links['cheat_smk'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $c['smk_cta'][2] ); ?></a>
                 </div>
+                <p class="sw-nota"><?php echo esc_html( $c['smk_emu'] ); ?></p>
             </section>
 
             <section id="manual" class="sw-bloque">
