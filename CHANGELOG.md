@@ -2,6 +2,10 @@
 
 Novedades del tema de [animatek.net](https://animatek.net).
 
+## 1.0.5 · 2027-01-01
+
+- Cursos: los vídeos de las clases se cargan con un enlace temporal para cada alumno.
+
 ## 1.0.4 · 2026-12-29
 
 - ATEK303: tocarlo en el SMK-37 Pro desde el navegador.

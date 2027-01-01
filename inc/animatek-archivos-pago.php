@@ -11,6 +11,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/animatek-videos-pago.php'; // Los vídeos, que no están en /uploads/.
+
 const ANIMATEK_ARCHIVOS_MARCA = 'Animatek archivos de pago';
 
 /** Archivo => cursos que lo llevan. Fuera los de cursos gratis y los de clases de muestra. */
