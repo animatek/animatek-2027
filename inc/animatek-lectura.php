@@ -21,7 +21,13 @@ function animatek_tarjeta( string $sobre = '', bool $grande = false ): void {
     ?>
     <article class="atk-tarjeta<?php echo $grande ? ' atk-tarjeta--grande' : ''; ?>">
         <a href="<?php the_permalink(); ?>">
-            <?php the_post_thumbnail( $grande ? 'large' : 'medium_large', [ 'alt' => '', 'loading' => $grande ? 'eager' : 'lazy' ] ); ?>
+            <?php
+            $atributos = [ 'alt' => '', 'loading' => $grande ? 'eager' : 'lazy' ];
+            if ( $grande ) {
+                $atributos['sizes'] = '(max-width: 781px) 92vw, 52vw'; // Lo que ocupa de verdad: sin esto el móvil baja una de más.
+            }
+            echo animatek_foto_webp( get_the_post_thumbnail( null, $grande ? 'large' : 'medium_large', $atributos ), (int) get_post_thumbnail_id() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            ?>
             <div>
                 <?php if ( $sobre ) : ?><p class="atk-fecha"><?php echo esc_html( $sobre ); ?></p><?php endif; ?>
                 <h2><?php echo wp_kses_post( animatek_titulo() ); ?></h2>

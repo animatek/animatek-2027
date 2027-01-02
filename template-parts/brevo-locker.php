@@ -38,6 +38,8 @@ if (empty($args['form_action'])) {
     return;
 }
 ?>
+<?php /* Quien ya dejó su correo no llega a ver el formulario: esconderlo después movía la página. */ ?>
+<script data-no-optimize="1" data-no-defer="1">try { if (localStorage.getItem(<?php echo wp_json_encode($args['storage_key']); ?>) === 'true') document.documentElement.classList.add('lab-abierto') } catch (e) {}</script>
 <div id="locker-gate" class="atk-puerta atk-wrap <?php echo esc_attr($args['gate_class']); ?>">
     <div class="atk-puerta__caja <?php echo esc_attr($args['box_class']); ?>">
         <div class="atk-puerta__texto">
@@ -163,7 +165,7 @@ if (empty($args['form_action'])) {
                         localStorage.setItem(STORAGE_KEY, 'true');
                         setTimeout(function () {
                             unlockContent();
-                            lockedContent.scrollIntoView({ behavior: 'smooth' });
+                            lockedContent.scrollIntoView();
                         }, 2000);
                     }
                 });

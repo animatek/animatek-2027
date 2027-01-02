@@ -186,7 +186,7 @@ const initEnrutador = (raiz) => {
         }
 
         const arriba = raiz.getBoundingClientRect().top + window.scrollY - 24
-        window.scrollTo({ top: arriba, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+        window.scrollTo({ top: arriba }) // Suave o no, lo decide el CSS (scroll-behavior).
         // El botón pulsado acaba de esconderse: el foco sigue en el titular nuevo.
         destino.querySelector('[data-titulo]')?.focus({ preventScroll: true })
     }
@@ -233,7 +233,7 @@ const initEnrutador = (raiz) => {
         pantalla.append(marco)
         marcar(bloque, id)
         // En el móvil la lista va debajo: se sube lo justo para que se vea la pantalla.
-        pantalla.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+        pantalla.scrollIntoView({ block: 'nearest' })
     }
 
     raiz.addEventListener('click', (event) => {

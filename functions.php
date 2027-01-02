@@ -36,6 +36,7 @@ function tailpress(): TailPress\Framework\Theme
 
 tailpress();
 
+require_once __DIR__ . '/inc/animatek-webp.php';
 require_once __DIR__ . '/inc/animatek-lectura.php';
 require_once __DIR__ . '/inc/animatek-buscador.php';
 require_once __DIR__ . '/inc/animatek-ofertas.php';

@@ -5,6 +5,7 @@
    de sus reglas pide data-theme="dark" y ya no se aplica.
    ============================================================ */
 :root {
+    --atk-salida: cubic-bezier(.23, 1, .32, 1); /* arranca rápido y frena suave */
     --atk-papel: #fbf9f6;
     --atk-suave: #f1eee9;
     --atk-tarjeta: #ffffff;
@@ -79,6 +80,17 @@
 .atk-rotulo::before { content: ""; width: .75em; height: .75em; background: currentColor; flex: none; }
 .atk-boton { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 3.25rem; padding: .75rem 1.5rem; border-radius: .4rem; background: var(--color-primary); color: #fff; font-size: 1.125rem; font-weight: 700; letter-spacing: -.015em; }
 .atk-boton:hover { background: #0034be; color: #fff; }
+
+/* Todo lo que se pulsa responde al dedo en el momento: se encoge un poco y sin el destello gris del navegador. */
+:is(.atk-boton, .btn-primary, .btn-secondary, .icon-btn, .mobile-nav__btn, .empezar-opcion, .atk-puerta .sib-form-block__button, .atk-buscar button, .atk-tabs button, .atk-filtros a, .atk-player button) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+@media (prefers-reduced-motion: no-preference) {
+    :is(.atk-boton, .icon-btn, .mobile-nav__btn, .atk-puerta .sib-form-block__button, .atk-buscar button, .atk-tabs button, .atk-filtros a, .atk-player button) { transition: color .15s ease, background-color .15s ease, border-color .15s ease, transform .16s var(--atk-salida); }
+    :is(.atk-boton, .btn-primary, .btn-secondary, .icon-btn, .mobile-nav__btn, .atk-puerta .sib-form-block__button, .atk-buscar button, .atk-tabs button, .atk-filtros a, .atk-player button):active { transform: scale(.97); }
+    .empezar-opcion { transition: border-color .15s ease, transform .16s var(--atk-salida); }
+    .empezar-opcion:active { transform: scale(.985); }
+}
+:is(.atk-boton, .btn-primary):active { background-color: #0034be; }
+.lab-abierto #locker-gate { display: none; }
 .atk-enlace { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.125rem; font-weight: 650; letter-spacing: -.015em; color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .28em; }
 .atk-enlace:hover { color: var(--color-primary); }
 .atk-banda { border-top: 1px solid var(--atk-tinta); padding-block: clamp(3rem, 6vw, 6rem); }

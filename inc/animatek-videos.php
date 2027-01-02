@@ -35,3 +35,12 @@ function animatek_ultimo_video(): ?array {
 
     return $video;
 }
+
+/** La miniatura de YouTube en WebP y en tres anchos, para que cada pantalla baje la suya. */
+function animatek_video_srcset( string $imagen ): string {
+    if ( ! preg_match( '~/vi/([\w-]{11})/~', $imagen, $m ) ) {
+        return '';
+    }
+    $base = "https://i.ytimg.com/vi_webp/{$m[1]}/";
+    return "{$base}mqdefault.webp 320w, {$base}sddefault.webp 640w, {$base}maxresdefault.webp 1280w";
+}

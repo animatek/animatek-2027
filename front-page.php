@@ -64,13 +64,13 @@ get_header();
         <div class="atk-ultimo">
             <?php if ( $atk_video ) : ?>
                 <a class="atk-video" href="<?php echo esc_url( $atk_video['url'] ); ?>" target="_blank" rel="noopener noreferrer">
-                    <span class="atk-video__img"><img src="<?php echo esc_url( $atk_video['imagen'] ); ?>" alt="" loading="lazy" width="1280" height="720"></span>
+                    <span class="atk-video__img"><img src="<?php echo esc_url( $atk_video['imagen'] ); ?>" srcset="<?php echo esc_attr( animatek_video_srcset( $atk_video['imagen'] ) ); ?>" sizes="(max-width: 781px) 92vw, 45vw" alt="" loading="lazy" width="1280" height="720"></span>
                     <h3><?php echo esc_html( $atk_video['titulo'] ); ?></h3>
                     <span class="atk-fecha">Vídeo en YouTube · <?php echo esc_html( date_i18n( 'j \d\e F', $atk_video['fecha'] ) ); ?></span>
                 </a>
             <?php endif; ?>
             <div class="atk-posts">
-                <?php foreach ( $atk_posts as $atk_post ) : $atk_foto = get_the_post_thumbnail( $atk_post, 'medium_large', [ 'alt' => '', 'loading' => 'lazy' ] ); ?>
+                <?php foreach ( $atk_posts as $atk_post ) : $atk_foto = animatek_foto_webp( get_the_post_thumbnail( $atk_post, 'medium_large', [ 'alt' => '', 'loading' => 'lazy' ] ), (int) get_post_thumbnail_id( $atk_post ) ); ?>
                     <a href="<?php echo esc_url( get_permalink( $atk_post ) ); ?>"<?php echo $atk_foto ? '' : ' class="sin-foto"'; ?>>
                         <?php echo $atk_foto; ?>
                         <div><h3><?php echo esc_html( get_the_title( $atk_post ) ); ?></h3><span class="atk-fecha"><?php echo esc_html( get_the_date( 'j \d\e F', $atk_post ) ); ?></span></div>

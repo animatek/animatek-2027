@@ -147,7 +147,8 @@
 .atk-compras { padding-block: clamp(2rem, 4vw, 4rem); --sc-color-primary-500: #064cf0; --sc-color-primary-text: #fff; --sc-font-sans: Inter, sans-serif; --sc-font-size-small: 1rem; --sc-font-size-x-small: 1rem; --sc-font-size-medium: 1.0625rem; --sc-input-height-medium: 3.25rem; --sc-input-height-large: 3.25rem; --sc-input-font-size-medium: 1.0625rem; --sc-input-label-font-size-medium: 1.0625rem; --sc-input-label-color: var(--atk-tinta); --sc-input-border-color: #8b8b90; --sc-input-border-radius-medium: .4rem; --sc-button-font-size-medium: 1.0625rem; }
 .atk-compras__cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
 .atk-compras h1 { margin: 0; font-size: clamp(2.4rem, 4.6vw, 4.2rem); font-weight: 850; letter-spacing: -.046em; line-height: 1.02; }
-.atk-compras__cab p:not(.atk-hero__intro) { display: flex; gap: 1.5rem; margin: 0; }
+.atk-compras__cab p:not(.atk-hero__intro) { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 0; }
+.atk-compras__cab .atk-enlace { white-space: nowrap; }
 .atk-compras__menu { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin: 1.75rem 0 2rem; border-bottom: 1px solid var(--atk-linea); }
 .atk-compras__menu a { padding: .75rem 0; border-bottom: 3px solid transparent; font-size: 1.0625rem; font-weight: 600; color: var(--atk-gris); text-decoration: none; }
 .atk-compras__menu a:hover { color: var(--color-primary); }
@@ -159,7 +160,9 @@
 
 body.atk-compras-pagina { background: var(--atk-papel) !important; }
 .atk-compras-pagina :is(.atk-top, .atk-pie, .atk-compras__menu) a { text-decoration: none; }
-.atk-compras { --sc-color-gray-500: #4a4a4d; --sc-color-gray-400: #4a4a4d; }
+.atk-compras { --sc-color-gray-500: #4a4a4d; --sc-color-gray-400: #4a4a4d; --sc-button-font-size-small: 1rem; --sc-input-height-small: 2.75rem; --sc-input-border-radius-small: .4rem; }
+.atk-compras__cuerpo :is(sc-orders-list, sc-invoices-list, sc-downloads-list, sc-subscriptions-list) { display: block; }
+.atk-compras__cuerpo :is(sc-orders-list, sc-invoices-list, sc-downloads-list, sc-subscriptions-list) + * { margin-top: 2.5rem !important; }
 
 /* === Gear === */
 .atk-equipo__entrada figure { margin: 0; }

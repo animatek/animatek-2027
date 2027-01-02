@@ -40,7 +40,7 @@ $bitwig_buy_url = 'https://www.bitwig.com/en/buy/?ref=220025';
 
         <section class="max-w-7xl mx-auto px-6 py-16">
             <div class="grid gap-6">
-                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
+                <article id="parte-1" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
                     <div class="flex items-start gap-5">
                         <span class="w-10 h-10 rounded-full bg-primary/10 text-primary text-sm font-bold flex items-center justify-center shrink-0">1</span>
                         <div class="w-full">
@@ -215,7 +215,7 @@ $bitwig_buy_url = 'https://www.bitwig.com/en/buy/?ref=220025';
                     </div>
                 </article>
 
-                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
+                <article id="parte-2" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
                     <div class="flex items-start gap-5">
                         <span class="w-10 h-10 rounded-full bg-primary/10 text-primary text-sm font-bold flex items-center justify-center shrink-0">2</span>
                         <div class="w-full">
@@ -334,7 +334,7 @@ $bitwig_buy_url = 'https://www.bitwig.com/en/buy/?ref=220025';
                     </div>
                 </article>
 
-                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
+                <article id="parte-3" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
                     <div class="flex items-start gap-5">
                         <span class="w-10 h-10 rounded-full bg-primary/10 text-primary text-sm font-bold flex items-center justify-center shrink-0">3</span>
                         <div class="w-full">
@@ -346,7 +346,7 @@ $bitwig_buy_url = 'https://www.bitwig.com/en/buy/?ref=220025';
                     </div>
                 </article>
 
-                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
+                <article id="parte-4" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
                     <div class="flex items-start gap-5">
                         <span class="w-10 h-10 rounded-full bg-primary/10 text-primary text-sm font-bold flex items-center justify-center shrink-0">4</span>
                         <div class="w-full">
@@ -457,7 +457,7 @@ $bitwig_buy_url = 'https://www.bitwig.com/en/buy/?ref=220025';
                     </div>
                 </article>
 
-                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
+                <article id="parte-5" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
                     <div class="flex items-start gap-5">
                         <span class="w-10 h-10 rounded-full bg-primary/10 text-primary text-sm font-bold flex items-center justify-center shrink-0">5</span>
                         <div class="w-full">
@@ -475,7 +475,7 @@ $bitwig_buy_url = 'https://www.bitwig.com/en/buy/?ref=220025';
                     </div>
                 </article>
 
-                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
+                <article id="parte-6" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
                     <div class="flex items-start gap-5">
                         <span class="w-10 h-10 rounded-full bg-primary/10 text-primary text-sm font-bold flex items-center justify-center shrink-0">6</span>
                         <div class="w-full">
@@ -522,7 +522,7 @@ $bitwig_buy_url = 'https://www.bitwig.com/en/buy/?ref=220025';
                     </div>
                 </article>
 
-                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
+                <article id="parte-7" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
                     <div class="flex items-start gap-5">
                         <span class="w-10 h-10 rounded-full bg-primary/10 text-primary text-sm font-bold flex items-center justify-center shrink-0">7</span>
                         <div class="w-full">
@@ -571,7 +571,7 @@ $bitwig_buy_url = 'https://www.bitwig.com/en/buy/?ref=220025';
                     </div>
                 </article>
 
-                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
+                <article id="parte-8" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-8 sm:p-10">
                     <div class="flex items-start gap-5">
                         <span class="w-10 h-10 rounded-full bg-primary/10 text-primary text-sm font-bold flex items-center justify-center shrink-0">8</span>
                         <div class="w-full">

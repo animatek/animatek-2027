@@ -128,14 +128,16 @@ function animatek_labs_render(): void {
 }
 
 /**
- * La cabecera de un Lab: ruta, título, texto e imagen, y debajo el índice de la guía, que
- * resources/js/labs.js rellena con los títulos de las secciones.
+ * La cabecera de un Lab: ruta, título, texto e imagen, y debajo el índice de la guía.
+ * El índice sale de los títulos de las secciones, que se pintan después: por eso la página se
+ * guarda hasta get_footer() y entonces se rellena, para que llegue hecho y no mueva nada.
  * Lleva la clase animatek-hero-section para que la impresión del PDF la siga reconociendo.
  *
  * @param array $a lab (clave de animatek_labs(): de ahí salen el nombre y el dibujo), title, version, lead, chips.
  */
 function animatek_lab_hero( array $a ): void {
     $lab = animatek_labs()[ $a['lab'] ];
+    ob_start();
     ?>
     <div class="atk-home animatek-hero-section">
         <section class="atk-wrap atk-entrada atk-entrada--foto">
@@ -147,10 +149,27 @@ function animatek_lab_hero( array $a ): void {
             </div>
             <figure><img src="<?php echo esc_url( $lab['image'] ); ?>" alt="" width="960" height="640" fetchpriority="high"></figure>
         </section>
-        <nav class="atk-wrap atk-indice" id="lab-indice" aria-labelledby="lab-indice-titulo" hidden>
+        <nav class="atk-wrap atk-indice" id="lab-indice" aria-labelledby="lab-indice-titulo">
             <h2 id="lab-indice-titulo" class="atk-subtitulo">En esta guía</h2>
-            <ol></ol>
+            <ol><!--lab-indice--></ol>
         </nav>
     </div>
     <?php
+    add_action( 'get_footer', static function (): void {
+        $guia   = (string) ob_get_clean();
+        $indice = animatek_lab_indice( $guia );
+        echo str_replace( '<!--lab-indice-->', $indice, $guia ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+    }, 0 );
+}
+
+/** Las filas del índice: el primer título de cada sección numerada, sin su número ni su icono. */
+function animatek_lab_indice( string $html ): string {
+    preg_match_all( '~<(?:section|article)\b[^>]*\bid="(seccion-\d+|descargas|parte-\d+)"[^>]*>.*?<h2\b[^>]*>(.*?)</h2>~s', $html, $partes, PREG_SET_ORDER );
+    $filas = '';
+    foreach ( $partes as [ , $id, $titulo ] ) {
+        $texto  = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( preg_replace( '~<(span|svg)\b.*?</\1>~s', '', $titulo ) ) ) );
+        $texto  = $texto ?: trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $titulo ) ) );
+        $filas .= '<li><a href="#' . $id . '">' . $texto . '</a></li>';
+    }
+    return $filas;
 }
