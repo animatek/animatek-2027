@@ -1,8 +1,8 @@
 <?php
 /**
  * Inicio de la cuenta del alumno. Copia de Tutor LMS 4.2.4
- * (templates/dashboard/student/dashboard.php) con un solo cambio: «Continuar aprendiendo»
- * va antes que las estadísticas. Al actualizar Tutor, comparar con su plantilla.
+ * (templates/dashboard/student/dashboard.php) con dos cambios: «Continuar aprendiendo»
+ * va antes que las estadísticas, y se añaden los Labs y los certificados. Al actualizar Tutor, comparar con su plantilla.
  *
  * @package Animatek
  */
@@ -28,6 +28,7 @@ if ( $is_instructor_pending ) {
 
 if ( 0 === $enrolled_course_count ) {
 	tutor_load_template( $is_instructor_pending ? 'dashboard.instructor.dashboard-empty' : 'dashboard.student.dashboard-empty' );
+	animatek_labs_escritorio();
 	return;
 }
 
@@ -39,6 +40,7 @@ if ( $en_marcha && $en_marcha->have_posts() ) {
 
 do_action( 'tutor_after_continue_learning_section' );
 
+animatek_labs_escritorio();
 animatek_certificados_escritorio();
 
 tutor_load_template(

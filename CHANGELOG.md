@@ -2,6 +2,15 @@
 
 Novedades del tema de [animatek.net](https://animatek.net).
 
+## 1.1.0 · 2027-01-02
+
+- Mi cuenta: los Labs que has abierto, que ya no piden el correo en otro navegador.
+- Mi cuenta: «Mis clases», con las clases 1 a 1, su grabación, las horas que quedan y cómo reservar más.
+- Clases 1 a 1: con horas de bono se elige día y hora en un calendario, con el enlace de la videollamada en la cuenta.
+- El calendario de reservas descuenta lo ocupado en Google Calendar.
+- Las horas de un bono se suman solas a la cuenta al comprarlo.
+- Vista de profesor: agenda del mes, próximas clases y alumnos activos.
+
 ## 1.0.8 · 2027-01-02
 
 - Fotos más ligeras en la portada y el blog, y la miniatura del último vídeo al tamaño de cada pantalla.

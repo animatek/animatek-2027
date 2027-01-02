@@ -1,6 +1,7 @@
 import { initCabecera } from './cabecera.js'
 import { initPortada } from './portada.js'
 import { initLab } from './labs.js'
+import { initReserva } from './reserva.js'
 import { initCita } from './cita.js'
 import { initNotas } from './notas.js'
 import { initPreguntas } from './preguntas.js'
@@ -311,10 +312,11 @@ if (document.readyState === 'loading') {
 
 
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { initPortada(); initLab(); initCita(); initNotas(); initPreguntas() }, { once: true })
+    document.addEventListener('DOMContentLoaded', () => { initPortada(); initLab(); initReserva(); initCita(); initNotas(); initPreguntas() }, { once: true })
 } else {
     initPortada()
     initLab()
+    initReserva()
     initCita()
     initNotas()
     initPreguntas()

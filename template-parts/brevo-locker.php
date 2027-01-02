@@ -38,6 +38,7 @@ if (empty($args['form_action'])) {
     return;
 }
 ?>
+<?php animatek_lab_cuenta( $args['storage_key'] ); ?>
 <?php /* Quien ya dejó su correo no llega a ver el formulario: esconderlo después movía la página. */ ?>
 <script data-no-optimize="1" data-no-defer="1">try { if (localStorage.getItem(<?php echo wp_json_encode($args['storage_key']); ?>) === 'true') document.documentElement.classList.add('lab-abierto') } catch (e) {}</script>
 <div id="locker-gate" class="atk-puerta atk-wrap <?php echo esc_attr($args['gate_class']); ?>">
@@ -147,6 +148,7 @@ if (empty($args['form_action'])) {
             var successMessage = document.getElementById('success-message');
 
             function unlockContent() {
+                if (window.animatekLabAbierto) window.animatekLabAbierto();
                 if (!lockerGate || !lockedContent) return;
                 lockerGate.style.display = 'none';
                 lockedContent.classList.remove('blur-xl', 'grayscale', 'opacity-20', 'h-[600px]', 'overflow-hidden', 'select-none', 'pointer-events-none');

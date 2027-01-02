@@ -419,3 +419,108 @@ body.page-template-default { background-color: var(--atk-papel); }
 .atk-preguntas li { padding: 1rem 0; border-top: 1px solid var(--atk-linea); }
 .atk-preguntas .atk-notas__pie span { color: var(--atk-gris); }
 @media (max-width: 599px) { .atk-aula .tutor-lesson-content-tab > .tutor-tabs-nav { flex-wrap: wrap; overflow: visible; } }
+
+/* ---------- Tus Labs ---------- */
+.atk-cuenta-pagina .atk-cuenta-labs .atk-enlace { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .28em; }
+
+/* ---------- Mis clases 1 a 1 ---------- */
+.atk-clases { container: clases / inline-size; }
+.atk-clases h2 { font-size: 1.75rem; font-weight: 800; letter-spacing: -.035em; }
+.atk-clases > section { margin-top: 2.5rem; }
+.atk-clases > section > h3 { margin-bottom: 1rem; font-size: 1.375rem; font-weight: 750; letter-spacing: -.03em; }
+.atk-clases p { font-size: 1.0625rem; }
+.atk-clases .atk-clases__grande { font-size: clamp(1.6rem, 4.2cqi, 2.1rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.12; }
+.atk-cuenta-pagina .atk-clases .atk-enlace { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .28em; }
+
+.atk-clases__resumen { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.atk-clases__resumen > section { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; padding: 1.5rem; border-radius: .6rem; }
+.atk-clases__resumen h3 { font-size: 1.0625rem; font-weight: 650; }
+.atk-clases__proxima { background: var(--color-primary); color: #fff; }
+.atk-clases__proxima :is(h3, p, a) { color: #fff !important; }
+.atk-clases__abajo { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: auto; padding-top: .75rem; }
+.atk-clases__proxima .atk-boton { background: #fff; color: var(--color-primary) !important; }
+.atk-clases__proxima .atk-enlace { color: #fff; }
+.atk-clases__hecho { margin-top: 1rem; padding: 1rem 1.25rem; border-radius: .6rem; background: #dff5e5; font-weight: 650; color: #14532d; }
+.atk-clases__horas { border: 1px solid var(--atk-linea); background: var(--atk-tarjeta); }
+.atk-clases__barra { width: 100%; height: .6rem; margin: .35rem 0 .75rem; border-radius: 1rem; background: var(--atk-azul-suave); overflow: hidden; }
+.atk-clases__barra span { display: block; height: 100%; border-radius: inherit; background: var(--color-primary); }
+
+.atk-clases__lista { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.atk-clases__lista li { border: 1px solid var(--atk-linea); border-radius: .6rem; background: var(--atk-tarjeta); overflow: hidden; }
+.atk-clase { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); align-items: center; gap: .75rem 1.25rem; padding: 1rem 1.25rem; color: inherit; text-decoration: none; }
+.atk-clase__dia { padding-right: 1rem; border-right: 1px solid var(--atk-linea); font-size: 1rem; color: var(--atk-gris); text-align: center; white-space: nowrap; }
+.atk-clase__dia b { display: block; font-size: 1.85rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; color: var(--atk-tinta); }
+.atk-clase__tema strong { display: block; font-size: 1.1875rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+.atk-clase__tema small { display: block; margin-top: .15rem; font-size: 1rem; color: var(--atk-gris); }
+.atk-clase__ver { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: .6rem; font-size: 1.0625rem; font-weight: 700; color: var(--color-primary); white-space: nowrap; }
+.atk-clase__ver::before { content: ""; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 1.5rem no-repeat; }
+.atk-clases summary { cursor: pointer; list-style: none; }
+.atk-clases summary::-webkit-details-marker { display: none; }
+@media (hover: hover) { :is(summary, a).atk-clase:hover { background: var(--atk-suave); } }
+.atk-clases video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; }
+
+.atk-clases__planes { display: grid; gap: 1rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.atk-clases__planes li { display: flex; flex-direction: column; gap: .6rem; padding: 1.25rem; border: 1px solid var(--atk-linea); border-radius: .6rem; background: var(--atk-tarjeta); }
+.atk-clases__planes h4 { font-size: 1.1875rem; font-weight: 750; letter-spacing: -.025em; }
+.atk-clases__planes .atk-precio { font-size: 1.75rem; }
+.atk-clases__planes .atk-boton { margin-top: auto; }
+.atk-clases__mas { margin-top: 2rem; }
+.atk-clases__mas[open] > summary { margin-bottom: 1rem; }
+.atk-clases__entrada { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin-top: 1.25rem; padding: 1.5rem; border-radius: .6rem; background: var(--atk-azul-suave); }
+.atk-clases__entrada > div { flex: 1 1 20rem; }
+.atk-clases__entrada p + p { margin-top: .5rem; }
+.atk-clase__ver--sin::before { display: none; }
+.atk-clases button.atk-enlace { background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* El calendario para reservar. */
+.atk-cal { display: grid; gap: 1.5rem 2.5rem; padding: 1.25rem; border: 1px solid var(--atk-linea); border-radius: .6rem; background: var(--atk-tarjeta); font-size: 1.0625rem; }
+.atk-cal button { cursor: pointer; }
+.atk-cal__cab { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
+.atk-cal__cab strong { font-size: 1.1875rem; font-weight: 750; letter-spacing: -.02em; }
+.atk-cal__cab button { width: 2.75rem; height: 2.75rem; border-radius: .4rem; font-size: 1.75rem; line-height: 1; }
+.atk-cal__cab button:hover:not(:disabled) { background: var(--atk-suave); }
+.atk-cal__cab button:disabled { opacity: .25; cursor: default; }
+.atk-cal__rejilla { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; text-align: center; }
+.atk-cal__letra { padding-block: .35rem; font-size: 1rem; font-weight: 650; color: var(--atk-gris); }
+.atk-cal__dia { display: grid; place-items: center; min-height: 2.9rem; border-radius: .4rem; color: #77777c; }
+button.atk-cal__dia { background: var(--atk-azul-suave); font-weight: 750; color: #043cb8; }
+button.atk-cal__dia:hover, .atk-cal__lista button:hover { box-shadow: inset 0 0 0 2px var(--color-primary); }
+.atk-cal [aria-pressed="true"] { background: var(--color-primary) !important; color: #fff !important; }
+.atk-cal__horas { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; }
+.atk-cal__titulo { font-size: 1.1875rem !important; font-weight: 750; letter-spacing: -.02em; outline: none; }
+.atk-cal__nota { color: var(--atk-gris); }
+.atk-cal__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: .5rem; margin-block: .5rem; }
+.atk-cal__lista button { min-height: 2.9rem; border: 1px solid var(--atk-linea); border-radius: .4rem; font-weight: 700; }
+.atk-cal__aviso { font-weight: 650; color: #b3261e; }
+.atk-cal__aviso:empty { display: none; }
+.atk-cal__cab a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .4rem; font-size: 1.75rem; line-height: 1; text-decoration: none; }
+.atk-cal__cab a:hover { background: var(--atk-suave); }
+.atk-cal__cab h3 { font-size: 1.375rem; font-weight: 750; letter-spacing: -.03em; }
+
+/* La vista de profesor. */
+.atk-clases__titulo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem; }
+.atk-clases__titulo h3 { margin-bottom: 1rem; font-size: 1.375rem; font-weight: 750; letter-spacing: -.03em; }
+.atk-mes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; margin: 0; padding: 0; list-style: none; }
+.atk-mes li { min-height: 3.25rem; padding: .35rem; border: 1px solid var(--atk-linea); border-radius: .4rem; background: var(--atk-tarjeta); }
+.atk-mes .atk-mes__letra { min-height: 0; border: 0; background: none; text-align: center; font-weight: 650; color: var(--atk-gris); }
+.atk-mes b { display: block; font-size: 1rem; font-weight: 600; color: var(--atk-gris); }
+.atk-mes .es-hoy { border-color: var(--atk-tinta); }
+.atk-mes .es-hoy b { font-weight: 800; color: var(--atk-tinta); }
+.atk-mes .tiene { background: var(--atk-azul-suave); border-color: transparent; }
+.atk-mes a { display: block; margin-top: .2rem; font-size: 1rem; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; color: #043cb8; text-decoration: none; overflow: hidden; text-overflow: ellipsis; }
+.atk-mes a:hover { text-decoration: underline; }
+.atk-mes a span { display: none; }
+@container clases (max-width: 619px) { .atk-mes a { width: .7rem; height: .7rem; margin: .35rem auto 0; border-radius: 50%; background: var(--color-primary); font-size: 0; } .atk-mes b { text-align: center; } }
+.atk-clase--alumno { grid-template-columns: minmax(0, 1fr); }
+.atk-clases .atk-clases__proxima strong { display: inline; }
+.atk-clase__quedan { font-size: 1.0625rem; font-weight: 700; }
+@container clases (min-width: 620px) {
+	.atk-mes li { min-height: 5.25rem; padding: .5rem; }
+	.atk-mes a span { display: block; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.atk-clase--alumno { grid-template-columns: minmax(0, 1fr) auto auto; gap: 1.5rem; }
+	.atk-cal { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); padding: 1.5rem; }
+	.atk-clases__resumen { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+	.atk-clase:has(.atk-clase__ver) { grid-template-columns: 5.25rem minmax(0, 1fr) auto; }
+	.atk-clase__ver { grid-column: 3; }
+	.atk-clases__planes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
