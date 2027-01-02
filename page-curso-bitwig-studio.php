@@ -135,6 +135,7 @@ get_header();
                 </dl>
                 <div class="atk-comprar"><a href="<?php echo esc_url( $bitwig_pago ); ?>">Comprar el curso</a></div>
                 <p class="atk-plan__nota">Pago único, con todas las actualizaciones de la primera edición.</p>
+                <p class="atk-curso__dudas">¿Dudas antes de comprar? <a href="<?php echo esc_url( home_url( '/contacto/#cita' ) ); ?>">Escríbeme</a></p>
             <?php endif; ?>
         </aside>
     </section>

@@ -309,6 +309,8 @@ body.page-template-default { background-color: var(--atk-papel); }
 .nsl-container .nsl-button-default .nsl-button-label-container { flex: 0 1 auto; padding: 0 .5rem; font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; }
 .nsl-container .nsl-button-google { border: 1px solid #8b8b90 !important; box-shadow: none !important; }
 .nsl-container .nsl-button-google .nsl-button-label-container { color: #18181b; }
+.atk-curso__dudas { margin: 1rem 0 0 !important; font-size: 1.0625rem; line-height: 1.5; text-align: center; color: var(--atk-tinta); }
+.atk-curso__dudas a { display: inline-block; padding: .35rem 0; font-weight: 700; color: var(--color-primary); text-decoration: underline; text-underline-offset: .2em; }
 .atk-curso__sincompra { font-size: 1.0625rem; line-height: 1.5; }
 .atk-curso__sincompra a { color: var(--color-primary); text-decoration: underline; }
 @media (max-width: 560px) { .tutor-page-wrap:has(> .tutor-login-wrap) { padding-inline: 1rem; } .tutor-page-wrap > .tutor-login-wrap { margin-block: 2rem !important; } }

@@ -19,14 +19,34 @@ $ruta = [
     [ 'Clases 1 a 1', 'Revisamos tus proyectos y lo que se te resista.', home_url( '/clases-privadas/' ) ],
 ];
 
+// Qué se aprende y en qué curso: [ tema, texto, clave del catálogo ].
+$temas = [
+    [ 'Síntesis', 'Montas un sintetizador pieza a pieza y ves qué hace cada una. VCV Rack es muy visual, y lo que aprendes te sirve luego en un sinte analógico, en Bitwig o en Ableton.', 'vcv-rack' ],
+    [ 'Secuencias', 'Para que el patrón no sea un martilleo: pasos, probabilidad y variación. Este curso es gratis.', 'uzz' ],
+    [ 'Patches completos', 'Techno, drone y música generativa. Cinco patches, del rack vacío a sonando, y por qué va cada cable donde va.', 'patch-lab' ],
+    [ 'Producción', 'Batería, bajo y melodía en un tema sencillo con Bitwig Studio. Todavía lo estoy grabando y sale por bloques.', 'bitwig' ],
+];
+
 $faqs = [
     [
         'q' => '¿Qué curso hago primero?',
         'a' => 'Si empiezas de cero, VCV Rack desde cero: ahí están los fundamentos (osciladores, filtros, VCA, envolventes, 1V/oct). Si eso ya lo tienes y lo que te falta es terminar patches, ve directo a Patch Lab 01.',
     ],
     [
-        'q' => '¿Necesito conocimientos previos?',
-        'a' => 'Para VCV Rack desde cero y para UZZ no: empezamos desde cero. Patch Lab 01 es de nivel intermedio y da por sabidas las piezas básicas de síntesis.',
+        'q' => '¿Puedo aprender música electrónica desde cero?',
+        'a' => 'Sí. No hace falta saber solfeo ni haber tocado un sintetizador. Para VCV Rack desde cero y para UZZ no: empezamos desde cero. Patch Lab 01 es de nivel intermedio y da por sabidas las piezas básicas de síntesis.',
+    ],
+    [
+        'q' => '¿Qué necesito para empezar?',
+        'a' => 'Un ordenador y unos auriculares. No hacen falta sintetizadores ni un teclado MIDI: con VCV Rack el sintetizador lo montas en la pantalla. Y tampoco cientos de módulos, que es la trampa de VCV: con dos o tres osciladores ya puedes hacer un drone que funcione.',
+    ],
+    [
+        'q' => '¿Me sirven si uso Ableton Live u otro programa?',
+        'a' => 'La síntesis te sirve igual: un filtro o una envolvente hacen lo mismo en VCV Rack, en un sinte analógico, en Bitwig o en Ableton. El curso de Bitwig sí es para trabajar en Bitwig. Y el de UZZ incluye cómo usarlo en Ableton Live.',
+    ],
+    [
+        'q' => '¿Y si lo conecto todo y no suena?',
+        'a' => 'Pasa muchísimo, y a mí también en los directos. Casi siempre falta un disparo, hay un nivel bajado o un cable está en otra entrada. Por eso explico qué hace cada conexión: así sabes dónde mirar. Y si sigues atascado, escríbeme.',
     ],
     [
         'q' => '¿El software es gratuito?',
@@ -57,8 +77,8 @@ get_header();
     <section class="atk-wrap atk-entrada" aria-labelledby="titular">
         <div>
             <p class="atk-rotulo">Cursos online</p>
-            <h1 id="titular">Cursos de síntesis modular y producción</h1>
-            <p class="atk-hero__intro">Online, a tu ritmo y con proyectos reales. Sin relleno: solo lo que de verdad usas para hacer música.</p>
+            <h1 id="titular">Cursos de música electrónica online</h1>
+            <p class="atk-hero__intro">Empezamos con la pantalla vacía y vamos montando algo que suene. Con VCV Rack y Bitwig Studio, en español y a tu ritmo.</p>
             <p class="atk-nota">Acceso de por vida, con las futuras actualizaciones incluidas.</p>
         </div>
         <nav aria-labelledby="ruta">
@@ -116,7 +136,19 @@ get_header();
         </section>
     <?php endforeach; ?>
 
-    <section class="atk-wrap atk-banda atk-duo" style="border-top:0">
+    <section class="atk-wrap atk-banda atk-dos" aria-labelledby="aprender">
+        <div>
+            <h2 id="aprender">Así aprendes a hacer música electrónica</h2>
+            <p>Poniendo algo que funcione y escuchando qué cambia con cada paso. La teoría llega cuando hace falta, con el sonido delante.</p>
+        </div>
+        <dl class="atk-temas">
+            <?php foreach ( $temas as [ $tema, $texto, $clave ] ) : ?>
+                <div><dt><?php echo esc_html( $tema ); ?></dt><dd><?php echo esc_html( $texto ); ?><br><a class="atk-enlace" href="<?php echo esc_url( $catalogo[ $clave ]['url'] ); ?>"><?php echo esc_html( $catalogo[ $clave ]['titulo'] ); ?></a></dd></div>
+            <?php endforeach; ?>
+        </dl>
+    </section>
+
+    <section class="atk-wrap atk-banda atk-duo">
         <div>
             <p class="atk-rotulo">Clases 1 a 1</p>
             <h2>Acompaña tu curso con sesiones privadas</h2>

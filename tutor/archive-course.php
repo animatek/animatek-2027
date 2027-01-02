@@ -23,7 +23,7 @@ get_header();
         <div>
             <p class="atk-rotulo">Cursos online</p>
             <h1><?php echo esc_html( $atk_actual ? 'Cursos de ' . $atk_actual->name : 'Todos los cursos' ); ?></h1>
-            <p class="atk-hero__intro">A tu ritmo y con acceso para siempre. ¿No sabes por cuál empezar? <a class="atk-enlace" href="<?php echo esc_url( home_url( '/academia/' ) ); ?>">Mira la ruta recomendada</a>.</p>
+            <p class="atk-hero__intro">A tu ritmo y con acceso para siempre. ¿No sabes por cuál empezar? <a class="atk-enlace" href="<?php echo esc_url( home_url( '/academia/' ) ); ?>">Mira la ruta de los cursos de música electrónica</a>.</p>
             <?php if ( is_array( $atk_categorias ) && count( $atk_categorias ) > 1 ) : ?>
                 <nav class="atk-hero__acciones" aria-label="Filtrar por programa">
                     <a class="atk-filtro" href="<?php echo esc_url( get_post_type_archive_link( 'courses' ) ); ?>"<?php echo $atk_actual ? '' : ' aria-current="page"'; ?>>Todos</a>

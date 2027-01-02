@@ -16,7 +16,7 @@
     $atk_pie = [
         'Aprende' => [
             'Labs gratis'  => home_url('/labs/'),
-            'Cursos'       => home_url('/academia/'),
+            'Cursos de música electrónica' => home_url('/academia/'),
             'Clases 1 a 1' => home_url('/clases-privadas/'),
             'Glosario'     => home_url('/glosario/'),
             'Samples y patches' => home_url('/sample-packs/'),

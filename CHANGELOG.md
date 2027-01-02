@@ -2,6 +2,12 @@
 
 Novedades del tema de [animatek.net](https://animatek.net).
 
+## 1.0.6 · 2027-01-02
+
+- Menú nuevo: Cursos, Aprende gratis y Software se despliegan, también en el móvil, y los avisos van en una barra negra arriba.
+- Contacto a mano en la cabecera y «¿Dudas antes de comprar? Escríbeme» junto al botón de cada curso.
+- Cursos: textos nuevos, qué se aprende en cada uno y más preguntas resueltas.
+
 ## 1.0.5 · 2027-01-01
 
 - Cursos: los vídeos de las clases se cargan con un enlace temporal para cada alumno.

@@ -1,0 +1,62 @@
+/* ============================================================
+   Cabecera: barra negra de avisos, menú con paneles y acordeón del móvil
+   ============================================================ */
+
+/* === Barra de avisos === */
+.atk-aviso.atk-aviso--barra { position: relative; z-index: 50; padding: 0; background: var(--atk-tinta); color: #fff; text-align: center; }
+.atk-aviso--barra p { display: block; margin: 0; padding: .6rem 1rem; border: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.atk-aviso--barra a { margin-left: .35rem; font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: .2em; }
+.atk-aviso--barra a:hover { color: #b9cdff; }
+
+/* === Logo: solo negro en la cabecera === */
+.atk-top .atk-marca img { filter: brightness(0); }
+
+/* === Menú de escritorio === */
+.atk-menu { display: none; }
+.atk-menu ul { list-style: none; margin: 0; padding: 0; }
+.atk-menu__lista { display: flex; align-self: stretch; gap: clamp(1.25rem, 2.6vw, 2.75rem); }
+.atk-menu__lista > li { display: flex; }
+.atk-menu__boton { display: flex; align-items: center; padding: 0 .25rem; border: 0; background: none; font: inherit; font-size: 1.125rem; font-weight: 650; letter-spacing: -.01em; color: var(--atk-tinta); white-space: nowrap; cursor: pointer; }
+.atk-menu__boton.es-actual { color: var(--color-primary); }
+.atk-menu__boton:hover, .is-open > .atk-menu__boton { color: var(--atk-tinta); box-shadow: inset 0 -3px var(--atk-tinta); }
+
+.atk-panel { position: absolute; inset: 100% 0 auto; visibility: hidden; opacity: 0; background: var(--atk-papel); border-bottom: 1px solid var(--atk-tinta); box-shadow: 0 28px 40px -28px rgb(16 16 17 / .35); }
+.is-open > .atk-panel { visibility: visible; opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+    .atk-panel { transition: opacity .14s ease, visibility .14s; }
+}
+.atk-panel__grupos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding-block: 2.25rem; }
+.atk-panel__rotulo { margin: 0 0 .5rem; font-size: 1.0625rem; font-weight: 800; letter-spacing: -.01em; }
+.atk-panel li a { display: block; padding: .55rem 0; line-height: 1.35; color: var(--atk-tinta); text-decoration: none; }
+.atk-panel b { display: block; font-size: 1.125rem; font-weight: 600; }
+.atk-panel li span { font-size: 1rem; color: var(--atk-gris); }
+.atk-panel li a:hover b { text-decoration: underline; text-underline-offset: .22em; }
+.atk-panel [aria-current] b { color: var(--color-primary); }
+.atk-panel__pie { border-top: 1px solid var(--atk-linea); }
+.atk-panel__pie a { display: inline-block; padding: 1rem 0; font-size: 1.0625rem; font-weight: 700; color: var(--atk-tinta); text-decoration: none; }
+.atk-panel__pie a:hover { text-decoration: underline; text-underline-offset: .22em; }
+
+/* En el móvil no cabe junto a «Entrar»: va dentro del menú. */
+.atk-acciones .atk-contactar { display: none; }
+@media (min-width: 1080px) {
+    .atk-menu { display: flex; align-self: stretch; }
+    .atk-acciones { gap: 1.25rem; }
+    .atk-acciones .atk-contactar { display: inline-flex; }
+    /* Los lados, iguales: así el menú queda en el centro de la página. */
+    .atk-top__fila > .atk-marca, .atk-top__fila > .atk-acciones { flex: 1 1 0; }
+    .atk-top__fila > .atk-acciones { justify-content: flex-end; }
+}
+
+/* === Menú del móvil === */
+.atk-movil, .atk-movil ul { list-style: none; margin: 0; padding: 0; }
+.atk-movil > li + li { border-top: 1px solid var(--atk-linea); }
+.atk-movil__titulo { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; font-size: clamp(1.6rem, 7.5vw, 2.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; color: var(--atk-tinta); text-decoration: none; cursor: pointer; }
+.atk-movil summary { list-style: none; }
+.atk-movil summary::-webkit-details-marker { display: none; }
+.atk-movil summary::after { content: "+"; font-weight: 500; line-height: .8; }
+.atk-movil [open] > summary::after { content: "−"; }
+.atk-movil__grupos { padding-bottom: 1.25rem; }
+.atk-movil__grupos p { margin: .9rem 0 .15rem; font-size: 1.0625rem; font-weight: 600; color: var(--atk-gris); }
+.atk-movil__grupos a { display: flex; align-items: center; gap: .4rem; min-height: 2.9rem; font-size: 1.3rem; font-weight: 600; line-height: 1.25; color: var(--atk-tinta); text-decoration: none; }
+.atk-movil__grupos [aria-current] { color: var(--color-primary); }
+.atk-movil__grupos .atk-movil__todo { margin-top: .6rem; font-weight: 750; text-decoration: underline; text-underline-offset: .22em; }

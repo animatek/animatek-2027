@@ -1,3 +1,4 @@
+import { initCabecera } from './cabecera.js'
 import { initPortada } from './portada.js'
 import { initLab } from './labs.js'
 import { initCita } from './cita.js'
@@ -98,8 +99,10 @@ const initPrimaryMenuToggle = () => {
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initPrimaryMenuToggle, { once: true })
+    document.addEventListener('DOMContentLoaded', initCabecera, { once: true })
 } else {
     initPrimaryMenuToggle()
+    initCabecera()
 }
 
 /**

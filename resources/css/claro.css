@@ -44,28 +44,15 @@
 /* === Cabecera === */
 .atk-top { position: relative; z-index: 50; background: var(--atk-papel); }
 .atk-top__fila { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 5rem; border-bottom: 1px solid var(--atk-tinta); }
-/* Los Labs, sin línea propia: la negra de la cabecera ya separa. */
-/* El aviso de ofertas: centrado y con la línea del ancho del texto */
-.atk-aviso { padding-top: .9rem; text-align: center; }
-.atk-aviso p { display: inline-block; padding: 0 1.25rem .8rem; border-bottom: 1px solid var(--atk-tinta); font-size: 1.0625rem; line-height: 1.4; }
-.atk-aviso a { margin-left: .35rem; font-weight: 650; color: var(--color-primary); text-decoration: underline; text-underline-offset: .2em; }
 .atk-marca { display: inline-flex; align-items: center; gap: .4rem; font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 850; letter-spacing: -.045em; line-height: 1; color: var(--atk-tinta); }
 .atk-marca:hover { color: var(--atk-tinta); }
 .atk-marca img { width: 1em; height: 1em; }
-.atk-menu { display: none; }
-.atk-menu ul { display: flex; gap: clamp(1rem, 2.1vw, 2.2rem); list-style: none; margin: 0; padding: 0; }
-.atk-menu a { display: block; padding: .6rem 0; font-size: 1.0625rem; font-weight: 600; color: var(--atk-tinta); white-space: nowrap; }
-.atk-menu a:hover { color: var(--color-primary); }
-.atk-menu .current-menu-item > a, .atk-menu .current-menu-ancestor > a { color: var(--color-primary); box-shadow: inset 0 -2px; }
 .atk-acciones { display: flex; align-items: center; gap: .75rem; }
 .atk-cuenta { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-size: 1.0625rem; font-weight: 600; color: var(--atk-tinta); white-space: nowrap; }
 .atk-cuenta svg { width: 1.35rem; height: 1.35rem; }
 .atk-acciones .nav-toggle { width: 2.75rem; height: 2.75rem; border: 0; background: none; }
-.mobile-nav__menu li + li { border-top-color: var(--atk-linea); }
-.mobile-nav__menu a { text-transform: none; font-size: clamp(1.6rem, 7.5vw, 2.2rem); }
 .mobile-nav__btn { text-transform: none; letter-spacing: 0; font-size: 1.0625rem; border-radius: .4rem; }
 @media (min-width: 1080px) {
-    .atk-menu { display: block; }
     .atk-acciones .nav-toggle, .mobile-nav { display: none; }
 }
 

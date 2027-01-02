@@ -8,6 +8,7 @@
 @import './custom.css' layer(utilities);
 @import './dark.css';
 @import './claro.css';
+@import './cabecera.css';
 @import './paginas.css';
 @import './empezar.css';
 @import './software.css';
@@ -262,35 +263,6 @@
         .mobile-nav {
             transition: none;
         }
-    }
-
-    .mobile-nav__menu {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-    }
-
-    .mobile-nav__menu li + li {
-        border-top: 1px solid var(--atk-tarjeta);
-    }
-
-    .mobile-nav__menu a {
-        display: block;
-        padding: 0.75rem 0;
-        font-size: clamp(1.75rem, 8vw, 2.5rem);
-        font-weight: 800;
-        line-height: 1.1;
-        text-transform: uppercase;
-        letter-spacing: -0.02em;
-        color: var(--atk-tinta) !important;
-        text-decoration: none !important;
-    }
-
-    .mobile-nav__menu a:hover,
-    .mobile-nav__menu a:focus-visible,
-    .mobile-nav__menu .current-menu-item > a,
-    .mobile-nav__menu .current-menu-ancestor > a {
-        color: var(--color-primary) !important;
     }
 
     .mobile-nav__meta {

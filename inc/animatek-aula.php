@@ -186,6 +186,14 @@ add_action( 'tutor_course/single/entry/after', function ( $id ) {
     }
 } );
 
+// Las dudas, al lado del botón. Quien ya tiene el curso pregunta dentro.
+add_action( 'tutor_course/single/entry/after', function ( $id ) {
+    if ( animatek_es_curso() && ! tutor_utils()->is_enrolled( $id ) ) {
+        echo '<p class="atk-curso__dudas">' . ( animatek_curso_es_de_pago( (int) $id ) ? '¿Dudas antes de comprar?' : '¿Dudas con el curso?' )
+            . ' <a href="' . esc_url( home_url( '/contacto/#cita' ) ) . '">Escríbeme</a></p>';
+    }
+}, 20 );
+
 add_action( 'tutor_course/single/after/sidebar', function () {
     if ( animatek_es_curso() ) {
         echo '<div class="atk-curso__ayuda"><h3>¿Lo vemos juntos?</h3><p>Trae tu proyecto a una clase individual y resolvemos lo que se te resista.</p><a class="atk-enlace" href="'

@@ -70,8 +70,8 @@ function animatek_seo_textos(): array {
             'Qué es VCV Rack, cómo instalarlo gratis y cómo montar tu primer patch modular paso a paso. Guía en español con vídeo y ebook gratis.',
         ],
         'academia' => [
-            'Cursos de VCV Rack, Bitwig y síntesis | Animatek',
-            'Cursos de VCV Rack, Bitwig y diseño sonoro en español, ordenados en una ruta: por dónde empezar, qué viene después y cuál encaja con lo que buscas.',
+            'Cursos de música electrónica online en español | Animatek',
+            'Aprende música electrónica desde cero y en español: síntesis con VCV Rack y producción con Bitwig Studio. A tu ritmo y con acceso para siempre.',
         ],
         'clases-privadas' => [
             'Clases de Bitwig y VCV Rack online 1 a 1 | Animatek',

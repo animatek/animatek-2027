@@ -29,7 +29,7 @@ get_header();
         <?php get_template_part( 'template-parts/block-enrutador', null, [ 'contexto' => 'publico', 'nivel' => 'h2' ] ); ?>
         <p class="atk-nota">
             El canal, los Labs y el <a class="atk-enlace" href="<?php echo esc_url( home_url( '/glosario/' ) ); ?>">glosario</a> son gratis.
-            Si prefieres un camino ordenado, están los <a class="atk-enlace" href="<?php echo esc_url( home_url( '/academia/' ) ); ?>">cursos</a>.
+            Si prefieres un camino ordenado, están los <a class="atk-enlace" href="<?php echo esc_url( home_url( '/academia/' ) ); ?>">cursos de música electrónica</a>.
         </p>
     </div>
 </div>

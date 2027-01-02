@@ -256,7 +256,7 @@ get_header();
     <section class="atk-wrap atk-banda atk-dos" aria-labelledby="dudas">
         <div>
             <h2 id="dudas">Preguntas frecuentes</h2>
-            <p>¿Prefieres ir a tu ritmo? Mira los <a class="atk-enlace" href="<?php echo esc_url( home_url( '/academia/' ) ); ?>">cursos online</a>.</p>
+            <p>¿Prefieres ir a tu ritmo? Mira los <a class="atk-enlace" href="<?php echo esc_url( home_url( '/academia/' ) ); ?>">cursos de música electrónica online</a>.</p>
         </div>
         <div class="atk-cursos atk-dudas">
             <?php foreach ( $faqs as $faq ) : ?>
