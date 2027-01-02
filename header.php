@@ -30,7 +30,7 @@ $animatek_user    = is_user_logged_in() ? wp_get_current_user() : null;
     <header class="atk-top">
         <div class="atk-wrap atk-top__fila">
             <a class="atk-marca" href="<?php echo esc_url(home_url('/')); ?>">
-                <img src="<?php echo esc_url(get_theme_file_uri('images/portada/Logotek2025azulwebp.webp')); ?>" alt="" width="40" height="40">
+                <img src="<?php echo esc_url(get_theme_file_uri('images/portada/logotek.svg')); ?>" alt="" width="40" height="40">
                 <?php bloginfo('name'); ?>
             </a>
 

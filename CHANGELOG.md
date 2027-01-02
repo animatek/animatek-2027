@@ -2,6 +2,11 @@
 
 Novedades del tema de [animatek.net](https://animatek.net).
 
+## 1.0.7 · 2027-01-02
+
+- Menú: al pulsar Cursos, Aprende gratis o Software se va a su página; el panel se abre al pasar el ratón.
+- Logo en vectorial: en pequeño ya no sale recortado por arriba.
+
 ## 1.0.6 · 2027-01-02
 
 - Menú nuevo: Cursos, Aprende gratis y Software se despliegan, también en el móvil, y los avisos van en una barra negra arriba.

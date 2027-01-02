@@ -16,7 +16,7 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); do_action( 'surecart_template_blank_body_open' ); ?>
 <header class="atk-wrap atk-pago__cab">
-    <a class="atk-pago__marca" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'images/portada/Logotek2025azulwebp.webp' ) ); ?>" alt="" width="34" height="34"> Animatek</a>
+    <a class="atk-pago__marca" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'images/portada/logotek.svg' ) ); ?>" alt="" width="34" height="34"> Animatek</a>
     <a class="atk-enlace" href="<?php echo esc_url( home_url( '/tienda/' ) ); ?>">Volver a la tienda</a>
 </header>
 <main id="primary" class="atk-home atk-wrap">

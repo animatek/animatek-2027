@@ -24,7 +24,7 @@ $codigo = $args['codigo'] ?? '';
     </div>
     <article class="atk-diploma">
         <div class="atk-diploma__texto">
-            <p class="atk-diploma__marca"><img src="<?php echo esc_url( get_theme_file_uri( 'images/portada/Logotek2025azulwebp.webp' ) ); ?>" alt="" width="40" height="40">Animatek</p>
+            <p class="atk-diploma__marca"><img src="<?php echo esc_url( get_theme_file_uri( 'images/portada/logotek.svg' ) ); ?>" alt="" width="40" height="40">Animatek</p>
             <div>
                 <p class="atk-diploma__rotulo">Certificado de curso</p>
                 <h1><?php echo esc_html( $c['nombre'] ); ?></h1>

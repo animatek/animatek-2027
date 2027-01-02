@@ -1,6 +1,7 @@
 <?php
 /**
- * Menú de la cabecera en escritorio: cada sección abre un panel (resources/js/cabecera.js).
+ * Menú de la cabecera en escritorio: el título lleva a su página y, al pasar el ratón, abre un panel
+ * (resources/js/cabecera.js). Con el teclado, el panel se abre con el botón que sigue al título.
  */
 defined( 'ABSPATH' ) || exit;
 ?>
@@ -13,7 +14,8 @@ defined( 'ABSPATH' ) || exit;
                 <?php continue; ?>
             <?php endif; ?>
             <li data-panel>
-                <button type="button" class="atk-menu__boton<?php echo esc_attr( $actual ); ?>" aria-expanded="false" aria-controls="atk-panel-<?php echo (int) $i; ?>"><?php echo esc_html( $seccion['titulo'] ); ?></button>
+                <a class="atk-menu__boton<?php echo esc_attr( $actual ); ?>" href="<?php echo esc_url( $seccion['url'] ); ?>"<?php echo animatek_menu_es_actual( $seccion['url'] ) ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $seccion['titulo'] ); ?></a>
+                <button type="button" class="atk-menu__abrir" aria-expanded="false" aria-controls="atk-panel-<?php echo (int) $i; ?>" aria-label="<?php echo esc_attr( 'Desplegar ' . $seccion['titulo'] ); ?>"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
                 <div class="atk-panel" id="atk-panel-<?php echo (int) $i; ?>">
                     <div class="atk-wrap atk-panel__grupos">
                         <?php foreach ( $seccion['grupos'] as $rotulo => $enlaces ) : ?>

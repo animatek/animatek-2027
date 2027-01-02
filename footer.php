@@ -46,7 +46,7 @@
             <div class="atk-pie__fila">
                 <div class="atk-pie__marca">
                     <a class="atk-marca" href="<?php echo esc_url(home_url('/')); ?>">
-                        <img src="<?php echo esc_url(get_theme_file_uri('images/portada/Logotek2025azulwebp.webp')); ?>" alt="" width="40" height="40">
+                        <img src="<?php echo esc_url(get_theme_file_uri('images/portada/logotek.svg')); ?>" alt="" width="40" height="40">
                         <?php bloginfo('name'); ?>
                     </a>
                     <p>Síntesis y producción musical con Bitwig Studio y VCV Rack.</p>

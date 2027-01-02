@@ -1,11 +1,12 @@
 /**
- * Paneles del menú de escritorio. Se abren al pasar el ratón, con clic o con el teclado;
- * se cierran con Escape, al salir, al pulsar fuera o al abrir otro.
+ * Paneles del menú de escritorio. Con ratón se abren al pasar por encima y el clic va a la página.
+ * Con el dedo, el primer toque abre y el segundo va a la página. Con teclado, el botón de al lado.
+ * Se cierran con Escape, al salir, al pulsar fuera o al abrir otro.
  */
 export const initCabecera = () => {
     const secciones = [...document.querySelectorAll('.atk-menu [data-panel]')]
     let espera = 0
-    let fijado = null // el que se abrió con un clic: no se cierra al apartar el ratón
+    let conRaton = true
 
     const boton = (s) => s.querySelector('button')
     const abierta = () => secciones.find((s) => s.classList.contains('is-open'))
@@ -16,7 +17,6 @@ export const initCabecera = () => {
             s.classList.toggle('is-open', s === seccion)
             boton(s).setAttribute('aria-expanded', String(s === seccion))
         })
-        if (fijado !== seccion) fijado = null
     }
 
     secciones.forEach((seccion) => {
@@ -29,15 +29,20 @@ export const initCabecera = () => {
         seccion.addEventListener('pointerleave', (e) => {
             if (e.pointerType !== 'mouse') return
             clearTimeout(espera)
-            if (fijado !== seccion) espera = setTimeout(() => abrir(null), 220)
+            espera = setTimeout(() => abrir(null), 220)
         })
         seccion.addEventListener('focusout', (e) => {
             if (e.relatedTarget && !seccion.contains(e.relatedTarget) && abierta() === seccion) abrir(null)
         })
-        boton(seccion).addEventListener('click', () => {
-            if (fijado === seccion) return abrir(null)
+        boton(seccion).addEventListener('click', () => abrir(abierta() === seccion ? null : seccion))
+
+        const titulo = seccion.querySelector('.atk-menu__boton')
+        titulo.addEventListener('pointerdown', (e) => { conRaton = e.pointerType === 'mouse' })
+        titulo.addEventListener('click', (e) => {
+            // detail 0: lo ha pulsado el teclado.
+            if (conRaton || !e.detail || abierta() === seccion) return
+            e.preventDefault()
             abrir(seccion)
-            fijado = seccion
         })
     })
 
